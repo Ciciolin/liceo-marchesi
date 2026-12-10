@@ -777,6 +777,7 @@ function load(){
 function persist(){
   try{ localStorage.setItem(LS_KEY, JSON.stringify(S)); lastSaved = new Date(); }
   catch(e){ toast('⚠️ Salvataggio nel browser non riuscito: usa "📁 Salva su file…"'); }
+  try{ if(typeof AUTOBK!=='undefined') AUTOBK.segna(); }catch(e){}
   renderStatus();
 }
 function pushUndo(){
@@ -1816,6 +1817,7 @@ function updateFileStatus(){
   if(fileHandle) parts.push(`📁 Ultimo salvataggio <b>${esc(fileHandle.name)}</b> — «Salva» aggiunge sempre un file nuovo`);
   if(dirHandle) parts.push(`🗂 Cartella per backup ed esportazioni: <b>${esc(dirHandle.name)}</b> <a href="#" data-act="chooseDir">cambia</a>`);
   if(orarioHandle) parts.push(`📥 Ultimo Backup JSON di ORARIO: <b>${esc(orarioHandle.name)}</b>`);
+  try{ if(typeof AUTOBK!=='undefined'){ const x = AUTOBK.testo(); if(x) parts.push(x); } }catch(e){}
   el.innerHTML = parts.join(' · ');
 }
 async function ensurePerm(h){
@@ -1828,6 +1830,255 @@ async function writeToHandle(h){
 }
 const stamp = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`; };
 const noApiMsg = 'Questo browser non permette di scegliere una cartella: usa Chrome o Edge da computer (come per Orario).';
+/* =====================================================================
+   BACKUP AUTOMATICO SU CARTELLA
+   ---------------------------------------------------------------------
+   Una cartella per anno scolastico, scelta una volta sola con il
+   selettore del sistema. Quello che il programma conserva non e' il
+   percorso scritto come testo (un browser non puo' farlo) ma un
+   "handle", un riferimento che il browser sa riaprire. Sta in
+   IndexedDB, in un archivio che i tre programmi del liceo
+   condividono: se scegli la cartella del 2026/27 qui, Orario e Aule
+   Docenti la trovano gia' pronta.
+
+   Dentro la cartella dell'anno il programma usa
+       Backup automatico/<programma>/
+   e vi tiene due file:
+       <programma> <anno> - ultimo.json      riscritto ogni volta
+       <programma> <anno> - <data>.json      uno per giornata
+   Nessun file viene mai cancellato: la cronologia resta per giorni.
+
+   Se la cartella sta dentro Google Drive, ci pensa Drive a portarla
+   in rete: il programma scrive su disco e basta.
+   ===================================================================== */
+const AUTOBK = (() => {
+  const NOME_APP   = 'Aule Docenti';
+  const ATTESA     = 120000;      /* 2 minuti fra un backup e il successivo */
+  const CONTROLLO  = 15000;       /* ogni quanto il programma si guarda intorno */
+  const RADICE     = 'Backup automatico';
+
+  const pubblico = /(^|\.)github\.io$/i.test(location.hostname);
+  const disponibile = typeof window.showDirectoryPicker === 'function' && !pubblico;
+
+  /* L'anno scolastico decide in quale delle due cartelle finisce il
+     backup. Comanda il NOME DEL FILE, non l'anno scritto dentro il
+     programma: i due Organico sono lo stesso identico file e si
+     distinguono solo dal nome, come gia' fa l'archivio del browser.
+     L'anno interno serve da riserva, se il nome non lo dice.       */
+  function annoDalNome(){
+    const m = decodeURIComponent(location.pathname)
+      .match(/(20\d\d)\s*[-_\/.]\s*(20\d\d|\d\d)(?!\d)/);
+    if(!m) return '';
+    const b = m[2].length === 2 ? m[1].slice(0, 2) + m[2] : m[2];
+    return (+b === +m[1] + 1) ? m[1] + '-' + b : '';
+  }
+  const annoInterno = () => String((typeof state !== 'undefined' && state.as) || '')
+                      .replace(/\s*\/\s*/g, '-').replace(/[^0-9A-Za-z-]/g, '');
+  const anno = () => annoDalNome() || annoInterno() || 'senza-anno';
+
+  /* --- archivio dei riferimenti a cartella, condiviso fra i programmi --- */
+  function db(op, key, val){
+    return new Promise((res, rej) => {
+      let r; try{ r = indexedDB.open('liceo_backup_cartelle', 1); }catch(e){ return rej(e); }
+      r.onupgradeneeded = () => { try{ r.result.createObjectStore('c'); }catch(e){} };
+      r.onerror = () => rej(r.error);
+      r.onsuccess = () => { try{
+        const tx = r.result.transaction('c', 'readwrite'), st = tx.objectStore('c');
+        const q = op === 'get' ? st.get(key) : op === 'set' ? st.put(val, key) : st.delete(key);
+        q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error);
+      }catch(e){ rej(e); } };
+    });
+  }
+  const chiave = () => 'anno:' + anno();
+
+  let cartella = null;      /* handle della cartella dell'anno            */
+  let permesso = false;     /* il browser ci lascia scrivere?             */
+  let sospeso  = false;     /* l'utente ha messo in pausa                 */
+  let sporco   = false;     /* ci sono modifiche non ancora salvate       */
+  let ultimo   = 0;         /* quando e' andato a buon fine l'ultimo      */
+  let errore   = '';
+  let inCorso  = false;
+
+  const LS_SOSP = 'liceo_bk_sospeso::' + NOME_APP + '::' + location.pathname;
+  try{ sospeso = localStorage.getItem(LS_SOSP) === '1'; }catch(e){}
+
+  async function permessoDi(h, chiedi){
+    try{
+      /* certe cartelle (quelle private del browser) non hanno il
+         permesso da chiedere: sono gia' scrivibili */
+      if(typeof h.queryPermission !== 'function') return true;
+      const o = {mode:'readwrite'};
+      if((await h.queryPermission(o)) === 'granted') return true;
+      if(!chiedi) return false;
+      return (await h.requestPermission(o)) === 'granted';
+    }catch(e){ return false; }
+  }
+
+  async function carica(){
+    if(!disponibile) return mostra();
+    try{ cartella = (await db('get', chiave())) || null; }catch(e){ cartella = null; }
+    if(cartella) permesso = await permessoDi(cartella, false);
+    mostra();
+  }
+
+  /* la scelta della cartella richiede un clic: il browser non apre
+     finestre di sistema da solo, ed e' giusto cosi'                  */
+  async function scegli(){
+    if(pubblico){ toast('Qui sei sulla versione pubblica: il backup automatico non è disponibile'); return; }
+    if(typeof window.showDirectoryPicker !== 'function'){
+      alert('Questo browser non permette di scegliere una cartella.\n\n'
+          + 'Il backup automatico funziona con Chrome o Edge da computer. '
+          + 'Con Safari, e su iPad e iPhone, resta il salvataggio a mano da Progetto → Salva progetto.');
+      return;
+    }
+    try{
+      const h = await window.showDirectoryPicker(
+        {id:'liceo-backup-' + anno(), mode:'readwrite', startIn: cartella || 'documents'});
+      if(!h) return;
+      if(!(await permessoDi(h, true))){ toast('Permesso negato sulla cartella'); return; }
+      cartella = h; permesso = true; errore = ''; sospeso = false;
+      try{ localStorage.setItem(LS_SOSP, '0'); }catch(e){}
+      await db('set', chiave(), h);
+      mostra();
+      toast('Backup automatico attivo su «' + h.name + '»');
+      scrivi(true);
+    }catch(e){ if(e && e.name !== 'AbortError') toast('Non sono riuscito ad aprire la cartella'); }
+  }
+
+  async function consenti(){        /* ridare il permesso a inizio sessione */
+    if(!cartella) return scegli();
+    if(await permessoDi(cartella, true)){ permesso = true; errore = ''; mostra(); scrivi(true); }
+    else toast('Permesso negato: il backup automatico resta fermo');
+  }
+
+  function sospendi(){
+    sospeso = !sospeso;
+    try{ localStorage.setItem(LS_SOSP, sospeso ? '1' : '0'); }catch(e){}
+    mostra();
+    toast(sospeso ? 'Backup automatico sospeso' : 'Backup automatico ripreso');
+    if(!sospeso) scrivi(true);
+  }
+
+  async function stacca(){
+    if(!confirm('Smetto di fare il backup automatico in questa cartella?\n\n'
+              + 'I file già salvati restano dove sono.')) return;
+    cartella = null; permesso = false; errore = '';
+    try{ await db('del', chiave()); }catch(e){}
+    mostra(); toast('Cartella dimenticata');
+  }
+
+  /* una funzione di sicurezza tutta sua: i tre programmi chiamano in
+     modo diverso quella interna (esc, escapeHtml...), e il modulo deve
+     poter passare da un programma all'altro senza ritocchi */
+  const sic = v => String(v == null ? '' : v)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const nomeCartella = () => (cartella && cartella.name) ? sic(cartella.name) : 'la cartella scelta';
+
+  const dueCifre = n => String(n).padStart(2, '0');
+  function dataOggi(){
+    const d = new Date();
+    return d.getFullYear() + '-' + dueCifre(d.getMonth() + 1) + '-' + dueCifre(d.getDate());
+  }
+
+  async function scrivi(forza){
+    if(!disponibile || sospeso || inCorso) return false;
+    if(!cartella || !permesso) return false;
+    if(!forza && !sporco) return false;
+    if(!forza && Date.now() - ultimo < ATTESA) return false;
+    inCorso = true;
+    try{
+      const testo = JSON.stringify(backupObj(), null, 1);
+      let d = await cartella.getDirectoryHandle(RADICE, {create:true});
+      d = await d.getDirectoryHandle(NOME_APP, {create:true});
+      const base = NOME_APP + ' ' + anno() + ' - ';
+      for(const nome of [base + 'ultimo.json', base + dataOggi() + '.json']){
+        const f = await d.getFileHandle(nome, {create:true});
+        const w = await f.createWritable();
+        await w.write(testo); await w.close();
+      }
+      ultimo = Date.now(); sporco = false; errore = '';
+    }catch(e){
+      /* il caso tipico: la cartella e' stata spostata o il permesso e' decaduto */
+      permesso = false;
+      errore = (e && e.name === 'NotAllowedError') ? 'permesso scaduto' : 'cartella non raggiungibile';
+    }finally{ inCorso = false; mostra(); }
+    return !errore;
+  }
+
+  function segna(){ sporco = true; }
+
+  function testo(){
+    if(pubblico) return '';
+    if(!disponibile) return 'backup automatico: non disponibile in questo browser';
+    if(!cartella) return 'backup automatico: <a href="#" data-bk="scegli">scegli la cartella</a>';
+    const dove = '«' + nomeCartella() + '»';
+    if(errore) return '<b style="color:var(--err)">backup automatico fermo (' + errore + ')</b> '
+                    + '<a href="#" data-bk="consenti">riattiva</a>';
+    if(!permesso) return '<b style="color:var(--warn)">backup automatico in attesa</b> '
+                       + '<a href="#" data-bk="consenti">consenti l’accesso a ' + dove + '</a>';
+    if(sospeso) return 'backup automatico sospeso su ' + dove
+                     + ' <a href="#" data-bk="sospendi">riprendi</a>';
+    const q = ultimo ? ' · ultimo alle ' + new Date(ultimo).toLocaleTimeString('it-IT',
+                        {hour:'2-digit', minute:'2-digit'}) : '';
+    return 'backup automatico in ' + dove + q
+         + ' <a href="#" data-bk="sospendi">sospendi</a>'
+         + ' <a href="#" data-bk="scegli">cambia</a>'
+         + ' <a href="#" data-bk="stacca">togli</a>';
+  }
+  /* la riga di stato puo' non essere ancora pronta quando il modulo
+     parte: non e' un motivo per fermare tutto */
+  function mostra(){ try{ if(typeof updateFileStatus === 'function') updateFileStatus(); }catch(e){} }
+
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('[data-bk]');
+    if(!a) return;
+    e.preventDefault();
+    const v = a.dataset.bk;
+    if(v === 'scegli') scegli();
+    else if(v === 'consenti') consenti();
+    else if(v === 'sospendi') sospendi();
+    else if(v === 'stacca') stacca();
+    else if(v === 'chiudiAvviso'){ const d = document.getElementById('bkAvviso'); if(d) d.remove(); }
+  });
+
+  /* --- la versione pubblicata su GitHub lo dice chiaramente --------
+     I dati inseriti li' restano nel browser di chi li scrive, come in
+     locale, ma la pagina parte da nomi di fantasia e non e' la copia
+     di lavoro: meglio che si veda a colpo d'occhio.                  */
+  function avvisoPubblico(){
+    if(!pubblico || document.getElementById('bkAvviso')) return;
+    const d = document.createElement('div');
+    d.id = 'bkAvviso';
+    d.setAttribute('style', 'position:sticky;top:0;z-index:9999;padding:9px 14px;'
+      + 'background:#fdf4e3;border-bottom:1px solid #eed8ba;color:#8a5a00;'
+      + 'font:13px/1.45 -apple-system,system-ui,sans-serif');
+    d.innerHTML = '<b>Versione pubblica di prova.</b> I nomi che vedi sono inventati. '
+      + 'Quello che scrivi qui resta salvato solo in questo browser, su questo dispositivo, '
+      + 'e non arriva a nessun altro \u2014 ma non \u00e8 la copia di lavoro della scuola '
+      + 'e qui il backup automatico non funziona. '
+      + '<a href="#" data-bk="chiudiAvviso" style="color:inherit">nascondi</a>';
+    (document.body.firstChild ? document.body.insertBefore(d, document.body.firstChild)
+                              : document.body.appendChild(d));
+  }
+  if(pubblico){
+    if(document.readyState === 'loading')
+      document.addEventListener('DOMContentLoaded', avvisoPubblico);
+    else avvisoPubblico();
+  }
+
+  setInterval(() => scrivi(false), CONTROLLO);
+  /* un ultimo tentativo quando si chiude o si cambia scheda: puo' non
+     fare in tempo, ma spesso ce la fa e non costa nulla */
+  document.addEventListener('visibilitychange', () => { if(document.hidden) scrivi(true); });
+  window.addEventListener('pagehide', () => { scrivi(true); });
+
+  if(typeof window !== 'undefined') window.__autobk = {scrivi, segna, scegli,
+    stato:() => ({anno: anno(), cartella: cartella && cartella.name, permesso, sospeso, sporco, ultimo, errore, disponibile})};
+
+  carica();
+  return {segna, testo, scrivi, scegli, pubblico, disponibile};
+})();
+
 async function pickDir(){
   return await window.showDirectoryPicker({id:PICK_ID, mode:'readwrite', startIn:dirHandle || fileHandle || 'documents'});
 }
@@ -2802,6 +3053,29 @@ async function openOrarioDialog(){
    GUIDA INTERNA — da aggiornare a ogni modifica del programma
    ===================================================================== */
 const GUIDE = [
+ {id:'backupauto', t:'Backup automatico su Google Drive', icon:'🔄', body:`
+  <p>Il programma può salvare da solo una copia del lavoro in una cartella del computer. Se quella cartella sta dentro <b>Google Drive</b>, ci pensa Drive a portarla in rete: il programma scrive su disco e basta.</p>
+  <h4>Una cartella per anno scolastico</h4>
+  <p>Le cartelle sono <b>due</b>, una per annata: quella del 2026/27 e quella del 2027/28. Ogni programma scrive in quella del proprio anno, e l'anno lo capisce <b>dal nome del file</b> che hai aperto. La scelta si fa <b>una volta sola</b> e vale per tutti e tre i programmi: se scegli la cartella del 2026/27 qui, Orario e Aule Docenti la trovano già pronta.</p>
+  <p>Per attivarlo, nella riga di stato clicca <b>scegli la cartella</b> e indica la cartella dell'anno dentro Google Drive. Il programma non memorizza un percorso scritto: un browser non può farlo. Conserva un <i>riferimento</i> che il sistema gli restituisce, e che resta valido anche chiudendo tutto.</p>
+  <h4>Che cosa scrive, e quando</h4>
+  <p>Dentro la cartella dell'anno crea <code>Backup automatico/Aule Docenti/</code> e vi tiene due file:</p>
+  <ul>
+   <li><b>Aule Docenti &lt;anno&gt; - ultimo.json</b>: riscritto a ogni salvataggio, è sempre lo stato più recente;</li>
+   <li><b>Aule Docenti &lt;anno&gt; - &lt;data&gt;.json</b>: uno per giornata di lavoro, così resta la cronologia dei giorni.</li>
+  </ul>
+  <p>Il salvataggio scatta a ogni modifica, ma non più di una volta ogni <b>due minuti</b>, e un'ultima volta quando chiudi la pagina. <b>Nessun file viene mai cancellato</b>: se qualcosa va storto, l'ultima versione buona è sempre lì.</p>
+  <p>Sono gli stessi file che apri con <b>Carica progetto</b>: un backup automatico si riapre esattamente come uno fatto a mano.</p>
+  <h4>Quando non funziona</h4>
+  <ul>
+   <li><b>Serve Chrome o Edge su computer.</b> Safari non permette a una pagina di scrivere in una cartella, e su iPad e iPhone non è possibile. Lì resta il salvataggio a mano.</li>
+   <li><b>A ogni riapertura il browser può richiedere il permesso</b> sulla cartella: la riga di stato lo dice e basta un clic su <i>consenti</i>. Finché non lo dai, il backup resta fermo.</li>
+   <li><b>Se sposti o rinomini la cartella</b> il collegamento si rompe: il programma lo segnala e basta riscegliere la cartella.</li>
+   <li><b>Sulla versione pubblicata su internet</b> il backup automatico è disattivato, e una fascia in cima alla pagina ricorda che quella è la copia di prova con nomi inventati.</li>
+  </ul>
+  <p>Nella riga di stato trovi anche <b>sospendi</b>, per fermarlo temporaneamente, <b>cambia</b> per indicare un'altra cartella e <b>togli</b> per dimenticarla del tutto. I file già scritti restano dove sono.</p>
+  <p>Resta vero quello che valeva prima: il backup automatico è una rete di sicurezza in più, non un motivo per smettere di salvare il progetto a mano prima delle operazioni importanti.</p>
+`},
  {id:'avvio', t:'Primi passi', icon:'🚀', body:`
   <p><b>Aule Docenti</b> gestisce la disposizione di aule e docenti del Liceo Musicale: per ogni aula e ogni giorno mostra chi c'è, con quale strumento e in che orario, nelle due fasce (<b>dalle 12.25</b> e <b>dalle 13.45</b>) con la pausa pranzo in mezzo. È la versione «viva» dell'Excel <i>Avanzi aule-docenti</i>.</p>
   <h4>Le tre cose da sapere subito</h4>
