@@ -377,6 +377,12 @@
         <button data-act="exportXlsx">📗 Esporta in Excel (con colori)</button>
         <button data-act="exportJson">🗄 Backup JSON (nella cartella)</button>
         <button data-act="embed">🧩 Incorpora modifiche → HTML</button>
+        <hr>
+        <div class="mhead" id="bkMenuSez">Backup automatico</div>
+        <button data-bk="scegli" id="bkMenuScegli">🗂 Scegli la cartella del backup…</button>
+        <button data-bk="sospendi" id="bkMenuSosp">⏸ Sospendi il backup automatico</button>
+        <button data-bk="stacca" id="bkMenuTogli">✕ Togli la cartella</button>
+        <div class="mhead" id="bkMenuStato" style="font-weight:400;opacity:.75;white-space:normal;max-width:300px;text-transform:none;letter-spacing:0;line-height:1.4;padding-top:2px"></div>
       </div>
     </div>
 
@@ -1858,7 +1864,7 @@ const AUTOBK = (() => {
   const RADICE     = 'Backup automatico';
 
   const pubblico = /(^|\.)github\.io$/i.test(location.hostname);
-  const disponibile = typeof window.showDirectoryPicker === 'function' && !pubblico;
+  const disponibile = typeof window.showDirectoryPicker === 'function';
 
   /* L'anno scolastico decide in quale delle due cartelle finisce il
      backup. Comanda il NOME DEL FILE, non l'anno scritto dentro il
@@ -1924,7 +1930,6 @@ const AUTOBK = (() => {
   /* la scelta della cartella richiede un clic: il browser non apre
      finestre di sistema da solo, ed e' giusto cosi'                  */
   async function scegli(){
-    if(pubblico){ toast('Qui sei sulla versione pubblica: il backup automatico non è disponibile'); return; }
     if(typeof window.showDirectoryPicker !== 'function'){
       alert('Questo browser non permette di scegliere una cartella.\n\n'
           + 'Il backup automatico funziona con Chrome o Edge da computer. '
@@ -2027,7 +2032,43 @@ const AUTOBK = (() => {
   }
   /* la riga di stato puo' non essere ancora pronta quando il modulo
      parte: non e' un motivo per fermare tutto */
-  function mostra(){ try{ if(typeof updateFileStatus === 'function') updateFileStatus(); }catch(e){} }
+  function mostra(){
+    try{ if(typeof updateFileStatus === 'function') updateFileStatus(); }catch(e){}
+    try{ mostraMenu(); }catch(e){}
+  }
+  /* le stesse informazioni, dentro il menu File: e' li' che uno le
+     cerca, non in una riga di stato in alto */
+  function mostraMenu(){
+    const g = id => document.getElementById(id);
+    const bScegli = g('bkMenuScegli'), bSosp = g('bkMenuSosp'),
+          bTogli = g('bkMenuTogli'), st = g('bkMenuStato'), sez = g('bkMenuSez');
+    if(!bScegli) return;
+    const c = !!cartella;
+    if(sez) sez.style.display = disponibile ? '' : 'none';
+    bScegli.style.display = disponibile ? '' : 'none';
+    bSosp.style.display   = (disponibile && c) ? '' : 'none';
+    bTogli.style.display  = (disponibile && c) ? '' : 'none';
+    bScegli.textContent = c ? '\uD83D\uDDC2 Cambia la cartella del backup\u2026'
+                            : '\uD83D\uDDC2 Scegli la cartella del backup\u2026';
+    bSosp.textContent = sospeso ? '\u25B6 Riprendi il backup automatico'
+                                : '\u23F8 Sospendi il backup automatico';
+    bTogli.textContent = '\u2715 Togli la cartella';
+    if(st){
+      let t;
+      if(!disponibile) t = 'Non disponibile in questo browser: serve Chrome o Edge da computer.';
+      else if(!c)      t = 'Non ancora attivo: scegli la cartella dell\u2019anno dentro Google Drive.';
+      else if(errore)  t = 'Fermo: ' + errore + '. Riscegli la cartella.';
+      else if(!permesso) t = 'In attesa del tuo permesso sulla cartella: clicca qui sopra.';
+      else if(sospeso) t = 'Sospeso. La cartella resta '
+        + (cartella.name ? '\u00ab' + cartella.name + '\u00bb' : 'quella scelta') + '.';
+      else t = (cartella.name ? 'Attivo nella cartella \u00ab' + cartella.name + '\u00bb'
+                              : 'Attivo nella cartella scelta')
+             + (ultimo ? ', ultimo salvataggio alle ' + new Date(ultimo).toLocaleTimeString('it-IT',
+                 {hour:'2-digit', minute:'2-digit'}) : ': nessun salvataggio ancora');
+      st.textContent = t;
+      st.style.display = '';
+    }
+  }
 
   document.addEventListener('click', e => {
     const a = e.target.closest && e.target.closest('[data-bk]');
@@ -2054,8 +2095,8 @@ const AUTOBK = (() => {
       + 'font:13px/1.45 -apple-system,system-ui,sans-serif');
     d.innerHTML = '<b>Versione pubblica di prova.</b> I nomi che vedi sono inventati. '
       + 'Quello che scrivi qui resta salvato solo in questo browser, su questo dispositivo, '
-      + 'e non arriva a nessun altro \u2014 ma non \u00e8 la copia di lavoro della scuola '
-      + 'e qui il backup automatico non funziona. '
+      + 'e non arriva a nessun altro. Il backup automatico funziona anche qui, '
+      + 'dal computer: scrive nella cartella che scegli tu. '
       + '<a href="#" data-bk="chiudiAvviso" style="color:inherit">nascondi</a>';
     (document.body.firstChild ? document.body.insertBefore(d, document.body.firstChild)
                               : document.body.appendChild(d));
@@ -2065,6 +2106,11 @@ const AUTOBK = (() => {
       document.addEventListener('DOMContentLoaded', avvisoPubblico);
     else avvisoPubblico();
   }
+
+  document.addEventListener('click', () => { setTimeout(() => { try{ mostraMenu(); }catch(e){} }, 0); }, true);
+  if(document.readyState === 'loading')
+    document.addEventListener('DOMContentLoaded', () => { try{ mostraMenu(); }catch(e){} });
+  else setTimeout(() => { try{ mostraMenu(); }catch(e){} }, 0);
 
   setInterval(() => scrivi(false), CONTROLLO);
   /* un ultimo tentativo quando si chiude o si cambia scheda: puo' non
@@ -3057,7 +3103,7 @@ const GUIDE = [
   <p>Il programma può salvare da solo una copia del lavoro in una cartella del computer. Se quella cartella sta dentro <b>Google Drive</b>, ci pensa Drive a portarla in rete: il programma scrive su disco e basta.</p>
   <h4>Una cartella per anno scolastico</h4>
   <p>Le cartelle sono <b>due</b>, una per annata: quella del 2026/27 e quella del 2027/28. Ogni programma scrive in quella del proprio anno, e l'anno lo capisce <b>dal nome del file</b> che hai aperto. La scelta si fa <b>una volta sola</b> e vale per tutti e tre i programmi: se scegli la cartella del 2026/27 qui, Orario e Aule Docenti la trovano già pronta.</p>
-  <p>Per attivarlo, nella riga di stato clicca <b>scegli la cartella</b> e indica la cartella dell'anno dentro Google Drive. Il programma non memorizza un percorso scritto: un browser non può farlo. Conserva un <i>riferimento</i> che il sistema gli restituisce, e che resta valido anche chiudendo tutto.</p>
+  <p>Per attivarlo apri il menù <b>File</b> (in Organico: <b>Progetto</b>), sezione <b>Backup automatico</b>, e clicca <b>Scegli la cartella del backup…</b>, indicando la cartella dell'anno dentro Google Drive. Gli stessi comandi stanno anche nella riga di stato in alto. Il programma non memorizza un percorso scritto: un browser non può farlo. Conserva un <i>riferimento</i> che il sistema gli restituisce, e che resta valido anche chiudendo tutto.</p>
   <h4>Che cosa scrive, e quando</h4>
   <p>Dentro la cartella dell'anno crea <code>Backup automatico/Aule Docenti/</code> e vi tiene due file:</p>
   <ul>
@@ -3071,7 +3117,7 @@ const GUIDE = [
    <li><b>Serve Chrome o Edge su computer.</b> Safari non permette a una pagina di scrivere in una cartella, e su iPad e iPhone non è possibile. Lì resta il salvataggio a mano.</li>
    <li><b>A ogni riapertura il browser può richiedere il permesso</b> sulla cartella: la riga di stato lo dice e basta un clic su <i>consenti</i>. Finché non lo dai, il backup resta fermo.</li>
    <li><b>Se sposti o rinomini la cartella</b> il collegamento si rompe: il programma lo segnala e basta riscegliere la cartella.</li>
-   <li><b>Sulla versione pubblicata su internet</b> il backup automatico è disattivato, e una fascia in cima alla pagina ricorda che quella è la copia di prova con nomi inventati.</li>
+   <li><b>Sulla versione pubblicata su internet</b> il backup funziona allo stesso modo, purché tu la apra dal computer: scrive nella cartella che scegli tu e nulla torna in rete. La fascia in cima ricorda soltanto che quella pagina parte da nomi inventati.</li>
   </ul>
   <p>Nella riga di stato trovi anche <b>sospendi</b>, per fermarlo temporaneamente, <b>cambia</b> per indicare un'altra cartella e <b>togli</b> per dimenticarla del tutto. I file già scritti restano dove sono.</p>
   <p>Resta vero quello che valeva prima: il backup automatico è una rete di sicurezza in più, non un motivo per smettere di salvare il progetto a mano prima delle operazioni importanti.</p>
