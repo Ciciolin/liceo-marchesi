@@ -5,18 +5,244 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 
+<script>
+(function(){try{
+  var v=localStorage.getItem('liceo_tema')||'auto';
+  if(v!=='chiara'&&v!=='scura'&&v!=='auto') v='auto';
+  document.documentElement.dataset.tema=v;
+}catch(e){document.documentElement.dataset.tema='auto';}})();
+</script>
+
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Aule Docenti — Liceo Musicale</title>
 <style>
+/* ===================================================================
+   MODALITÀ CHIARA, SCURA, AUTOMATICA
+   Ogni colore del programma è una variabile con due valori. Quelli
+   scuri non sono scelti a occhio: vengono dal colore chiaro, con la
+   tinta conservata e la chiarezza ribaltata in OKLCH, lo spazio in
+   cui "più chiaro" vuol dire davvero più chiaro all'occhio.
+   In stampa vale sempre la tavolozza chiara: sulla carta il nero su
+   bianco si legge e si consuma meno inchiostro.
+   =================================================================== */
+:root{
+  color-scheme: light;
+  --j01:rgba(255,255,255,.92);
+  --j03:rgba(255,255,255,.74);
+  --j04:rgba(255,255,255,.45);
+  --k01:#ece9e1;
+  --k02:#ffffff;
+  --k03:#f7f5f0;
+  --k04:#1a1a18;
+  --k05:#56544e;
+  --k06:#8a8980;
+  --k07:#d8d6cd;
+  --k08:#bdbab0;
+  --k09:#185fa5;
+  --k10:#e6f1fb;
+  --k11:#9cc4ec;
+  --k12:#9a2020;
+  --k13:#fbe6e6;
+  --k14:#e7a3a3;
+  --k15:#8a5a00;
+  --k16:#fbf0d8;
+  --k17:#e6c577;
+  --k18:#27500a;
+  --k19:#eaf3de;
+  --k20:#fff;
+  --k21:#bcd49a;
+  --k22:#eee;
+  --k23:#c33;
+  --k24:#e4e1d8;
+  --k25:#dcd8cd;
+  --k26:#2a3550;
+  --k27:#f3f1ea;
+  --k28:#7a776c;
+  --k29:#fff280;
+  --k30:#4a4200;
+  --k31:#a9d8f5;
+  --k32:#0d3d5c;
+  --k33:#fed9ce;
+  --k34:#7a2e1a;
+  --k35:#f1f0eb;
+  --k36:#bbb;
+  --k37:#fdeccd;
+  --k38:#e8c98a;
+  --k39:#7a5b1e;
+  --k40:#000;
+  --k41:#777;
+  --k42:#e6e6e6;
+  --k43:#eeeeee;
+  --k44:#f2f2f2;
+  --k45:#666;
+}
+html[data-tema="scura"]{
+  color-scheme: dark;
+  --j01:rgba(23,23,23,.92);
+  --j03:rgba(23,23,23,.74);
+  --j04:rgba(23,23,23,.45);
+  --k01:#211f19;
+  --k02:#171717;
+  --k03:#181714;
+  --k04:#f1f1ee;
+  --k05:#a29f99;
+  --k06:#76756c;
+  --k07:#2e2a1b;
+  --k08:#444139;
+  --k09:#74b8ff;
+  --k10:#192c3d;
+  --k11:#5e8ab6;
+  --k12:#ff9b91;
+  --k13:#401f21;
+  --k14:#b86f70;
+  --k15:#db9e49;
+  --k16:#352808;
+  --k17:#a58118;
+  --k18:#82b668;
+  --k19:#242f12;
+  --k20:#171717;
+  --k21:#789150;
+  --k22:#1f1f1f;
+  --k23:#e17971;
+  --k24:#2f2a1a;
+  --k25:#312a16;
+  --k26:#d5dceb;
+  --k27:#201f1a;
+  --k28:#a3a094;
+  --k29:#2f2b0a;
+  --k30:#dfddcc;
+  --k31:#0c2e40;
+  --k32:#d0deea;
+  --k33:#3f2118;
+  --k34:#ffa58a;
+  --k35:#201f1b;
+  --k36:#414141;
+  --k37:#362809;
+  --k38:#362808;
+  --k39:#d1aa64;
+  --k40:#f1f1f1;
+  --k41:#9f9f9f;
+  --k42:#313131;
+  --k43:#1f1f1f;
+  --k44:#1f1f1f;
+  --k45:#9f9f9f;
+}
+@media (prefers-color-scheme: dark){
+  html[data-tema="auto"]{
+    color-scheme: dark;
+    --j01:rgba(23,23,23,.92);
+    --j03:rgba(23,23,23,.74);
+    --j04:rgba(23,23,23,.45);
+  --k01:#211f19;
+    --k02:#171717;
+    --k03:#181714;
+    --k04:#f1f1ee;
+    --k05:#a29f99;
+    --k06:#76756c;
+    --k07:#2e2a1b;
+    --k08:#444139;
+    --k09:#74b8ff;
+    --k10:#192c3d;
+    --k11:#5e8ab6;
+    --k12:#ff9b91;
+    --k13:#401f21;
+    --k14:#b86f70;
+    --k15:#db9e49;
+    --k16:#352808;
+    --k17:#a58118;
+    --k18:#82b668;
+    --k19:#242f12;
+    --k20:#171717;
+    --k21:#789150;
+    --k22:#1f1f1f;
+    --k23:#e17971;
+    --k24:#2f2a1a;
+    --k25:#312a16;
+    --k26:#d5dceb;
+    --k27:#201f1a;
+    --k28:#a3a094;
+    --k29:#2f2b0a;
+    --k30:#dfddcc;
+    --k31:#0c2e40;
+    --k32:#d0deea;
+    --k33:#3f2118;
+    --k34:#ffa58a;
+    --k35:#201f1b;
+    --k36:#414141;
+    --k37:#362809;
+    --k38:#362808;
+    --k39:#d1aa64;
+    --k40:#f1f1f1;
+    --k41:#9f9f9f;
+    --k42:#313131;
+    --k43:#1f1f1f;
+    --k44:#1f1f1f;
+    --k45:#9f9f9f;
+  }
+}
+@media print{
+  html, html[data-tema="scura"], html[data-tema="auto"]{
+    color-scheme: light;
+    --j01:rgba(255,255,255,.92);
+    --j03:rgba(255,255,255,.74);
+    --j04:rgba(255,255,255,.45);
+  --k01:#ece9e1;
+  --k02:#ffffff;
+  --k03:#f7f5f0;
+  --k04:#1a1a18;
+  --k05:#56544e;
+  --k06:#8a8980;
+  --k07:#d8d6cd;
+  --k08:#bdbab0;
+  --k09:#185fa5;
+  --k10:#e6f1fb;
+  --k11:#9cc4ec;
+  --k12:#9a2020;
+  --k13:#fbe6e6;
+  --k14:#e7a3a3;
+  --k15:#8a5a00;
+  --k16:#fbf0d8;
+  --k17:#e6c577;
+  --k18:#27500a;
+  --k19:#eaf3de;
+  --k20:#fff;
+  --k21:#bcd49a;
+  --k22:#eee;
+  --k23:#c33;
+  --k24:#e4e1d8;
+  --k25:#dcd8cd;
+  --k26:#2a3550;
+  --k27:#f3f1ea;
+  --k28:#7a776c;
+  --k29:#fff280;
+  --k30:#4a4200;
+  --k31:#a9d8f5;
+  --k32:#0d3d5c;
+  --k33:#fed9ce;
+  --k34:#7a2e1a;
+  --k35:#f1f0eb;
+  --k36:#bbb;
+  --k37:#fdeccd;
+  --k38:#e8c98a;
+  --k39:#7a5b1e;
+  --k40:#000;
+  --k41:#777;
+  --k42:#e6e6e6;
+  --k43:#eeeeee;
+  --k44:#f2f2f2;
+  --k45:#666;
+  }
+}
+
   :root{
-    --paper:#ece9e1; --surface:#ffffff; --surface-2:#f7f5f0;
-    --ink:#1a1a18; --ink-2:#56544e; --muted:#8a8980;
-    --line:#d8d6cd; --line-2:#bdbab0;
-    --accent:#185fa5; --accent-bg:#e6f1fb; --accent-line:#9cc4ec;
-    --danger:#9a2020; --danger-bg:#fbe6e6; --danger-line:#e7a3a3;
-    --warn:#8a5a00; --warn-bg:#fbf0d8; --warn-line:#e6c577;
-    --ok:#27500a; --ok-bg:#eaf3de;
+    --paper:var(--k01); --surface:var(--k02); --surface-2:var(--k03);
+    --ink:var(--k04); --ink-2:var(--k05); --muted:var(--k06);
+    --line:var(--k07); --line-2:var(--k08);
+    --accent:var(--k09); --accent-bg:var(--k10); --accent-line:var(--k11);
+    --danger:var(--k12); --danger-bg:var(--k13); --danger-line:var(--k14);
+    --warn:var(--k15); --warn-bg:var(--k16); --warn-line:var(--k17);
+    --ok:var(--k18); --ok-bg:var(--k19);
     --r:7px; --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
     --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
@@ -30,7 +256,7 @@
   button:hover{background:var(--surface-2);}
   button:active{transform:translateY(1px);}
   button:disabled{opacity:.4;cursor:default;transform:none;}
-  button.primary{background:var(--accent);border-color:var(--accent);color:#fff;}
+  button.primary{background:var(--accent);border-color:var(--accent);color:var(--k20);}
   button.primary:hover{filter:brightness(1.06);}
   button.ghost{background:transparent;border-color:transparent;}
   button.ghost:hover{background:rgba(0,0,0,.05);}
@@ -75,7 +301,7 @@
   .statusbar{display:flex;gap:10px;align-items:center;padding:7px 18px;background:var(--surface-2);border-bottom:1px solid var(--line);font-size:12px;color:var(--ink-2);flex-wrap:wrap;}
   .pill{display:inline-flex;align-items:center;gap:6px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);background:var(--surface);}
   .pill b{font-weight:600;}
-  .pill.ok{background:var(--ok-bg);border-color:#bcd49a;color:var(--ok);}
+  .pill.ok{background:var(--ok-bg);border-color:var(--k21);color:var(--ok);}
   .pill.bad{background:var(--danger-bg);border-color:var(--danger-line);color:var(--danger);}
   .pill.warn{background:var(--warn-bg);border-color:var(--warn-line);color:var(--warn);}
   .pill.action{cursor:pointer;}
@@ -111,8 +337,8 @@
   .sw{width:20px;height:20px;border-radius:5px;border:1px solid rgba(0,0,0,.2);cursor:pointer;display:inline-block;padding:0;position:relative;flex:0 0 auto;}
   .sw:hover{transform:scale(1.12);}
   .sw.on{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--accent);}
-  .sw.none{background:repeating-linear-gradient(45deg,#fff 0 4px,#eee 4px 8px);}
-  .sw.none::after{content:"";position:absolute;left:2px;right:2px;top:50%;height:2px;background:#c33;transform:rotate(-45deg);}
+  .sw.none{background:repeating-linear-gradient(45deg,var(--k20) 0 4px,var(--k22) 4px 8px);}
+  .sw.none::after{content:"";position:absolute;left:2px;right:2px;top:50%;height:2px;background:var(--k23);transform:rotate(-45deg);}
   body.painting table.agrid td.cell{cursor:crosshair;}
   body.painting table.agrid td.cell:hover{outline:2px solid var(--accent);outline-offset:-2px;}
   .paintnote{font-size:12px;color:var(--accent);background:var(--accent-bg);border:1px solid var(--accent-line);border-radius:999px;padding:2px 10px;}
@@ -126,19 +352,19 @@
   table.agrid col.roomcol{width:var(--room-w,178px);}
   table.agrid col.pausecol{width:46px;}
   table.agrid thead th{background:var(--surface-2);padding:6px 4px;font-size:12px;font-weight:600;text-align:center;}
-  table.agrid thead th.floorhead{font-family:var(--serif);font-size:15px;text-align:left;padding:8px 10px;vertical-align:middle;background:#e4e1d8;cursor:pointer;}
-  table.agrid thead th.floorhead:hover{background:#dcd8cd;}
-  table.agrid thead th.bandhead{background:#2a3550;color:#fff;font-size:12px;letter-spacing:.03em;}
+  table.agrid thead th.floorhead{font-family:var(--serif);font-size:15px;text-align:left;padding:8px 10px;vertical-align:middle;background:var(--k24);cursor:pointer;}
+  table.agrid thead th.floorhead:hover{background:var(--k25);}
+  table.agrid thead th.bandhead{background:var(--k26);color:var(--k20);font-size:12px;letter-spacing:.03em;}
   table.agrid thead th.bandhead .bore{font-weight:700;margin-right:2px;}
   table.agrid thead th.bandhead small{opacity:.75;font-weight:400;margin-left:4px;}
   table.agrid thead th.dayhead{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2);}
   table.agrid thead th.dayhead.bandstart,table.agrid td.bandstart{border-left:2px solid var(--line-2);}
-  table.agrid th.pausehead,table.agrid td.pausecell{background:repeating-linear-gradient(45deg,#f3f1ea,#f3f1ea 7px,#ece9e1 7px,#ece9e1 14px);font-size:10px;color:var(--muted);text-align:center;vertical-align:middle;letter-spacing:.06em;}
+  table.agrid th.pausehead,table.agrid td.pausecell{background:repeating-linear-gradient(45deg,var(--k27),var(--k27) 7px,var(--k01) 7px,var(--k01) 14px);font-size:10px;color:var(--muted);text-align:center;vertical-align:middle;letter-spacing:.06em;}
   table.agrid th.pausehead{writing-mode:vertical-rl;transform:rotate(180deg);text-transform:uppercase;padding:6px 2px;}
   table.agrid th.room{background:var(--surface-2);text-align:left;padding:6px 8px;font-weight:600;cursor:pointer;vertical-align:middle;}
   table.agrid th.room:hover{background:var(--accent-bg);}
   .rname{font-size:var(--room-fs,12.5px);display:flex;gap:5px;align-items:center;flex-wrap:wrap;}
-  .rcls{font-size:10px;font-weight:700;background:#2a3550;color:#fff;border-radius:4px;padding:0 5px;letter-spacing:.03em;}
+  .rcls{font-size:10px;font-weight:700;background:var(--k26);color:var(--k20);border-radius:4px;padding:0 5px;letter-spacing:.03em;}
   .ruso{font-size:calc(var(--room-fs,12.5px) - 1.5px);color:var(--ink-2);font-weight:400;margin-top:1px;line-height:1.25;}
   table.agrid td.cell{padding:3px;height:var(--cell-h,48px);position:relative;cursor:pointer;transition:background .08s;}
   table.agrid td.cell:hover{box-shadow:inset 0 0 0 2px var(--accent-line);}
@@ -149,18 +375,18 @@
   .cellbtns{position:absolute;right:2px;bottom:2px;display:none;gap:2px;z-index:3;}
   table.agrid td.cell:hover .cellbtns{display:flex;}
   body.painting .cellbtns{display:none!important;}
-  .cellbtns button{padding:0 5px;font-size:11px;line-height:17px;border-radius:5px;background:rgba(255,255,255,.92);}
+  .cellbtns button{padding:0 5px;font-size:11px;line-height:17px;border-radius:5px;background:var(--j01);}
 
   /* blocchi (caselle) */
-  .chip{display:block;padding:3px 6px 4px;border-radius:6px;border:1px solid rgba(0,0,0,.14);background:rgba(255,255,255,.74);margin-bottom:3px;cursor:grab;border-left-width:4px;user-select:none;overflow:hidden;}
+  .chip{display:block;padding:3px 6px 4px;border-radius:6px;border:1px solid rgba(0,0,0,.14);background:var(--j03);margin-bottom:3px;cursor:grab;border-left-width:4px;user-select:none;overflow:hidden;}
   .chip:last-child{margin-bottom:0;}
   .chip:hover{border-color:rgba(0,0,0,.32);}
   .chip .l1{font-weight:600;font-size:var(--chip-fs,12px);line-height:1.25;overflow-wrap:anywhere;}
   .chip .l1 .ic{font-weight:500;color:var(--ink-2);font-size:.88em;}
   .chip .l2{font-size:var(--time-fs,11px);color:var(--ink-2);font-family:var(--mono);letter-spacing:-.02em;}
   .chip .tag{font-size:calc(var(--time-fs,11px) - .5px);color:var(--ink-2);font-style:italic;line-height:1.2;}
-  .chip.txt{text-align:center;font-style:italic;font-weight:500;font-size:var(--txt-fs,10px);line-height:1.2;color:var(--ink-2);border-left-width:1px;border-style:dashed;padding:2px 3px;background:rgba(255,255,255,.45);}
-  .chip.xmark{font-style:normal;font-size:var(--x-fs,13px);line-height:1;color:#7a776c;padding:6px 2px;border:none;background:transparent;}
+  .chip.txt{text-align:center;font-style:italic;font-weight:500;font-size:var(--txt-fs,10px);line-height:1.2;color:var(--ink-2);border-left-width:1px;border-style:dashed;padding:2px 3px;background:var(--j04);}
+  .chip.xmark{font-style:normal;font-size:var(--x-fs,13px);line-height:1;color:var(--k28);padding:6px 2px;border:none;background:transparent;}
   .chip.unk .l1{color:var(--danger);}
   .chip.dragging{opacity:.4;}
   .chip.conflict{outline:2px solid var(--danger);outline-offset:-1px;background:var(--danger-bg)!important;}
@@ -196,7 +422,7 @@
   /* per docente */
   table.tview{border-collapse:collapse;width:100%;background:var(--surface);font-size:12px;border:1px solid var(--line);}
   table.tview th,table.tview td{border:1px solid var(--line);padding:5px 7px;vertical-align:top;}
-  table.tview thead th{background:#2a3550;color:#fff;font-size:11px;text-transform:uppercase;letter-spacing:.05em;text-align:left;}
+  table.tview thead th{background:var(--k26);color:var(--k20);font-size:11px;text-transform:uppercase;letter-spacing:.05em;text-align:left;}
   table.tview td.tname{font-weight:600;white-space:nowrap;background:var(--surface-2);border-left:4px solid var(--line-2);}
   table.tview td.tname .tk{font-weight:400;font-size:11px;color:var(--ink-2);}
   .vmini{display:block;padding:2px 6px;border-radius:5px;margin-bottom:3px;border:1px solid rgba(0,0,0,.12);cursor:pointer;font-size:11.5px;}
@@ -226,7 +452,7 @@
   .modal .row .left{margin-right:auto;display:flex;gap:6px;}
   .seg{display:inline-flex;gap:3px;border:1px solid var(--line-2);border-radius:var(--r);padding:3px;background:var(--surface-2);}
   .seg button{border:1px solid transparent;background:transparent;border-radius:5px;padding:4px 12px;color:var(--ink-2);font-weight:600;}
-  .seg button.on{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .seg button.on{background:var(--accent);border-color:var(--accent);color:var(--k20);}
   .lkrow{display:grid;grid-template-columns:1fr 150px 62px;gap:10px;align-items:center;margin:5px 0;font-size:12.5px;}
   .lkrow label{color:var(--ink-2);}
   .lkrow input[type=range]{width:100%;}
@@ -243,9 +469,9 @@
   table.iptab td:nth-child(2){text-align:left;white-space:nowrap;padding:2px 6px;}
   table.iptab tr.iperr th,table.iptab tr.iperr td{background:var(--warn-bg);color:var(--warn);}
   .pchip{display:inline-block;min-width:22px;padding:0 3px;border-radius:4px;font-size:10px;line-height:16px;font-weight:700;border:1px solid rgba(0,0,0,.14);}
-  .pfree{background:#fff280;color:#4a4200;} .pcoro{background:#a9d8f5;color:#0d3d5c;} .pgym{background:#fed9ce;color:#7a2e1a;}
-  .pbusy{background:#f1f0eb;color:#8a8980;font-weight:500;} .pnone{color:#bbb;border-style:dashed;background:transparent;}
-  .gwarnbox{background:#fdeccd;border-left:3px solid #e8c98a;color:#7a5b1e;border-radius:6px;padding:7px 11px;font-size:12.5px;margin:8px 0;}
+  .pfree{background:var(--k29);color:var(--k30);} .pcoro{background:var(--k31);color:var(--k32);} .pgym{background:var(--k33);color:var(--k34);}
+  .pbusy{background:var(--k35);color:var(--k06);font-weight:500;} .pnone{color:var(--k36);border-style:dashed;background:transparent;}
+  .gwarnbox{background:var(--k37);border-left:3px solid var(--k38);color:var(--k39);border-radius:6px;padding:7px 11px;font-size:12.5px;margin:8px 0;}
   .gnotebox{background:var(--surface-2);border-left:3px solid var(--line-2);border-radius:6px;padding:6px 11px;font-size:12.5px;margin:8px 0;}
   .swrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
   .ferr{color:var(--danger);font-size:12px;min-height:16px;}
@@ -277,12 +503,12 @@
   .guide-main kbd{font-family:var(--mono);font-size:11.5px;background:var(--surface-2);border:1px solid var(--line-2);border-bottom-width:2px;border-radius:4px;padding:0 5px;}
   .guide-main a.gl{color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:2px;}
   .guide-main .gnote{background:var(--surface-2);border-left:3px solid var(--line-2);border-radius:6px;padding:7px 11px;font-size:12.5px;margin:10px 0;}
-  .guide-main .gwarn{background:#fdeccd;border-left:3px solid #e8c98a;color:#7a5b1e;border-radius:6px;padding:7px 11px;font-size:12.5px;margin:10px 0;}
+  .guide-main .gwarn{background:var(--k37);border-left:3px solid var(--k38);color:var(--k39);border-radius:6px;padding:7px 11px;font-size:12.5px;margin:10px 0;}
   .gnav{display:flex;justify-content:space-between;gap:10px;margin-top:20px;padding-top:12px;border-top:1px solid var(--line);}
   .gnav .gitem{width:auto;border:1px solid var(--line);background:var(--surface);}
-  mark{background:#fdeccd;padding:0 2px;border-radius:3px;}
+  mark{background:var(--k37);padding:0 2px;border-radius:3px;}
 
-  .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:8px;font-size:13px;z-index:100;opacity:0;pointer-events:none;transition:opacity .2s;}
+  .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--k20);padding:9px 16px;border-radius:8px;font-size:13px;z-index:100;opacity:0;pointer-events:none;transition:opacity .2s;}
   .toast.show{opacity:.96;}
   .printhead{display:none;}
   .empty{padding:30px;text-align:center;color:var(--muted);}
@@ -315,28 +541,28 @@
   }
   /* ---------- STAMPA / PDF: versione leggera, costruita a parte ---------- */
   @media print{
-    body{background:#fff!important;}
+    body{background:var(--k20)!important;}
     body > *:not(#printArea){display:none!important;}
-    #printArea{display:block!important;font-family:var(--pfont,Helvetica,Arial,sans-serif);font-size:var(--pfs,8pt);color:#000;line-height:1.2;}
+    #printArea{display:block!important;font-family:var(--pfont,Helvetica,Arial,sans-serif);font-size:var(--pfs,8pt);color:var(--k40);line-height:1.2;}
   }
   .psec{break-after:page;page-break-after:always;}
   .psec:last-child{break-after:auto;page-break-after:auto;}
   .psec.cont{break-after:auto;page-break-after:auto;margin-bottom:6mm;}
-  .phead{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5pt solid #000;margin:0 0 2mm;padding-bottom:1mm;}
+  .phead{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5pt solid var(--k40);margin:0 0 2mm;padding-bottom:1mm;}
   .phead b{font-size:1.5em;}
   .phead span{font-size:1em;}
   table.ptab{width:100%;border-collapse:collapse;table-layout:fixed;}
-  table.ptab th,table.ptab td{border:.5pt solid #777;padding:.5mm .8mm;vertical-align:top;overflow:hidden;}
-  table.ptab thead th{background:#e6e6e6;font-weight:bold;text-align:center;font-size:.95em;}
-  table.ptab thead th.pband{background:#2a3550;color:#fff;}
-  table.ptab th.proom{text-align:left;background:#eeeeee;font-weight:bold;}
+  table.ptab th,table.ptab td{border:.5pt solid var(--k41);padding:.5mm .8mm;vertical-align:top;overflow:hidden;}
+  table.ptab thead th{background:var(--k42);font-weight:bold;text-align:center;font-size:.95em;}
+  table.ptab thead th.pband{background:var(--k26);color:var(--k20);}
+  table.ptab th.proom{text-align:left;background:var(--k43);font-weight:bold;}
   table.ptab thead th.pfloor{text-align:left;vertical-align:middle;font-size:1.9em;font-family:Georgia,'Times New Roman',serif;font-weight:bold;padding:1.5mm 2mm;}
   table.ptab thead th.pband b.pore{font-size:1.15em;}
   table.ptab th.proom .prn{font-weight:bold;}
-  table.ptab th.proom .pcls{display:inline-block;background:#2a3550;color:#fff;border-radius:1.2mm;padding:0 1.3mm;margin-left:1mm;font-size:.92em;font-weight:bold;letter-spacing:.02em;}
+  table.ptab th.proom .pcls{display:inline-block;background:var(--k26);color:var(--k20);border-radius:1.2mm;padding:0 1.3mm;margin-left:1mm;font-size:.92em;font-weight:bold;letter-spacing:.02em;}
   table.ptab th.proom small{display:block;font-weight:normal;font-size:.85em;}
-  table.ptab td.ppause{background:#f2f2f2;}
-  table.ptab th.ppause{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:normal;font-size:.8em;background:#f2f2f2;}
+  table.ptab td.ppause{background:var(--k44);}
+  table.ptab th.ppause{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:normal;font-size:.8em;background:var(--k44);}
   table.ptab tr{break-inside:avoid;page-break-inside:avoid;}
   .pb{display:block;margin-bottom:.6mm;}
   .pb:last-child{margin-bottom:0;}
@@ -344,9 +570,9 @@
   .pb .pt{display:block;font-size:.9em;}
   .pb .pn{display:block;font-size:.85em;font-style:italic;}
   .ptx{display:block;text-align:center;font-style:italic;font-size:var(--ptxt,.8em);}
-  .px{display:block;text-align:center;color:#666;}
+  .px{display:block;text-align:center;color:var(--k45);}
   .pleg{margin-top:2mm;font-size:.9em;display:flex;flex-wrap:wrap;gap:3mm;}
-  .pleg i{display:inline-block;width:3mm;height:3mm;border:.5pt solid #777;vertical-align:middle;margin-right:1mm;}
+  .pleg i{display:inline-block;width:3mm;height:3mm;border:.5pt solid var(--k41);vertical-align:middle;margin-right:1mm;}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
 </style>
 </head>
@@ -383,6 +609,11 @@
         <button data-bk="sospendi" id="bkMenuSosp">⏸ Sospendi il backup automatico</button>
         <button data-bk="stacca" id="bkMenuTogli">✕ Togli la cartella</button>
         <div class="mhead" id="bkMenuStato" style="font-weight:400;opacity:.75;white-space:normal;max-width:300px;text-transform:none;letter-spacing:0;line-height:1.4;padding-top:2px"></div>
+        <hr>
+        <div class="mhead">Aspetto</div>
+        <button data-tema-set="auto"   id="temaVoce-auto">○  Automatica</button>
+        <button data-tema-set="chiara" id="temaVoce-chiara">○  Chiara</button>
+        <button data-tema-set="scura"  id="temaVoce-scura">○  Scura</button>
       </div>
     </div>
 
@@ -1857,6 +2088,193 @@ const noApiMsg = 'Questo browser non permette di scegliere una cartella: usa Chr
    Se la cartella sta dentro Google Drive, ci pensa Drive a portarla
    in rete: il programma scrive su disco e basta.
    ===================================================================== */
+
+/* =====================================================================
+   ASPETTO: CHIARA, SCURA, AUTOMATICA
+   La scelta vale per tutti i programmi del liceo aperti sullo stesso
+   computer, perche' la chiave e' la stessa. "Automatica" segue
+   l'impostazione del sistema, quindi la sera diventa scura da sola.
+   ===================================================================== */
+
+/* =====================================================================
+   LE TINTE MESSE A MANO SULLE CASELLE
+   Stessa regola del CSS, applicata ai colori che il programma scrive
+   negli attributi style: in scuro diventano velature scure della
+   stessa tinta, in chiaro tornano quelle di sempre.
+   ===================================================================== */
+const TINTE = (() => {
+  const lin = c => { c /= 255; return c <= 0.04045 ? c/12.92 : Math.pow((c+0.055)/1.055, 2.4); };
+  const slin = c => 255 * (c <= 0.0031308 ? 12.92*c : 1.055*Math.pow(c, 1/2.4) - 0.055);
+  const cbrt = Math.cbrt;
+
+  function leggi(v){
+    v = String(v || '').trim();
+    let m = v.match(/^#([0-9a-f]{3,8})$/i);
+    if(m){ let h = m[1];
+      if(h.length === 3) h = h.split('').map(c => c+c).join('');
+      if(h.length === 4) h = h.split('').map(c => c+c).join('');
+      const a = h.length === 8 ? parseInt(h.slice(6,8),16)/255 : 1;
+      return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16), a];
+    }
+    m = v.match(/^rgba?\(([^)]+)\)$/i);
+    if(m){ const n = m[1].split(/[,\s\/]+/).filter(Boolean).map(parseFloat);
+      if(n.length >= 3) return [n[0], n[1], n[2], n.length > 3 ? n[3] : 1]; }
+    return null;
+  }
+  function oklab(r,g,b){
+    const R=lin(r), G=lin(g), B=lin(b);
+    const l=cbrt(0.4122214708*R+0.5363325363*G+0.0514459929*B);
+    const m=cbrt(0.2119034982*R+0.6806995451*G+0.1073969566*B);
+    const s=cbrt(0.0883024619*R+0.2817188376*G+0.6299787005*B);
+    return [0.2104542553*l+0.7936177850*m-0.0040720468*s,
+            1.9779984951*l-2.4285922050*m+0.4505937099*s,
+            0.0259040371*l+0.7827717662*m-0.8086757660*s];
+  }
+  function daOklab(L,A,B){
+    const l=Math.pow(L+0.3963377774*A+0.2158037573*B,3);
+    const m=Math.pow(L-0.1055613458*A-0.0638541728*B,3);
+    const s=Math.pow(L-0.0894841775*A-1.2914855480*B,3);
+    const f=v=>Math.max(0,Math.min(255,Math.round(slin(v))));
+    return [f(+4.0767416621*l-3.3077115913*m+0.2309699292*s),
+            f(-1.2684380046*l+2.6097574011*m-0.3413193965*s),
+            f(-0.0041960863*l-0.7034186147*m+1.7076147010*s)];
+  }
+  function scala(L){
+    if(L>=0.97) return 0.205; if(L>=0.93) return 0.239; if(L>=0.87) return 0.313;
+    if(L>=0.78) return 0.375; if(L>=0.60) return 0.560; if(L>=0.40) return 0.704;
+    if(L>=0.22) return 0.894; return 0.957;
+  }
+  function scuro(v, testo){
+    const c = leggi(v); if(!c) return null;
+    const [r,g,b,a] = c;
+    const [L,A,B] = oklab(r,g,b);
+    const C = Math.hypot(A,B), H = Math.atan2(B,A);
+    let Ln, Cn;
+    if(testo){
+      /* il testo non diventa mai una velatura scura: se e' gia'
+         chiaro resta chiaro, se e' scuro si schiarisce */
+      if(L >= 0.72){ Ln = Math.max(L, 0.78); Cn = Math.min(C*1.1, 0.12); }
+      else if(C >= 0.06){ Ln = Math.max(0.68, Math.min(0.86, 1.25-L)); Cn = Math.min(C*1.15, 0.13); }
+      else { Ln = scala(L); Cn = Math.min(C, 0.03); }
+      const q = daOklab(Ln, Cn*Math.cos(H), Cn*Math.sin(H));
+      return a < 1 ? 'rgba('+q[0]+','+q[1]+','+q[2]+','+a+')' : 'rgb('+q[0]+','+q[1]+','+q[2]+')';
+    }
+    if(L >= 0.84 && C >= 0.012){ Ln = 0.286; Cn = Math.min(C*2.2, 0.050); }
+    else if(L >= 0.40 && L < 0.84 && C >= 0.06){ Ln = Math.max(0.62, Math.min(0.82, 1.25-L)); Cn = Math.min(C*1.15, 0.13); }
+    else if(L < 0.40 && C >= 0.09){ Ln = 0.72; Cn = Math.min(C*1.2, 0.12); }
+    else { Ln = scala(L); Cn = Math.min(C, 0.022); }
+    const [rr,gg,bb] = daOklab(Ln, Cn*Math.cos(H), Cn*Math.sin(H));
+    return a < 1 ? 'rgba('+rr+','+gg+','+bb+','+a+')' : 'rgb('+rr+','+gg+','+bb+')';
+  }
+
+  const PROP = ['backgroundColor', 'color', 'borderColor', 'borderLeftColor',
+                'borderTopColor', 'borderRightColor', 'borderBottomColor'];
+  const inScuro = () => {
+    const t = document.documentElement.dataset.tema;
+    return t === 'scura' || (t === 'auto' &&
+      window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  };
+
+  let inCorso = false;
+  function passa(){
+    if(inCorso) return;
+    inCorso = true;
+    try{
+      const scura = inScuro();
+      const nodi = document.querySelectorAll('[style]');
+      for(const el of nodi){
+        for(const prop of PROP){
+          const chiave = 'tinta' + prop;
+          let orig = el.dataset[chiave];
+          const ora = el.style[prop];
+          if(orig === undefined){
+            if(!ora) continue;            /* non ha questo colore in linea */
+            orig = ora; el.dataset[chiave] = orig;
+          }
+          if(scura){
+            const n = scuro(orig, prop === 'color');
+            if(n && el.style[prop] !== n) el.style[prop] = n;
+          }else if(el.style[prop] !== orig){
+            el.style[prop] = orig;
+          }
+        }
+      }
+    }catch(e){}
+    inCorso = false;
+  }
+
+  let attesa = null;
+  const presto = () => { clearTimeout(attesa); attesa = setTimeout(passa, 60); };
+
+  function avvia(){
+    passa();
+    try{
+      new MutationObserver(m => {
+        for(const x of m){
+          if(x.type === 'childList' && x.addedNodes.length) return presto();
+          if(x.type === 'attributes') return presto();
+        }
+      }).observe(document.body, {childList:true, subtree:true,
+                                 attributes:true, attributeFilter:['style']});
+    }catch(e){}
+    try{
+      const mq = window.matchMedia('(prefers-color-scheme: dark)');
+      const f = () => presto();
+      mq.addEventListener ? mq.addEventListener('change', f) : mq.addListener(f);
+    }catch(e){}
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', avvia);
+  else avvia();
+  return {passa, presto, scuro};
+})();
+
+const TEMA = (() => {
+  const CHIAVE = 'liceo_tema';
+  const VOCI = [['auto', 'Automatica', 'segue il sistema'],
+                ['chiara', 'Chiara', ''],
+                ['scura', 'Scura', '']];
+  function attuale(){
+    try{ const v = localStorage.getItem(CHIAVE);
+         return (v === 'chiara' || v === 'scura' || v === 'auto') ? v : 'auto'; }
+    catch(e){ return 'auto'; }
+  }
+  function applica(v){
+    document.documentElement.dataset.tema = v;
+    try{ localStorage.setItem(CHIAVE, v); }catch(e){}
+    try{ TINTE.passa(); }catch(e){}
+    disegna();
+    try{ if(typeof toast === 'function')
+      toast('Aspetto: ' + (VOCI.find(x => x[0] === v) || [,v])[1].toLowerCase()); }catch(e){}
+  }
+  function disegna(){
+    const v = attuale();
+    VOCI.forEach(([k]) => {
+      const b = document.getElementById('temaVoce-' + k);
+      if(!b) return;
+      const [, lbl, nota] = VOCI.find(x => x[0] === k);
+      b.textContent = (v === k ? '\u25cf  ' : '\u25cb  ') + lbl + (nota ? '  (' + nota + ')' : '');
+      b.setAttribute('aria-pressed', v === k ? 'true' : 'false');
+    });
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('[data-tema-set]');
+    if(!a) return;
+    e.preventDefault();
+    applica(a.getAttribute('data-tema-set'));
+  });
+  /* se e' su "automatica", segue il sistema anche a pagina aperta */
+  try{
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const f = () => { if(attuale() === 'auto') disegna(); };
+    mq.addEventListener ? mq.addEventListener('change', f) : mq.addListener(f);
+  }catch(e){}
+  if(document.readyState === 'loading')
+    document.addEventListener('DOMContentLoaded', disegna);
+  else setTimeout(disegna, 0);
+  document.addEventListener('click', () => setTimeout(disegna, 0), true);
+  return {applica, attuale, disegna};
+})();
+
 const AUTOBK = (() => {
   const NOME_APP   = 'Aule Docenti';
   const ATTESA     = 120000;      /* 2 minuti fra un backup e il successivo */
@@ -2077,33 +2495,7 @@ const AUTOBK = (() => {
     else if(v === 'consenti') consenti();
     else if(v === 'sospendi') sospendi();
     else if(v === 'stacca') stacca();
-    else if(v === 'chiudiAvviso'){ const d = document.getElementById('bkAvviso'); if(d) d.remove(); }
   });
-
-  /* --- la versione pubblicata su GitHub lo dice chiaramente --------
-     I dati inseriti li' restano nel browser di chi li scrive, come in
-     locale, ma la pagina parte da nomi di fantasia e non e' la copia
-     di lavoro: meglio che si veda a colpo d'occhio.                  */
-  function avvisoPubblico(){
-    if(!pubblico || document.getElementById('bkAvviso')) return;
-    const d = document.createElement('div');
-    d.id = 'bkAvviso';
-    d.setAttribute('style', 'position:sticky;top:0;z-index:9999;padding:9px 14px;'
-      + 'background:#fdf4e3;border-bottom:1px solid #eed8ba;color:#8a5a00;'
-      + 'font:13px/1.45 -apple-system,system-ui,sans-serif');
-    d.innerHTML = '<b>Versione pubblica di prova.</b> I nomi che vedi sono inventati. '
-      + 'Quello che scrivi qui resta salvato solo in questo browser, su questo dispositivo, '
-      + 'e non arriva a nessun altro. Il backup automatico funziona anche qui, '
-      + 'dal computer: scrive nella cartella che scegli tu. '
-      + '<a href="#" data-bk="chiudiAvviso" style="color:inherit">nascondi</a>';
-    (document.body.firstChild ? document.body.insertBefore(d, document.body.firstChild)
-                              : document.body.appendChild(d));
-  }
-  if(pubblico){
-    if(document.readyState === 'loading')
-      document.addEventListener('DOMContentLoaded', avvisoPubblico);
-    else avvisoPubblico();
-  }
 
   document.addEventListener('click', () => { setTimeout(() => { try{ mostraMenu(); }catch(e){} }, 0); }, true);
   if(document.readyState === 'loading')
@@ -3097,6 +3489,17 @@ async function openOrarioDialog(){
    GUIDA INTERNA — da aggiornare a ogni modifica del programma
    ===================================================================== */
 const GUIDE = [
+ {id:'aspetto', t:'Aspetto: chiara, scura, automatica', icon:'🌙', k:'aspetto tema chiaro scuro scura notte dark mode colori schermo occhi luminosita', body:`
+  <p>Nel menù <b>File</b> (in Organico: <b>Progetto</b>), in fondo, c'è la sezione <b>Aspetto</b> con tre possibilità:</p>
+  <ul>
+   <li><b>Automatica</b>: segue l'impostazione del Mac, quindi la sera diventa scura da sola. È quella predefinita.</li>
+   <li><b>Chiara</b>: sempre chiara, come è sempre stato.</li>
+   <li><b>Scura</b>: sempre scura.</li>
+  </ul>
+  <p>La scelta vale per <b>tutti</b> i programmi del liceo aperti sullo stesso computer: si imposta una volta e la seguono tutti.</p>
+  <p>I colori della modalità scura non sono scelti a caso: vengono da quelli chiari conservando la tinta e ribaltando la chiarezza, così il verde resta verde e il rosso resta rosso e la <b>legenda dei colori continua a voler dire quello che vuol dire</b>. Anche le campiture che metti a mano sulle caselle vengono trasformate, e tornano come prima quando torni alla modalità chiara: il colore che hai scelto non si perde.</p>
+  <p>In <b>stampa</b> vale sempre la modalità chiara, qualunque sia quella a schermo: sulla carta il nero su bianco si legge meglio e consuma meno inchiostro.</p>
+  <p>Una cosa da sapere: le poche parti che nella modalità chiara sono già scure — per esempio la fascia blu scuro in testa alla griglia — nella modalità scura diventano chiare. È il rovescio della stessa medaglia, restano leggibili ma danno nell'occhio: se qualcuna ti dà fastidio, segnalala e la sistemo a mano.</p>`},
  {id:'backupauto', t:'Backup automatico su Google Drive', icon:'🔄', body:`
   <p>Il programma può salvare da solo una copia del lavoro in una cartella del computer. Se quella cartella sta dentro <b>Google Drive</b>, ci pensa Drive a portarla in rete: il programma scrive su disco e basta.</p>
   <h4>Una cartella per programma</h4>
@@ -3112,7 +3515,7 @@ const GUIDE = [
    <li><b>Serve Chrome o Edge su computer.</b> Safari non permette a una pagina di scrivere in una cartella, e su iPad e iPhone non è possibile. Lì resta il salvataggio a mano.</li>
    <li><b>A ogni riapertura il browser può richiedere il permesso</b> sulla cartella: la riga di stato lo dice e basta un clic su <i>consenti</i>. Finché non lo dai, il backup resta fermo.</li>
    <li><b>Se sposti o rinomini la cartella</b> il collegamento si rompe: il programma lo segnala e basta riscegliere la cartella.</li>
-   <li><b>Sulla versione pubblicata su internet</b> il backup funziona allo stesso modo, purché tu la apra dal computer: scrive nella cartella che scegli tu e nulla torna in rete. La fascia in cima ricorda soltanto che quella pagina parte da nomi inventati.</li>
+   <li><b>Sulla versione pubblicata su internet</b> il backup funziona allo stesso modo, purché tu la apra dal computer: scrive nella cartella che scegli tu e nulla torna in rete.</li>
   </ul>
   <p>Nella riga di stato trovi anche <b>sospendi</b>, per fermarlo temporaneamente, <b>cambia</b> per indicare un'altra cartella e <b>togli</b> per dimenticarla del tutto. I file già scritti restano dove sono.</p>
   <p>Resta vero quello che valeva prima: il backup automatico è una rete di sicurezza in più, non un motivo per smettere di salvare il progetto a mano prima delle operazioni importanti.</p>
