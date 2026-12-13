@@ -1673,7 +1673,6 @@ const AUTOBK = (() => {
   const NOME_APP   = 'Orario';
   const ATTESA     = 120000;      /* 2 minuti fra un backup e il successivo */
   const CONTROLLO  = 15000;       /* ogni quanto il programma si guarda intorno */
-  const RADICE     = 'Backup automatico';
 
   const pubblico = /(^|\.)github\.io$/i.test(location.hostname);
   const disponibile = typeof window.showDirectoryPicker === 'function';
@@ -1707,7 +1706,10 @@ const AUTOBK = (() => {
       }catch(e){ rej(e); } };
     });
   }
-  const chiave = () => 'anno:' + anno();
+  /* una cartella per programma e per anno: l'Orario e l'Organico
+     non devono finire nello stesso posto */
+  const chiave = () => 'app:' + NOME_APP + ':' + anno();
+  const sigla = () => NOME_APP.toLowerCase().replace(/[^a-z]+/g, '-');
 
   let cartella = null;      /* handle della cartella dell'anno            */
   let permesso = false;     /* il browser ci lascia scrivere?             */
@@ -1750,7 +1752,8 @@ const AUTOBK = (() => {
     }
     try{
       const h = await window.showDirectoryPicker(
-        {id:'liceo-backup-' + anno(), mode:'readwrite', startIn: cartella || 'documents'});
+        {id:'liceo-bk-' + sigla() + '-' + anno(), mode:'readwrite',
+         startIn: cartella || 'documents'});
       if(!h) return;
       if(!(await permessoDi(h, true))){ toast('Permesso negato sulla cartella'); return; }
       cartella = h; permesso = true; errore = ''; sospeso = false;
@@ -1791,11 +1794,7 @@ const AUTOBK = (() => {
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const nomeCartella = () => (cartella && cartella.name) ? sic(cartella.name) : 'la cartella scelta';
 
-  const dueCifre = n => String(n).padStart(2, '0');
-  function dataOggi(){
-    const d = new Date();
-    return d.getFullYear() + '-' + dueCifre(d.getMonth() + 1) + '-' + dueCifre(d.getDate());
-  }
+  const nomeFile = () => NOME_APP.replace(/ /g, '_') + '_backup_automatico_' + anno() + '.json';
 
   async function scrivi(forza){
     if(!disponibile || sospeso || inCorso) return false;
@@ -1805,14 +1804,13 @@ const AUTOBK = (() => {
     inCorso = true;
     try{
       const testo = JSON.stringify(buildBackupObject(), null, 1);
-      let d = await cartella.getDirectoryHandle(RADICE, {create:true});
-      d = await d.getDirectoryHandle(NOME_APP, {create:true});
-      const base = NOME_APP + ' ' + anno() + ' - ';
-      for(const nome of [base + 'ultimo.json', base + dataOggi() + '.json']){
-        const f = await d.getFileHandle(nome, {create:true});
-        const w = await f.createWritable();
-        await w.write(testo); await w.close();
-      }
+      /* un file solo, riscritto ogni volta, dentro la cartella che
+         hai scelto: niente sottocartelle e niente copie che si
+         accumulano. La cronologia resta quella dei salvataggi che
+         fai a mano. */
+      const f = await cartella.getFileHandle(nomeFile(), {create:true});
+      const w = await f.createWritable();
+      await w.write(testo); await w.close();
       ultimo = Date.now(); sporco = false; errore = '';
     }catch(e){
       /* il caso tipico: la cartella e' stata spostata o il permesso e' decaduto */
@@ -1873,8 +1871,8 @@ const AUTOBK = (() => {
       else if(!permesso) t = 'In attesa del tuo permesso sulla cartella: clicca qui sopra.';
       else if(sospeso) t = 'Sospeso. La cartella resta '
         + (cartella.name ? '\u00ab' + cartella.name + '\u00bb' : 'quella scelta') + '.';
-      else t = (cartella.name ? 'Attivo nella cartella \u00ab' + cartella.name + '\u00bb'
-                              : 'Attivo nella cartella scelta')
+      else t = (cartella.name ? 'Attivo in \u00ab' + cartella.name + '\u00bb, file '
+                                + nomeFile() : 'Attivo nella cartella scelta')
              + (ultimo ? ', ultimo salvataggio alle ' + new Date(ultimo).toLocaleTimeString('it-IT',
                  {hour:'2-digit', minute:'2-digit'}) : ': nessun salvataggio ancora');
       st.textContent = t;
@@ -9779,17 +9777,14 @@ let guidePick='avvio', guideSearch='';
 const GUIDE=[
  {id:'backupauto', t:'Backup automatico su Google Drive', icon:'🔄', body:`
   <p>Il programma può salvare da solo una copia del lavoro in una cartella del computer. Se quella cartella sta dentro <b>Google Drive</b>, ci pensa Drive a portarla in rete: il programma scrive su disco e basta.</p>
-  <h4>Una cartella per anno scolastico</h4>
-  <p>Le cartelle sono <b>due</b>, una per annata: quella del 2026/27 e quella del 2027/28. Ogni programma scrive in quella del proprio anno, e l'anno lo capisce <b>dal nome del file</b> che hai aperto. La scelta si fa <b>una volta sola</b> e vale per tutti e tre i programmi: se scegli la cartella del 2026/27 qui, Orario e Aule Docenti la trovano già pronta.</p>
-  <p>Per attivarlo apri il menù <b>File</b> (in Organico: <b>Progetto</b>), sezione <b>Backup automatico</b>, e clicca <b>Scegli la cartella del backup…</b>, indicando la cartella dell'anno dentro Google Drive. Gli stessi comandi stanno anche nella riga di stato in alto. Il programma non memorizza un percorso scritto: un browser non può farlo. Conserva un <i>riferimento</i> che il sistema gli restituisce, e che resta valido anche chiudendo tutto.</p>
+  <h4>Una cartella per programma</h4>
+  <p>Ogni programma ha la <b>sua</b> cartella: quella dell'Orario, quella dell'Organico, quella di Aule Docenti — le stesse che già usi su Drive per i salvataggi a mano. Si sceglie una volta sola per programma, e l'Organico del 2027/28 ha la sua, distinta da quella del 2026/27 (l'anno il programma lo capisce dal nome del file che hai aperto).</p>
+  <p>Per attivarlo apri il menù <b>File</b> (in Organico: <b>Progetto</b>), sezione <b>Backup automatico</b>, e clicca <b>Scegli la cartella del backup…</b>. Il programma non memorizza un percorso scritto: un browser non può farlo. Conserva un <i>riferimento</i> che il sistema gli restituisce, e che resta valido anche chiudendo tutto. Gli stessi comandi stanno anche nella riga di stato in alto.</p>
   <h4>Che cosa scrive, e quando</h4>
-  <p>Dentro la cartella dell'anno crea <code>Backup automatico/Orario/</code> e vi tiene due file:</p>
-  <ul>
-   <li><b>Orario &lt;anno&gt; - ultimo.json</b>: riscritto a ogni salvataggio, è sempre lo stato più recente;</li>
-   <li><b>Orario &lt;anno&gt; - &lt;data&gt;.json</b>: uno per giornata di lavoro, così resta la cronologia dei giorni.</li>
-  </ul>
-  <p>Il salvataggio scatta a ogni modifica, ma non più di una volta ogni <b>due minuti</b>, e un'ultima volta quando chiudi la pagina. <b>Nessun file viene mai cancellato</b>: se qualcosa va storto, l'ultima versione buona è sempre lì.</p>
-  <p>Sono gli stessi file che apri con <b>Carica progetto</b>: un backup automatico si riapre esattamente come uno fatto a mano.</p>
+  <p>Scrive <b>un solo file</b>, dentro la cartella che hai scelto, senza creare sottocartelle:</p>
+  <p><code>Orario_backup_automatico_&lt;anno&gt;.json</code></p>
+  <p>Lo riscrive ogni volta, quindi contiene sempre lo stato più recente e non si accumula nulla. Il salvataggio scatta a ogni modifica, ma non più di una volta ogni <b>due minuti</b>, e un'ultima volta quando chiudi la pagina.</p>
+  <p>È lo stesso formato che apri con <b>Carica progetto</b>: un backup automatico si riapre esattamente come uno fatto a mano. Siccome il file è uno solo e viene sovrascritto, la <b>cronologia</b> resta affidata ai salvataggi che fai tu a mano, con la data nel nome.</p>
   <h4>Quando non funziona</h4>
   <ul>
    <li><b>Serve Chrome o Edge su computer.</b> Safari non permette a una pagina di scrivere in una cartella, e su iPad e iPhone non è possibile. Lì resta il salvataggio a mano.</li>
