@@ -12366,7 +12366,7 @@ const XSD_SEZIONI = [
    d:'Le lezioni gia\u0300 collocate, viste dal lato di chi le fa.',
    righe:[
     ['perdocente',     'Una riga per lezione, raggruppate per docente: giorno, ora, attivit\u00e0, classe e aula.'],
-    ['docentigriglia', 'Un foglio per ogni docente con la griglia della settimana, impaginata come la stampa: quello da consegnare in copia a ciascuno.'],
+    ['docentigriglia', 'La griglia della settimana di ogni docente, una sotto l\u2019altra in un unico foglio; in stampa ogni docente esce su una pagina sua.'],
     ['perallievo',     'Una riga per lezione, raggruppate per allievo: giorno, ora, attivit\u00e0, docente e aula.']]},
 
   {t:'Laboratori', acc:'var(--xsd-a2)',
@@ -12401,6 +12401,8 @@ function xsdRighe(n){
 }
 function xsdConta(k){
   const sp = XS_SHEETS[k]; if(!sp) return 0;
+  /* se non manca nulla il foglio contiene solo un avviso: non e' una riga */
+  if(k === 'dacollocare') return state.activities.filter(a => !a.day).length;
   try{ return xsdRighe(sp.fn()); }catch(e){ return 0; }
 }
 function xsdRiga(k, che, acc){
