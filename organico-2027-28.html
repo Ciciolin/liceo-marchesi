@@ -1228,7 +1228,7 @@ button.fixabbr:hover{border-color:var(--accent);color:var(--accent)}
 .solo-stampa{display:none}
 .fuori-filtro{display:none!important}
 @media print{
-  .cerca,.navbar,.fbar,.stato-riga,.aiuto,.logo,.ctab-b i{display:none!important}
+  .df,.cerca,.navbar,.fbar,.stato-riga,.aiuto,.logo,.ctab-b i{display:none!important}
   .solo-stampa{display:block}
   .rtab .rn{display:inline!important;border:none;background:none;padding:0;font:inherit;color:#8a93a6}
 }
@@ -1356,6 +1356,19 @@ details.params>summary{font-family:var(--sans);font-size:13.5px;padding:10px 16p
 .cat-row{flex-wrap:wrap;overflow:visible}
 .cat-post{box-shadow:var(--shadow)}
 .cat-prow .psub{text-transform:none;letter-spacing:0;margin:0;font-weight:500}
+
+.df{margin:12px 12px 0;border:1px solid var(--k77);border-radius:10px;background:var(--warn-soft);padding:10px 14px}
+.df-ok{background:var(--paper);border-color:var(--line)}
+.df h3{margin:0;font-size:13.5px;font-weight:650;color:var(--warn)}.df-ok h3{color:var(--ok)}
+.df ul{list-style:none;margin:6px 0 0;padding:0}
+.df li{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--k77);font-size:12.5px;line-height:1.45}
+.df-ok li{border-color:var(--line)}
+.df em{font-style:normal;color:var(--ink-soft)}
+.df-n{font-size:16px;font-variant-numeric:tabular-nums;text-align:right;color:var(--ink-soft)}.df-n.piu,.df-n.meno{color:var(--warn)}
+.df-a{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.df-a button,.df-a select{font:inherit;font-size:12px;padding:4px 10px;border-radius:7px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);max-width:230px}
+.df-a button.ghost{border-color:transparent;background:none;color:var(--accent)}
+.df-s{margin:7px 0 0;font-size:12.5px;color:var(--ink-soft)}
 
 /* movimenti e consenso: l'intestazione della classe resta in vista */
 .mv-cls,.cs-cls{overflow:clip}
@@ -2407,8 +2420,11 @@ function diagnosiFab(r){
     out.push({t:'warn', h:`Il monte ore basterebbe per <b>${r.intere}
       ${r.intere===1?'cattedra':'cattedre'}</b>, ma qui non \u00e8 segnata nessuna cattedra di ruolo.`});
   }
-  if(r.libere<0)
-    out.push({t:'err', h:`Nelle cattedre risultano <b>${-r.libere} ore in pi\u00f9</b> del monte ore calcolato:
+  const servizio=oreServ(state.cattedre.filter(p=>p.key===r.key)), troppe=-r.libere-servizio;
+  if(r.libere<0&&servizio&&troppe<=0)
+    out.push({t:'info', h:`Oltre al monte ore ci sono <b>${-r.libere} ${r.libere===-1?'ora':'ore'} a disposizione</b> dei docenti: non \u00e8 un errore.`});
+  else if(r.libere<0)
+    out.push({t:'err', h:`Nelle cattedre risultano <b>${troppe} ore in pi\u00f9</b> del monte ore calcolato:
       va rivisto l'elenco delle righe nella scheda Cattedre.`});
   else if(libere>0 && r.mancaRuolo===0)
     out.push({t:'info', h:`Restano <b>${libere} ore</b> non assegnate a nessuna cattedra.`});
@@ -3147,7 +3163,7 @@ function renderMovimenti(){
       </div>
       <p class="mv-note">Qui ci sono <b>tutte</b> le ore che un docente ha in cattedra senza un allievo davanti:
         quelle messe a mano con <b>+ disposizione</b> \u2014 sorveglianza, potenziamento, l'ora a disposizione di
-        strumento \u2014 e quelle rimaste libere perch\u00e9 l'allievo si \u00e8 ritirato o trasferito. Contano tutte nel monte
+        strumento \u2014 e quelle rimaste libere perch\u00e9 l'allievo si \u00e8 ritirato o trasferito. Contano tutte nelle 18
         ore del docente; nella scheda <b>Cattedre</b> le righe sono scritte in ambra.</p>
       <table class="mv-tab"><thead><tr><th>Docente</th><th>Ore senza allievo</th><th class="num">Tot.</th></tr></thead>
       <tbody>${righe}</tbody></table></div>`;
@@ -3604,6 +3620,137 @@ function wireTabStrip(box){
   if(act && act.scrollIntoView) setTimeout(()=>{ try{ act.scrollIntoView({inline:'center', block:'nearest'}); }catch(e){} }, 30);
 }
 
+/* ===================================================================
+   PERCHE' UNA CLASSE DI CONCORSO NON TORNA
+   Mette a confronto, allievo per allievo e gruppo per gruppo, le ore
+   dovute (elenco allievi + laboratori) con quelle in cattedra. Le ore a
+   disposizione stanno a parte: sono del docente, non del monte ore.
+   d = ore in cattedra meno ore dovute.
+   =================================================================== */
+function chiaveGruppo(g){
+  if(g.fam==='coro') return 'canto';
+  if(g.fam==='archi') return g.leader==='violoncello'?'violoncello':'violino';
+  if(g.fam==='fiati') return ['clarinetto','sassofono'].includes(g.leader)?g.leader:'flauto';
+  return ['percussioni','canto'].includes(g.leader)?g.leader:'chitarra';
+}
+function oreServ(posts){return (posts||[]).reduce((a,p)=>a+(p.students||[]).reduce((b,x)=>b+(x.serv?Number(x.ore||0):0),0),0);}
+/* torna se le ore coincidono, contando o no quelle a disposizione */
+function esitoCdc(posts,monte){
+  const sm=(posts||[]).reduce((a,p)=>a+postTot(p).tot,0), serv=oreServ(posts);
+  return {sm,serv,ok:sm===monte||sm-serv===monte,extra:sm!==monte&&sm-serv===monte?serv:0};
+}
+function differenzeCdc(key){
+  const posts=state.cattedre.filter(p=>p.key===key), monte=monteFor(key), serv=oreServ(posts), out=[];
+  const sm=posts.reduce((a,p)=>a+postTot(p).tot,0);
+  if(!IKEY[key]){
+    const d=sm-serv-monte;
+    if(d&&sm!==monte) out.push({t:'teoria',d,nome:'Ore di insegnamento',dove:'',dett:`${sm-serv} in cattedra, ${monte} nei Parametri della scheda Allievi`});
+    return {out,serv,sm,monte};
+  }
+  /* allievi: dovute per persona, sommando i due strumenti se fossero lo stesso */
+  const omon={}; state.roster.forEach(s=>{const n=nnStu(s.nome);if(n)omon[n]=(omon[n]||0)+1;});
+  const idx=(nome,cl)=>{const n=nnStu(nome);return omon[n]>1?n+'|'+String(cl||'').trim().toUpperCase():n;};
+  const m=new Map(), voce=k=>{if(!m.has(k))m.set(k,{dov:0,ass:0,righe:[],s:null});return m.get(k);};
+  let senzaNome=0;
+  state.roster.forEach(s=>{
+    let o=0; const sl=[];
+    if(s.i1===key){o+=oreI1(s.classe);sl.push('1\u00ba str.');}
+    if(s.i2===key&&hasI2(s.classe)){o+=1;sl.push('2\u00ba str.');}
+    if(!nnStu(s.nome)){senzaNome+=o;return;}
+    const v=voce(idx(s.nome,s.classe)); v.s=v.s||s; v.dov+=o; if(sl.length)v.slot=sl.join(' + ');
+  });
+  posts.forEach(p=>(p.students||[]).forEach((x,ix)=>{
+    if(x.serv) return;
+    const v=voce(nnStu(x.nome)?idx(x.nome,x.classe):'#'+p.id+ix); v.ass+=Number(x.ore||0); v.righe.push({p,x,ix});
+  }));
+  const manca=[], ignote=[];
+  m.forEach(v=>{
+    const d=v.ass-v.dov; if(!d) return;
+    const r=v.righe[0];
+    if(v.s&&!v.righe.length) manca.push({t:'manca',d,s:v.s,ore:v.dov,nome:v.s.nome,dove:v.s.classe+' \u00b7 '+v.slot,dett:v.dov===1?'non \u00e8 in nessuna cattedra':'non \u00e8 in nessuna cattedra'});
+    else if(!v.s) ignote.push({t:'ignota',d,r,nome:r.x.nome||'(riga senza nome)',dove:r.x.classe||'',dett:r.x.nome?'\u00e8 in cattedra ma non nell\u2019elenco allievi':'riga vuota in cattedra'});
+    else if(!v.dov) out.push({t:'altro',d,r,nome:v.s.nome,dove:v.s.classe,dett:'\u00e8 in cattedra, ma in elenco ha '+([v.s.i1,hasI2(v.s.classe)&&v.s.i2].filter(Boolean).map(k=>IKEY[k]?IKEY[k].nome:k).join(' e ')||'nessuno strumento')});
+    else out.push({t:v.righe.length>1?'doppia':'ore',d,r,ore:v.dov,nome:v.s.nome,dove:v.s.classe+' \u00b7 '+v.slot,
+      dett:`${v.ass} ${v.ass===1?'ora':'ore'} in cattedra invece di ${v.dov}`+(v.righe.length>1?`, su ${v.righe.length} righe`:'')});
+  });
+  /* stesso nome scritto in due modi: una voce sola invece di due */
+  ignote.forEach(q=>{
+    const a=nnStu(q.nome), j=a?manca.findIndex(w=>{const b=nnStu(w.nome);return a.startsWith(b)||b.startsWith(a)||editDist(a,b)<=2;}):-1;
+    if(j>=0){const w=manca.splice(j,1)[0];out.push({t:'nome',d:q.d+w.d,r:q.r,s:w.s,ore:w.ore,nome:w.s.nome,dove:w.dove,dett:`in cattedra \u00e8 scritto \u00ab${q.nome}\u00bb`+(q.d+w.d?`, con ${-w.d+q.d+w.d} ore invece di ${w.ore}`:'')});}
+    else out.push(q);
+  });
+  out.push(...manca);
+  if(senzaNome) out.push({t:'vuoto',d:-senzaNome,nome:'Riga senza nome nell\u2019elenco allievi',dove:'',dett:'ha gi\u00e0 lo strumento, quindi conta nel monte ore'});
+  /* laboratori: un gruppo e la sua riga si riconoscono da classe e nome */
+  const gr=new Map(), kl=(c,n)=>String(c||'').trim().toUpperCase()+'|'+normLab(n), vg=k=>{if(!gr.has(k))gr.set(k,{dov:0,ass:0,righe:[],g:null});return gr.get(k);};
+  state.groups.forEach(g=>{if(chiaveGruppo(g)!==key)return;const v=vg(kl(g.classe,g.name));v.g=v.g||g;v.dov+=Number(g.ore||0);});
+  posts.forEach(p=>(p.labs||[]).forEach((x,ix)=>{const v=vg(kl(x.classe,x.nome));v.ass+=Number(x.ore||0);v.righe.push({p,x,ix});}));
+  gr.forEach(v=>{
+    const d=v.ass-v.dov; if(!d) return; const r=v.righe[0];
+    if(!v.righe.length){
+      const al=state.cattedre.find(p=>p.key!==key&&(p.labs||[]).some(x=>kl(x.classe,x.nome)===kl(v.g.classe,v.g.name)));
+      out.push({t:'labmanca',d,g:v.g,ore:v.dov,nome:'Lab. '+v.g.name,dove:v.g.classe,dett:al?'\u00e8 nelle cattedre di '+(al.instr||al.cod)+', non qui':'non \u00e8 in nessuna cattedra'});
+    }else if(!v.g){
+      const g=state.groups.find(g=>kl(g.classe,g.name)===kl(r.x.classe,r.x.nome));
+      out.push({t:'labignoto',d,r,lab:1,nome:'Lab. '+(r.x.nome||'(senza nome)'),dove:r.x.classe||'',dett:g?'il suo strumento-guida \u00e8 '+((IKEY[g.leader]||{}).nome||g.leader):'non c\u2019\u00e8 un gruppo con questo nome nella scheda Laboratori'});
+    }else out.push({t:'labore',d,r,lab:1,ore:v.dov,nome:'Lab. '+v.g.name,dove:v.g.classe,dett:`${v.ass} ore in cattedra invece di ${v.dov}`+(v.righe.length>1?`, su ${v.righe.length} righe`:'')});
+  });
+  /* un gruppo senza riga e una riga senza gruppo, unici nella stessa classe:
+     e' lo stesso laboratorio con due nomi */
+  out.filter(x=>x.t==='labignoto').forEach(q=>{
+    const cl=v=>String(v||'').trim().toUpperCase(), a=out.filter(w=>w.t==='labmanca'&&cl(w.dove)===cl(q.dove)), b=out.filter(w=>w.t==='labignoto'&&cl(w.dove)===cl(q.dove));
+    if(a.length!==1||b.length!==1) return;
+    out.splice(out.indexOf(a[0]),1);
+    q.t='nome';q.d+=a[0].d;q.g=a[0].g;q.dett=`in cattedra \u00e8 scritto \u00ab${q.r.x.nome}\u00bb`+(q.d?`, con ${q.r.x.ore} ore invece di ${a[0].ore}`:'');q.nome=a[0].nome;
+  });
+  const der=deriveLabCols(), dl=LABCOLS.filter(c=>c.instr===key).reduce((a,c)=>a+(der[c.id]||0)-(Number(state.labCols[c.id])||0),0);
+  if(dl) out.push({t:'applica',d:dl,nome:'Ore di laboratorio non applicate',dove:'',dett:`i gruppi danno ${Math.abs(dl)} ${Math.abs(dl)===1?'ora':'ore'} in ${dl>0?'pi\u00f9':'meno'} di quelle in organico`});
+  out.sort((a,b)=>Math.abs(b.d)-Math.abs(a.d));
+  return {out,serv,sm,monte};
+}
+function pannelloDifferenze(key){
+  const r=differenzeCdc(key), veri=r.out.filter(x=>x.d), nomi=r.out.filter(x=>!x.d);
+  if(!r.out.length&&!r.serv) return '';
+  const h=n=>Math.abs(n)+(Math.abs(n)===1?' ora':' ore'), sc=veri.reduce((a,x)=>a+x.d,0);
+  const posts=state.cattedre.filter(p=>p.key===key);
+  const azioni=x=>{
+    const a=[], dat=x.r?`data-dp="${x.r.p.id}" data-dk="${x.lab?'labs':'students'}" data-di="${x.r.ix}"`:'';
+    if(x.t==='nome') a.push(`<button data-daz="nome" ${dat} ${x.s?`data-du="${x.s.uid}"`:`data-dg="${x.g.id}"`}>${x.s?'Usa il nome dell\u2019elenco':'Usa il nome del gruppo'}</button>`);
+    if(x.t==='ore'||(x.t==='labore'&&!/righe/.test(x.dett))) a.push(`<button data-daz="ore" ${dat} data-do="${x.ore}">Porta a ${h(x.ore)}</button>`);
+    if((x.t==='manca'||x.t==='labmanca')&&posts.length) a.push(`<select data-daz="metti" ${x.s?`data-du="${x.s.uid}"`:`data-dg="${x.g.id}"`}><option value="">metti in\u2026</option>${posts.map((p,i)=>`<option value="${p.id}">${escapeHtml(p.teacher||'da assegnare '+(i+1))} (${postTot(p).tot} ore)</option>`).join('')}</select>`);
+    if(x.t==='applica') a.push('<button data-daz="applica">Applica ore all\u2019organico</button>');
+    if(x.r) a.push(`<button class="ghost" data-daz="vedi" ${dat}>vedi la riga</button>`);
+    return a.join('');
+  };
+  const riga=x=>`<li><b class="df-n ${x.d>0?'piu':x.d<0?'meno':''}">${x.d?(x.d>0?'+':'\u2212')+Math.abs(x.d):'='}</b><span><b>${escapeHtml(x.nome)}</b>${x.dove?' <em>'+escapeHtml(x.dove)+'</em>':''}<br>${escapeHtml(x.dett)}</span><span class="df-a">${azioni(x)}</span></li>`;
+  const tit=!veri.length?(nomi.length?'Le ore tornano, ma qualche nome \u00e8 scritto in due modi':'Le ore tornano')
+    :sc>0?`${h(sc)} di troppo in cattedra`:sc<0?`${h(sc)} da assegnare`:'Il totale torna, ma le differenze si compensano';
+  return `<div class="df ${veri.length?'':'df-ok'}"><h3>${tit}</h3>`
+    +(r.out.length?`<ul>${veri.map(riga).join('')}${nomi.map(riga).join('')}</ul>`:'')
+    +(r.serv?`<p class="df-s"><b>${h(r.serv)} a disposizione</b> a parte: ${r.serv===1?'spetta':'spettano'} al docente, ma non ${r.serv===1?'fa':'fanno'} parte del monte ore.</p>`:'')+'</div>';
+}
+function azioneDiff(el,val){
+  const d=el.dataset, a=d.daz, p=d.dp?postById(d.dp):null, r=p?(p[d.dk]||[])[+d.di]:null;
+  if(a==='vedi'){const t=document.querySelector(`#cattedreBox tr.crow[data-post="${d.dp}"][data-kind="${d.dk==='labs'?'Lab':'Stu'}"][data-ix="${d.di}"]`);if(t)flashEl(t);return;}
+  if(a==='metti'&&!val) return;
+  pushUndo();
+  if(a==='ore'&&r){r.ore=+d.do;toast(`${r.nome}: ora ${d.do==='1'?'1 ora':d.do+' ore'}`);}
+  else if(a==='nome'&&r&&d.dg){const g=gById(d.dg);if(g){r.nome=g.name;toast('Nome allineato al gruppo');}}
+  else if(a==='nome'&&r){const s=state.roster.find(x=>x.uid===d.du);if(s){const c=/\s*\([^)]*\)\s*$/.exec(r.nome);r.nome=s.nome+(c?c[0]:'');toast('Nome allineato all\u2019elenco');}}
+  else if(a==='metti'){
+    const q=postById(val), s=d.du&&state.roster.find(x=>x.uid===d.du), g=d.dg&&gById(d.dg);
+    if(q&&s){
+      if(s.i1===q.key)(q.students=q.students||[]).push({nome:s.nome,classe:s.classe,role:'1\u00b0',ore:oreI1(s.classe)});
+      if(s.i2===q.key&&hasI2(s.classe))(q.students=q.students||[]).push({nome:s.nome,classe:s.classe,role:'2\u00b0',ore:1});
+      toast(`${s.nome} \u2192 ${q.teacher||'cattedra da assegnare'}`);
+    }else if(q&&g){(q.labs=q.labs||[]).push({nome:g.name,classe:g.classe,ore:Number(g.ore||0)});toast(`Lab. ${g.name} ${g.classe} \u2192 ${q.teacher||'cattedra da assegnare'}`);}
+  }
+  else if(a==='applica'){state.labCols=deriveLabCols();renderParams();toast('Ore laboratori applicate all\u2019organico');}
+  rebuild(false);
+}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button[data-daz]');if(b)azioneDiff(b);});
+document.addEventListener('change',e=>{if(e.target.matches&&e.target.matches('select[data-daz]'))azioneDiff(e.target,e.target.value);});
+
 function renderCattedre(){
   const byKey=cattedreByKey(), conti=compute();
   const extraKeys=(state.extraInstruments||[]).map(i=>i.key);
@@ -3611,10 +3758,10 @@ function renderCattedre(){
   if(!keys.length){$('#cattedreBox').innerHTML='<p class="hint" style="padding:12px">Nessuna classe di concorso.</p>';$('#catMeta').textContent='';return;}
   if(!keys.includes(state.catKey))state.catKey=keys[0];
   let nR=0,nS=0,nV=0,nPost=0;state.cattedre.forEach(p=>{nPost++;if(p.tipo==='ruolo')nR++;else if(p.tipo==='supplente')nS++;else nV++;});
-  let nn=0;const tabs=keys.map(k=>{nn++;const posts=byKey[k]||[];const monte=monteFor(k,conti);const sm=posts.reduce((a,p)=>a+postTot(p).tot,0);const ok=sm===monte;const name=IKEY[k]?IKEY[k].nome:(THEORY_LABEL[k]||k);const fam=IKEY[k]?instrFam(k):'theory';
-    return `<button class="ctab-b cbt-${fam} ${k===state.catKey?'active':''}" onclick="selCat('${k}')"><span class="ct-dot ${ok?'ok':'bad'}"></span>${String(nn).padStart(2,'0')}. ${escapeHtml(name)} <i class="${ok?'':'ko'}">${ok?monte:sm+'/'+monte}</i></button>`;}).join('');
+  let nn=0;const tabs=keys.map(k=>{nn++;const posts=byKey[k]||[];const monte=monteFor(k,conti);const es=esitoCdc(posts,monte),sm=es.sm,ok=es.ok;const name=IKEY[k]?IKEY[k].nome:(THEORY_LABEL[k]||k);const fam=IKEY[k]?instrFam(k):'theory';
+    return `<button class="ctab-b cbt-${fam} ${k===state.catKey?'active':''}" onclick="selCat('${k}')"><span class="ct-dot ${ok?'ok':'bad'}"></span>${String(nn).padStart(2,'0')}. ${escapeHtml(name)} <i class="${ok?'':'ko'}"${es.extra?` title="${monte} ore di monte ore + ${es.extra} a disposizione"`:''}>${ok?monte+(es.extra?'+'+es.extra:''):(sm-es.serv)+'/'+monte}</i></button>`;}).join('');
   const key=state.catKey;const posts=byKey[key]||[];const monte=monteFor(key,conti);const cod=IKEY[key]?IKEY[key].cod:key;const name=IKEY[key]?IKEY[key].nome:(THEORY_LABEL[key]||key);const fam=IKEY[key]?instrFam(key):'theory';
-  const sum=posts.reduce((a,p)=>a+postTot(p).tot,0);const recOk=sum===monte;
+  const esito=esitoCdc(posts,monte),recOk=esito.ok,sum=esito.extra||!recOk?esito.sm-esito.serv:esito.sm;
   const tipoLbl={ruolo:'Ruolo',supplente:'Supplente',vacante:'Da assegnare'};
   const roleSel=(v,onch)=>`<select class="srole" onchange="${onch}">${['1\u00b0','2\u00b0','/'].map(o=>`<option value="${o}" ${v===o?'selected':''}>${o}</option>`).join('')}</select>`;
   /* Classe: si sceglie fra quelle presenti nell'elenco allievi, non si scrive.
@@ -3643,7 +3790,7 @@ function renderCattedre(){
       `<table class="ctab"><thead><tr><th class="chdrag"></th><th class="chname">Allievo / lab.</th><th class="chcl">Cl.</th><th class="chstr">Str.</th><th class="chore">Ore</th><th class="chdel"></th></tr></thead><tbody>${stu}${labs}</tbody></table>`+
       `<div class="cat-add"><button class="ghost mini" onclick="addStu('${p.id}')">+ allievo</button><button class="ghost mini" onclick="addLab('${p.id}')">+ lab.</button><button class="ghost mini" onclick="addServ('${p.id}')" data-tip="Un'ora del docente senza allievi: disposizione, sorveglianza, potenziamento">+ disposizione</button><button class="ghost mini catsort" onclick="sortPostRows('${p.id}')" title="Ordina le righe per classe">\u21c5 classe</button></div></div>`;
   }).join('');
-  const panel=`<div class="cat-sheet cb-${fam}"><div class="cat-bhead"><span class="cod">${cod}</span><span class="bn">${name}</span><span class="mo">monte ore ${monte}</span><span class="chk ${recOk?'ok':'bad'}">${recOk?'\u2713 '+sum+'/'+monte:sum+'/'+monte+' \u26a0'}</span><button class="ghost mini" onclick="addPost('${key}')">+ cattedra</button></div><div class="cat-row">${cardsHtml||'<div class="hint" style="padding:12px">Nessuna cattedra: premi «+ cattedra».</div>'}</div></div>`;
+  const panel=`<div class="cat-sheet cb-${fam}"><div class="cat-bhead"><span class="cod">${cod}</span><span class="bn">${name}</span><span class="mo">monte ore ${monte}</span><span class="chk ${recOk?'ok':'bad'}">${recOk?'\u2713 '+sum+'/'+monte:sum+'/'+monte+' \u26a0'}</span>${esito.serv&&(esito.extra||!recOk)?`<span class="mo">+ ${esito.serv} a disposizione</span>`:''}<button class="ghost mini" onclick="addPost('${key}')">+ cattedra</button></div>${pannelloDifferenze(key)}<div class="cat-row">${cardsHtml||'<div class="hint" style="padding:12px">Nessuna cattedra: premi «+ cattedra».</div>'}</div></div>`;
   $('#cattedreBox').innerHTML='<div class="avvisi">'+pannelloMovimenti()+pannelloNonUsati()+pannelloUnificazione()+pannelloDisallineamenti()+'</div>'+`<div class="ctabs">${tabs}</div>${panel}`;
   const ub=document.getElementById('uniShow'); if(ub) ub.onclick=elencoUnificazione;
   const sb=document.getElementById('syncShow'); if(sb) sb.onclick=elencoDisallineamenti;
@@ -3658,10 +3805,10 @@ function pannelloMovimenti(){
   if(!d.length) return '';
   const ore=d.reduce((a,x)=>a+x.ore,0);
   const docenti=new Set(d.map(x=>(x.post.teacher||'').trim()||'(da assegnare)')).size;
-  return `<div class="aud-group aud-warn cat-pan"><h3>${ore} ore a disposizione (${d.length} righe, ${docenti} docenti)</h3>
-    <div class="aud-item"><span class="dot">•</span><span>Sono ore di allievi che non frequentano piu'. Restano al docente e
-    contano nel monte ore; qui sotto le righe sono scritte in ambra con la scritta «a disposizione».
-    L'elenco completo e il motivo stanno nella scheda <a href="#" onclick="switchTab('movimenti');return false">Movimenti</a>.</span></div></div>`;
+  const usc=d.filter(x=>x.tipo==='uscita').reduce((a,x)=>a+x.ore,0), sv=ore-usc;
+  return `<div class="sync-box"><b>${ore} ${ore===1?'ora':'ore'} a disposizione</b> su ${docenti} ${docenti===1?'docente':'docenti'}`
+    +(sv?` \u00b7 ${sv} inserit${sv===1?'a':'e'} a mano`:'')+(usc?` \u00b7 ${usc} di allievi che non frequentano pi\u00f9 (righe in ambra)`:'')
+    +` <button onclick="switchTab('movimenti')">Vedi l\u2019elenco</button></div>`;
 }
 function selCat(k){state.catKey=k;renderCattedre();}
 function bindCatDnD(){
@@ -5616,7 +5763,7 @@ const GUIDA=[
 ]},
 {grp:'3 · Cattedre',items:[
  {id:'g-cattedre',t:'Attribuzione per classe di concorso',k:'cattedre docenti posti 18 ore ruolo supplente vacante spezzoni schede',h:`
-  <p>In alto una fila di <b>schede-strumento</b> (01. Arpa, 02. Chitarra…), come i fogli di una cartella Excel, tutte in vista: selezioni una classe di concorso e vedi solo le sue cattedre, <b>affiancate</b>. Accanto al nome c'è il monte ore; il pallino è verde se le ore assegnate quadrano, rosso se no, e in quel caso il numero diventa <i>assegnate/dovute</i>.</p>
+  <p>In alto una fila di <b>schede-strumento</b> (01. Arpa, 02. Chitarra…), come i fogli di una cartella Excel, tutte in vista: selezioni una classe di concorso e vedi solo le sue cattedre, <b>affiancate</b>. Accanto al nome c'è il monte ore; il pallino è verde se le ore assegnate quadrano, rosso se no, e in quel caso il numero diventa <i>assegnate/dovute</i>. Una scritta come <i>29+1</i> vuol dire: 29 ore di monte ore, più 1 a disposizione.</p>
   <p>Ogni cattedra elenca gli allievi (con classe, 1º/2º strumento e ore) e i <b>laboratori</b> assegnati, con i totali «strum. + lab.» e il totale complessivo, che deve arrivare a 18 per i posti interi.</p>
   <h4>Modificare</h4>
   <ul>
@@ -5629,6 +5776,17 @@ const GUIDA=[
    <li><b>Allargare le schede</b> trascinando il bordo in basso a destra, se i nomi sono lunghi.</li>
   </ul>
   <p><span class="g-go" data-go="tab:cattedre">Apri le Cattedre</span></p>`},
+ {id:'g-diff',t:'Quando le ore non tornano',k:'differenze pallino rosso arancione non quadra ore di troppo ore mancanti assegnate dovute monte ore disposizione',h:`
+  <p>Aprendo una classe di concorso che non quadra, sopra le cattedre compare l'<b>elenco delle differenze</b>: chi le causa e di quante ore. Con <b>+</b> sono ore di troppo in cattedra, con <b>−</b> ore dovute e non assegnate.</p>
+  <ul>
+   <li><b>Non è in nessuna cattedra</b>: con <i>metti in…</i> scegli il docente e la riga si aggiunge da sola, con le ore giuste.</li>
+   <li><b>2 ore invece di 1</b>: succede dopo un cambio di classe. <i>Porta a 1 ora</i> corregge la riga.</li>
+   <li><b>Scritto in due modi</b>: il nome in cattedra è diverso da quello in elenco. <i>Usa il nome dell'elenco</i> li allinea: controlla prima che sia la stessa persona.</li>
+   <li><b>È in cattedra ma non in elenco</b>, oppure in elenco ha un altro strumento: con <i>vedi la riga</i> ci arrivi, e decidi tu se toglierla.</li>
+   <li><b>Laboratori</b>: gruppo senza cattedra, ore diverse, oppure ore non ancora applicate all'organico.</li>
+  </ul>
+  <p>Ogni correzione si annulla con <span class="kbd">Ctrl/Cmd+Z</span>.</p>
+  <div class="g-note">Le <b>ore a disposizione</b> sono contate a parte: sono del docente ma non nascono dagli allievi, quindi non fanno più comparire il pallino rosso.</div>`},
  {id:'g-gencat',t:'Generare o ricaricare le cattedre',k:'genera da allievi ricarica prospetto proposta automatica',h:`
   <p><b>«Genera da allievi»</b> costruisce una proposta completa a partire dagli allievi e dai laboratori attuali: raggruppa le ore in posti da 18 più gli spezzoni, con i docenti da assegnare. È il punto di partenza per un anno nuovo.</p>
   <p><b>«Ricarica dal prospetto»</b> riporta le cattedre alla fotografia del prospetto docenti originale, annullando le modifiche fatte.</p>
@@ -5757,7 +5915,7 @@ const GUIDA=[
   <p>Il pulsante <b>💡</b> accende o spegne i messaggi di aiuto che compaiono fermando il mouse sugli elementi. La scelta viene ricordata.</p>`},
  {id:'g-problemi',t:'Domande frequenti',k:'problemi faq non funziona perché numeri non tornano quadra errore aiuto',h:`
   <h4>Il totale di una classe di concorso non quadra (pallino rosso)</h4>
-  <p>Nella scheda Cattedre la somma delle ore assegnate non coincide col monte ore calcolato. Succede dopo aver modificato allievi o laboratori: sistema le righe delle cattedre, oppure usa «Genera da allievi» per ricostruire la proposta.</p>
+  <p>Nella scheda Cattedre la somma delle ore assegnate non coincide col monte ore calcolato. Succede dopo aver modificato allievi o laboratori: apri quella classe di concorso e segui l'elenco delle differenze, oppure usa «Genera da allievi» per ricostruire la proposta.</p>
   <h4>Ho modificato i laboratori ma l'organico non cambia</h4>
   <p>Serve premere <b>«Applica ore all'organico»</b> nella scheda Laboratori: finché non lo fai, i gruppi sono solo una proposta.</p>
   <h4>Il file Excel importato risulta vuoto</h4>
