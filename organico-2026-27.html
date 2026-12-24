@@ -1370,6 +1370,15 @@ details.params>summary{font-family:var(--sans);font-size:13.5px;padding:10px 16p
 .df-a button.ghost{border-color:transparent;background:none;color:var(--accent)}
 .df-s{margin:7px 0 0;font-size:12.5px;color:var(--ink-soft)}
 
+.pp-b{margin-left:auto}
+.pp-q{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;font-size:13px}
+.pp-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:8px}
+.pp-c{background:var(--surface);border:1px solid var(--line-strong);border-top:3px solid var(--camera);border-radius:9px;padding:8px 11px;font-size:12.5px;line-height:1.5}
+.pp-c.h-coro{border-top-color:var(--coro)}.pp-c.h-archi{border-top-color:var(--archi)}.pp-c.h-fiati{border-top-color:var(--fiati)}
+.pp-c ul{list-style:none;margin:3px 0 0;padding:0}.pp-c p{margin:3px 0 0}.pp-c em{font-style:normal;color:var(--ink-soft)}
+.pp-avv{margin:0 0 12px;font-size:12.5px;color:var(--warn)}
+#ppBox .df{margin:12px 0 0}#ppBox>.pp-avv{margin:12px 0 0}
+
 /* movimenti e consenso: l'intestazione della classe resta in vista */
 .mv-cls,.cs-cls{overflow:clip}
 #movBox .mv-clshead,#consBox .cs-clshead{position:sticky;top:43px;z-index:4}
@@ -2605,6 +2614,9 @@ function labAudit(){
     if(o.ct<need)warn.push(`\u00ab${o.nome}\u00bb: ${o.ct}/${need} ore di musica d'insieme \u2014 manca un gruppo.`);
     else if(o.ct>need)warn.push(`\u00ab${o.nome}\u00bb: ${o.ct}/${need} ore \u2014 in un gruppo di troppo.`);});
   state.groups.forEach(g=>{if(g.fam==='coro')return;const seen={};g.members.forEach(m=>{const n=normKey(m.nome);seen[n]=(seen[n]||0)+1;});Object.entries(seen).forEach(([n,ct])=>{if(ct>1)warn.push(`Un allievo compare due volte in «${g.classe} ${g.name}».`);});});
+  state.roster.forEach(s=>{const n=normKey(s.nome), C=String(s.classe||'').trim().toUpperCase();
+    if(n&&!occ[n]&&!fuoriCorso(s)&&state.groups.some(g=>!g.wholeClass&&g.classe.trim().toUpperCase()===C&&(g.members||[]).length))
+      warn.push(`\u00ab${escapeHtml(s.nome)}\u00bb (${escapeHtml(C)}) non \u00e8 in nessun gruppo di musica d'insieme.`);});
   return warn;
 }
 function seedGroupsHeuristic(){
@@ -3445,9 +3457,9 @@ function renderLab(){
       const gs=state.groups.filter(g=>g.classe.trim().toUpperCase()===C&&displayCol(g)===col.key);
       const cards=gs.map(g=>groupCard(g)).join('');
       const hh=gs.reduce((a,g)=>a+Number(g.ore||0),0);
-      return `<div class="lab-col"><div class="lab-col-head h-${col.cls}">${col.title}<span class="hh">${hh}h</span></div><div class="lab-col-body">${cards}<button class="newg" onclick="addGroup('${C}','${col.key}')">+ gruppo</button></div></div>`;
+      return `<div class="lab-col"><div class="lab-col-head h-${col.cls}">${col.title}<span class="hh">${hh}h</span></div><div class="lab-col-body">${cards}<button class="newg" onclick="addGroup('${C}','${col.key}')">+ gruppo</button>${col.key==='cantocoro'&&!state.groups.some(g=>g.fam==='coro'&&g.classe.trim().toUpperCase()===C)?`<button class="newg" onclick="addCoro('${C}')">+ coro (tutta la classe)</button>`:''}</div></div>`;
     }).join('');
-    return `<div class="class-block"><div class="class-bar"><span class="cn">${C}</span><span class="ci">${classCount(C)} allievi</span></div><div class="lab-cols">${cols}</div></div>`;
+    return `<div class="class-block"><div class="class-bar"><span class="cn">${C}</span><span class="ci">${classCount(C)} allievi</span>${yearOf(C)===1&&classCount(C)?`<button class="mini pp-b ${state.groups.some(g=>g.classe.trim().toUpperCase()===C)?'':'primary'}" onclick="preparaPrima('${C}')" data-tip="Crea il coro e i gruppi secondo il primo strumento di ciascuno. Prima ti mostra la proposta.">Prepara i laboratori</button>`:''}</div><div class="lab-cols">${cols}</div></div>`;
   }).join('');
   renderDocenti();
   bindDnD(); applicaFiltro();
@@ -3490,6 +3502,86 @@ function riempiPigro(e){
   el.insertAdjacentHTML('beforeend',`<optgroup label="${escapeHtml(C)}">${mia.map(voce).join('')}</optgroup><optgroup label="Altre classi">${altri.map(voce).join('')}</optgroup>`);
 }
 ['pointerdown','mousedown','focusin'].forEach(t=>document.addEventListener(t,riempiPigro,true));
+/* ===================================================================
+   PREPARA I LABORATORI DELLA PRIMA
+   Criterio di Pg: coro con tutta la classe; poi ognuno in UN gruppo solo,
+   deciso rigorosamente dal PRIMO strumento. Almeno due allievi a gruppo.
+   Tocca soltanto la classe scelta: gli altri gruppi restano come sono.
+   =================================================================== */
+const SEZ_PRIMA={violino:'archi',viola:'archi',violoncello:'archi',contrabbasso:'archi',canto:'canto',
+  flauto:'fiati',clarinetto:'fiati',sassofono:'fiati',tromba:'fiati',trombone:'fiati'};   /* tutti gli altri: camera */
+const siglaPair=s=>[s.i1,hasI2(s.classe)?s.i2:''].filter(k=>IKEY[k]).map(k=>normAbbr(IKEY[k].key)).join('/');
+/* divide in gruppi equilibrati, mai da uno */
+function dividi(l,quanti){
+  if(l.length<2) return l.length?[l]:[];
+  const k=Math.max(1,Math.min(Math.ceil(l.length/quanti),Math.floor(l.length/2))), out=[]; let i=0;
+  for(let g=0;g<k;g++){const n=Math.ceil((l.length-i)/(k-g));out.push(l.slice(i,i+n));i+=n;}
+  return out;
+}
+function propostaPrima(C,quanti){
+  const st=state.roster.filter(s=>s.nome.trim()&&s.classe.trim().toUpperCase()===C&&!fuoriCorso(s));
+  const senza=st.filter(s=>!IKEY[s.i1]), sez={canto:[],archi:[],fiati:[],camera:[]};
+  st.filter(s=>IKEY[s.i1]).forEach(s=>sez[SEZ_PRIMA[s.i1]||'camera'].push(s));
+  /* strumenti uguali vicini, poi per nome */
+  const ord=(l,seq)=>l.sort((a,b)=>(seq.indexOf(a.i1)+99*(seq.indexOf(a.i1)<0))-(seq.indexOf(b.i1)+99*(seq.indexOf(b.i1)<0))||a.i1.localeCompare(b.i1)||a.nome.localeCompare(b.nome,'it'));
+  const gruppi=[], soli=[];
+  const metti=(l,fam,nome,guida)=>{const p=dividi(l,quanti);p.forEach((m,i)=>gruppi.push({fam,name:nome+(p.length>1?' '+(i+1):''),leader:guida(m),membri:m}));};
+  const conta=(m,ks,def)=>ks.map(k=>[m.filter(s=>s.i1===k).length,k]).sort((a,b)=>b[0]-a[0]).filter(x=>x[0])[0]?.[1]||def;
+  const uno=(l,sezione,poi)=>{if(l.length===1)soli.push({s:l[0],sezione});else if(l.length)poi(l);};
+  uno(sez.canto,'Canto',l=>metti(ord(l,[]),'camera','Canto',()=>'canto'));
+  uno(sez.archi,'Archi',l=>metti(ord(l,['violino','viola','violoncello','contrabbasso']),'archi','Archi',m=>m.some(s=>s.i1==='violino')?'violino':conta(m,['violoncello'],'violino')));
+  uno(sez.fiati,'Fiati',l=>metti(ord(l,['flauto','clarinetto','sassofono','tromba','trombone']),'fiati','Fiati',m=>conta(m,['flauto','clarinetto','sassofono'],'flauto')));
+  uno(sez.camera,'Musica d\u2019insieme',l=>{
+    const chit=l.filter(s=>['chitarra','mandolino'].includes(s.i1)), perc=l.filter(s=>s.i1==='percussioni');
+    let resto=l.filter(s=>!chit.includes(s)&&!perc.includes(s)); const fatti=[];
+    [[chit,'Chitarre','chitarra'],[perc,'Percussioni','percussioni']].forEach(([g,n,k])=>{if(g.length>1)fatti.push([g,n,k]);else resto=resto.concat(g);});
+    if(resto.length===1&&fatti.length){fatti.sort((a,b)=>a[0].length-b[0].length)[0][0].push(resto[0]);resto=[];}
+    fatti.forEach(([g,n,k])=>metti(ord(g,[k]),'camera',n,()=>k));
+    if(resto.length) metti(ord(resto,['pianoforte']),'camera','Musica da camera',m=>conta(m,['percussioni'],'chitarra'));
+  });
+  return {tutti:st,gruppi,soli,senza};
+}
+function preparaPrima(C){
+  let quanti=3, prop; const scelte={};
+  const gia=state.groups.filter(g=>g.classe.trim().toUpperCase()===C);
+  const SEZ={canto:'coro',archi:'archi',fiati:'fiati',camera:'camera'}, col=g=>g.leader==='canto'?'coro':g.fam;
+  const bg=orgModal(`<h3 class="fin-t">Prepara i laboratori della ${escapeHtml(C)}</h3>
+    <p class="fin-p">Tutti insieme nel <b>coro</b>; poi ognuno nel gruppo del suo <b>primo strumento</b>, con almeno due allievi. Le altre classi non vengono toccate.</p>
+    ${gia.length?`<p class="pp-avv">La ${escapeHtml(C)} ha gi\u00e0 ${gia.length} ${gia.length===1?'gruppo':'gruppi'}: verranno sostituiti, compresi i docenti assegnati.</p>`:''}
+    <div class="pp-q">Allievi per gruppo, circa <span class="fin-chips">${[2,3,4,5,6].map(n=>`<button class="fch" data-pq="${n}">${n}</button>`).join('')}</span></div>
+    <div id="ppBox"></div>
+    <div class="nt-foot"><span class="nt-conta" id="ppTot"></span><button class="ghost" id="ppNo">Annulla</button><button class="primary" id="ppSi">Crea i gruppi</button></div>`);
+  const disegna=()=>{
+    prop=propostaPrima(C,quanti);
+    bg.querySelectorAll('[data-pq]').forEach(b=>b.classList.toggle('on',+b.dataset.pq===quanti));
+    const nomi=l=>l.map(s=>`<li>${escapeHtml(s.nome)} <em>${escapeHtml(IKEY[s.i1].nome)}</em></li>`).join('');
+    bg.querySelector('#ppBox').innerHTML=`<div class="pp-g"><div class="pp-c h-coro"><b>Coro</b><p>${prop.tutti.length} allievi, tutta la classe</p></div>`
+      +prop.gruppi.map((g,i)=>`<div class="pp-c h-${col(g)}"><b>${escapeHtml(g.name)}</b><ul>${nomi(g.membri)}${prop.soli.filter(x=>scelte[x.s.uid]===g.name).map(x=>`<li>${escapeHtml(x.s.nome)} <em>${escapeHtml(IKEY[x.s.i1].nome)}</em></li>`).join('')}</ul></div>`).join('')+'</div>'
+      +(prop.soli.length?`<div class="df"><h3>Da decidere: ${prop.soli.length===1?'\u00e8 l\u2019unico':'sono soli'} nella propria sezione</h3><ul>${prop.soli.map(x=>`<li><b class="df-n">1</b><span><b>${escapeHtml(x.s.nome)}</b> <em>${escapeHtml(IKEY[x.s.i1].nome)}</em><br>unico in ${x.sezione}: un gruppo richiede almeno due allievi</span><span class="df-a"><select data-solo="${x.s.uid}"><option value="">decido dopo</option>${prop.gruppi.map(g=>`<option ${scelte[x.s.uid]===g.name?'selected':''}>${escapeHtml(g.name)}</option>`).join('')}</select></span></li>`).join('')}</ul></div>`:'')
+      +(prop.senza.length?`<p class="pp-avv">Senza primo strumento valido, quindi in nessun gruppo oltre al coro: ${prop.senza.map(s=>escapeHtml(s.nome)).join(', ')}.</p>`:'');
+    const n=prop.gruppi.length+1; bg.querySelector('#ppTot').textContent=`${n} ${n===1?'gruppo':'gruppi'}, ${n} ${n===1?'ora':'ore'}`;
+  };
+  disegna();
+  bg.addEventListener('click',e=>{const b=e.target.closest('[data-pq]');if(b){quanti=+b.dataset.pq;Object.keys(scelte).forEach(k=>delete scelte[k]);disegna();}});
+  bg.addEventListener('change',e=>{if(e.target.dataset.solo){scelte[e.target.dataset.solo]=e.target.value;disegna();}});
+  bg.querySelector('#ppNo').onclick=orgModalClose;
+  bg.querySelector('#ppSi').onclick=()=>{
+    pushUndo();
+    const d=deriveLabCols(), allineate=LABCOLS.every(c=>(d[c.id]||0)===(Number(state.labCols[c.id])||0));
+    const nuovo=(fam,name,leader,wholeClass,l)=>({id:'L'+(++GID),classe:C,fam,name,leader,teacher:'',ore:1,wholeClass,members:l.map(s=>({nome:s.nome,pair:siglaPair(s),from:null,slot:null}))});
+    state.groups=state.groups.filter(g=>g.classe.trim().toUpperCase()!==C);
+    const lista=[nuovo('coro','Coro','canto',true,[])].concat(prop.gruppi.map(g=>nuovo(g.fam,g.name,g.leader,false,g.membri.concat(prop.soli.filter(x=>scelte[x.s.uid]===g.name).map(x=>x.s)))));
+    state.groups.push(...lista);
+    /* se le ore erano gia' applicate restano applicate; se no, decide «Applica» */
+    if(allineate){state.labCols=deriveLabCols();renderParams();}
+    orgModalClose(); rebuild(true);
+    const fuori=prop.soli.filter(x=>!scelte[x.s.uid]).length+prop.senza.length;
+    toast(`${C}: creati ${lista.length} gruppi`+(fuori?`, ${fuori} ${fuori===1?'allievo da sistemare':'allievi da sistemare'}`:'')+(allineate?'':'. Ricorda \u00abApplica ore all\u2019organico\u00bb'));
+  };
+}
+window.preparaPrima=preparaPrima;
+function addCoro(C){pushUndo();state.groups.push({id:'L'+(++GID),classe:C,fam:'coro',name:'Coro',leader:'canto',teacher:'',ore:1,wholeClass:true,members:[]});renderLab();persist();}
+window.addCoro=addCoro;
 let drag=null;
 function bindDnD(){
   document.querySelectorAll('.chip[draggable]').forEach(ch=>{ch.addEventListener('dragstart',e=>{drag={gid:ch.dataset.gid,ix:+ch.dataset.ix};e.dataTransfer.effectAllowed='move';});});
@@ -3518,7 +3610,7 @@ function syncMemberFrom(m,g){
   return m;
 }
 function moveMember(fromId,ix,toId){if(fromId===toId)return;const fg=gById(fromId),tg=gById(toId);if(!fg||!tg||tg.wholeClass)return;const m=fg.members[ix];if(!m)return;pushUndo();const home=memberHomeClass(m,fg);fg.members.splice(ix,1);m.from=(home&&home!==String(tg.classe||'').trim().toUpperCase())?home:null;tg.members.push(m);drag=null;renderLab();persist();}
-function addMember(gid,uid){const g=gById(gid);if(!g||g.wholeClass)return;const s=state.roster.find(x=>x.uid===uid);if(!s)return;pushUndo();const from=s.classe.trim().toUpperCase()!==g.classe.trim().toUpperCase()?s.classe.trim().toUpperCase():null;g.members.push({nome:s.nome,pair:pairOf(s),from,slot:null});renderLab();persist();}
+function addMember(gid,uid){const g=gById(gid);if(!g||g.wholeClass)return;const s=state.roster.find(x=>x.uid===uid);if(!s)return;pushUndo();const from=s.classe.trim().toUpperCase()!==g.classe.trim().toUpperCase()?s.classe.trim().toUpperCase():null;g.members.push({nome:s.nome,pair:siglaPair(s),from,slot:null});renderLab();persist();}
 function removeMember(gid,ix){const g=gById(gid);if(g){pushUndo();g.members.splice(ix,1);renderLab();persist();}}
 function setMemberPair(gid,ix,v){const g=gById(gid);if(g&&g.members[ix]){g.members[ix].pair=v;persist();}}
 window.setMemberPair=setMemberPair;
@@ -5755,10 +5847,25 @@ const GUIDA=[
   </ul>
   <div class="g-note">Il laboratorio di <b>canto</b> compare nella colonna Canto/Coro perché il titolo d'insegnamento è lo stesso del coro (AO55); nei prospetti SIDI resta però distinto come musica da camera.</div>
   <p><span class="g-go" data-go="tab:laboratori">Apri i Laboratori</span></p>`},
+ {id:'g-prima',t:'Preparare i laboratori della prima',k:'prima 1AM nuovi iscritti preparare creare gruppi coro proposta automatica primo strumento passaggio anno',h:`
+  <p>Dopo il passaggio di anno e l'importazione dei nuovi iscritti, la 1AM non ha ancora laboratori. Nella sua intestazione c'è il pulsante <b>Prepara i laboratori</b>: mostra una proposta, e solo se premi <i>Crea i gruppi</i> la mette in opera. <b>Le altre classi non vengono toccate.</b></p>
+  <h4>Il criterio</h4>
+  <ul>
+   <li><b>Coro</b>: tutta la classe insieme.</li>
+   <li>Poi ogni allievo sta in <b>un solo gruppo</b>, deciso rigorosamente dal suo <b>primo strumento</b>.</li>
+   <li><b>Archi</b>: violino, viola, violoncello, contrabbasso.</li>
+   <li><b>Canto</b>: chi ha canto come primo strumento.</li>
+   <li><b>Fiati</b>: flauto, clarinetto, sassofono, tromba, trombone.</li>
+   <li><b>Musica d'insieme</b>: tutti gli altri — pianoforte, chitarra, mandolino, percussioni, arpa, fisarmonica. Chitarre e mandolini stanno insieme, e così le percussioni.</li>
+   <li>Ogni gruppo ha <b>almeno due allievi</b>. Quanti per gruppo lo scegli tu, da 2 a 6: più sono, meno ore servono.</li>
+  </ul>
+  <p>Chi è l'unico della sua sezione non può fare gruppo da solo: compare fra quelli <b>da decidere</b>, e scegli tu in quale gruppo metterlo oppure rimandi. Restano da assegnare i docenti. Tutto si annulla con <span class="kbd">Ctrl/Cmd+Z</span>.</p>
+  <div class="g-note">Lo strumento-guida di ogni gruppo è una proposta: decide a quale classe di concorso vanno le ore, quindi controllalo.</div>
+  <p><span class="g-go" data-go="tab:laboratori">Vai ai Laboratori</span></p>`},
  {id:'g-applica',t:"Applicare le ore all'organico",k:'applica ore organico derivate barra proposta rigenera',h:`
   <p>La barra ocra in alto mostra le <b>ore che risultano dai gruppi attuali</b> (coro, archi, fiati, camera) e le confronta con quelle attualmente in organico. Se coincidono, compare la spunta verde.</p>
   <p>Quando modifichi la composizione, premi <b>«Applica ore all'organico»</b>: le ore entrano nel calcolo delle cattedre e negli export SIDI.</p>
-  <p><b>«Rigenera da capo»</b> sostituisce i gruppi con una proposta automatica costruita dal quadro allievi: serve soprattutto dopo il passaggio di anno, quando i gruppi vanno rifatti.</p>
+  <p><b>«Rigenera da capo»</b> sostituisce i gruppi con una proposta automatica costruita dal quadro allievi: rifà i gruppi di <b>tutte</b> le classi. Per la sola prima usa invece <b>Prepara i laboratori</b>, nella sua intestazione.</p>
   <p>Un avviso segnala se qualche allievo ha troppe o troppo poche ore di musica d'insieme rispetto alla sua fascia.</p>`},
 ]},
 {grp:'3 · Cattedre',items:[
