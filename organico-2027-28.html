@@ -4840,11 +4840,14 @@ $('#fileInput').addEventListener('change',async e=>{const file=e.target.files[0]
       scelte:[
         ...(doppi&&nuovi.length?[{v:'nuovi',t:`Aggiungi solo i ${nuovi.length} nuovi`,d:'Chi c\u2019\u00e8 gi\u00e0 resta com\u2019\u00e8, senza doppioni.',p:1}]:[]),
         {v:'tutti',t:`Aggiungi tutti e ${roster.length}`,d:doppi?'I nomi ripetuti compariranno due volte.':'Per esempio la nuova prima, dopo il passaggio di anno.',p:!doppi},
-        {v:'sostituisci',t:'Sostituisci tutto l\u2019elenco',d:'Cancella gli allievi attuali con stati, note e consensi, e rigenera laboratori e cattedre. Si pu\u00f2 annullare.',k:'pericolo'}]});
+        {v:'sostituisci',t:'Sostituisci tutto l\u2019elenco',d:'Cancella gli allievi attuali con stati e note, e rigenera laboratori e cattedre. Chi \u00e8 anche nel file nuovo conserva consenso e liberatoria. Si pu\u00f2 annullare.',k:'pericolo'}]});
     if(!v){toast('Importazione annullata: non \u00e8 cambiato nulla');return;}
     pushUndo();
     if(v!=='sostituisci'){const l=v==='nuovi'?nuovi:roster;l.forEach(r=>state.roster.push({uid:'u'+(++UID),...r}));renderParams();rebuild(true);toast(`Aggiunti ${l.length} allievi`);}
-    else {state.roster=roster.map(r=>({uid:'u'+(++UID),...r}));seedGroupsHeuristic();state.labCols=deriveLabCols();generateCattedre();renderParams();rebuild(true);toast(`Importati ${roster.length} allievi (elenco sostituito)`);}
+    else {
+      /* i consensi valgono per tutti gli anni: chi era gia' in elenco se li tiene */
+      const cons=new Map(state.roster.filter(x=>x.nome.trim()).map(x=>[nnStu(x.nome),{cons:x.cons||'',lib:x.lib||'',consNota:x.consNota||''}]));
+      state.roster=roster.map(r=>({uid:'u'+(++UID),...r,...(cons.get(nnStu(r.nome))||{})}));seedGroupsHeuristic();state.labCols=deriveLabCols();generateCattedre();renderParams();rebuild(true);toast(`Importati ${roster.length} allievi (elenco sostituito)`);}
   }catch(err){console.error(err);toast('Errore lettura file: '+err.message);}finally{e.target.value='';}});
 function parseRoster(sheets){const hn=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
   for(const sh of sheets){const rows=sh.rows;let hi=-1,map={};
@@ -5589,7 +5592,9 @@ const GUIDA=[
   </ul>
   <p>I fogli arrivano già impaginati: intestazione colorata che resta ferma mentre si scorre, colonne della larghezza giusta, e in stampa tutto sta in una pagina in larghezza con l'intestazione ripetuta in cima a ogni foglio. Gli allievi ritirati o trasferiti compaiono <b>barrati</b>, come a schermo, e restano fuori dai conteggi.</p>
   <p>Il nome che hai dato alle due colonne viene riportato ovunque, nel titolo dei fogli compreso.</p>
-  <p><span class="g-go" data-go="tab:consenso">Vai alla scheda Consenso</span><span class="g-go" data-go="exp:consenso">Esporta la cartella Excel</span></p>`},
+  <p><span class="g-go" data-go="tab:consenso">Vai alla scheda Consenso</span><span class="g-go" data-go="exp:consenso">Esporta la cartella Excel</span></p>
+  <h4>Valgono per tutti gli anni</h4>
+  <p>Consenso, liberatoria e nota <b>non si azzerano mai</b> al passaggio di anno: seguono l'allievo dalla prima alla quinta. Restano anche sostituendo l'elenco da Excel, per chi compare nel file nuovo con lo stesso nome. Da raccogliere restano solo quelli dei nuovi arrivati.</p>`},
 ]},
 {grp:'2 · Laboratori',items:[
  {id:'g-lab',t:'Comporre i gruppi',k:'laboratori gruppi coro archi fiati musica insieme camera trascinare docente ore',h:`
