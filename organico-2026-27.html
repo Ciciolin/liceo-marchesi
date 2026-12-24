@@ -445,7 +445,6 @@ header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:spac
 .brand .sub{color:var(--ink-soft);font-size:13px;margin-top:2px}
 .as-field{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-soft)}
 .as-field input{width:104px;font-family:var(--mono);font-size:13px;padding:6px 8px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--ink)}
-.staff{height:23px;margin:14px 0 18px;background:repeating-linear-gradient(to bottom,var(--line-strong) 0 1px,transparent 1px 6px);opacity:.7}
 .toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;align-items:center}
 button{font-family:var(--sans);font-size:13px;cursor:pointer;border-radius:8px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);padding:8px 13px;transition:background .12s,border-color .12s,transform .05s}
 button:hover{background:var(--k25);border-color:var(--k26)}
@@ -561,24 +560,13 @@ tbody tr{border-bottom:1px solid var(--line)}tbody tr:last-child{border-bottom:n
 .chip .cx{margin-left:auto;color:var(--ink-soft);cursor:pointer;font-size:13px;line-height:1}
 .chip .cx:hover{color:var(--err)}
 .chip.dup{border-color:var(--k36);background:var(--err-soft)}
-.gmulti{padding:8px;font-size:11.5px;color:var(--ink-soft);font-style:italic}
 .gadd{padding:2px 6px 6px}
 .gadd select{width:100%;font-size:11px;border:1px dashed var(--line-strong);border-radius:6px;padding:3px 4px;background:transparent;color:var(--ink-soft)}
 .newg{margin:2px 8px 4px;width:calc(100% - 16px);border:1px dashed var(--line-strong);background:transparent;color:var(--accent);font-size:12px;padding:5px}
 .coro-whole{padding:8px;font-size:12px}
 .coro-whole b{font-family:var(--mono)}
 /* cattedre */
-.posto{border:1px solid var(--line);border-radius:10px;margin-bottom:10px;overflow:hidden}
-.posto-head{display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--k25);border-bottom:1px solid var(--line);flex-wrap:wrap}
-.posto-head .nm{font-weight:600}.posto-head .mo{font-family:var(--mono);font-size:12px;color:var(--ink-soft)}
-.posto-head .chk{font-family:var(--mono);font-size:12px;margin-left:auto;padding:2px 8px;border-radius:20px}
 .chk.ok{background:var(--coro-soft);color:var(--ok)}.chk.bad{background:var(--err-soft);color:var(--err)}
-.ttab{width:100%}.ttab td{padding:5px 10px}
-.ttab input,.ttab select{font:inherit;font-size:12.5px;border:1px solid var(--line);border-radius:6px;padding:4px 6px;background:var(--k27);width:100%}
-.ttab input:focus,.ttab select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
-.ttab .tore{width:56px;text-align:right;font-family:var(--mono)}
-.taddrow{padding:4px 10px 8px}
-.cat-block{border:1px solid var(--line);border-radius:12px;margin-bottom:16px;overflow:hidden;box-shadow:var(--shadow)}
 .cat-bhead{display:flex;align-items:center;gap:10px;padding:9px 14px;background:var(--k35);border-bottom:1px solid var(--line-strong);flex-wrap:wrap}
 .cat-bhead .bn{font-family:var(--serif);font-size:15px;font-weight:700}
 .cat-bhead .mo{font-family:var(--mono);font-size:12px;color:var(--ink-soft)}
@@ -727,8 +715,6 @@ details.params[open]>summary .chev{transform:rotate(90deg)}
 .pfield label{font-size:12px}.pfield input{width:56px;text-align:right;font-family:var(--mono);border:1px solid var(--line-strong);border-radius:6px;padding:4px 6px}
 .psub{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-soft);font-weight:700;margin:16px 0 8px}
 .hint{font-size:12.5px;color:var(--ink-soft);margin:0 0 12px}
-.foot{margin-top:26px;font-size:12px;color:var(--ink-soft);line-height:1.6}
-.foot code{font-family:var(--mono);background:var(--k50);padding:1px 5px;border-radius:4px}
 .hidden{display:none}
 /* segmented control */
 .seg{display:inline-flex;gap:2px;background:var(--paper);border:1px solid var(--line-strong);border-radius:9px;padding:3px;margin-bottom:16px}
@@ -1234,6 +1220,208 @@ button.fixabbr:hover{border-color:var(--accent);color:var(--accent)}
   .mv-nota{margin-top:4px}
 }
 
+
+/* ===================================================================
+   VESTE COMPATTA
+   Vale solo a schermo: la stampa resta quella di prima, identica.
+   =================================================================== */
+.solo-stampa{display:none}
+.fuori-filtro{display:none!important}
+@media print{
+  .cerca,.navbar,.fbar,.stato-riga,.aiuto,.logo,.ctab-b i{display:none!important}
+  .solo-stampa{display:block}
+  .rtab .rn{display:inline!important;border:none;background:none;padding:0;font:inherit;color:#8a93a6}
+}
+@media screen{
+:root{--radius:12px;--shadow:0 1px 2px rgba(22,32,58,.05)}
+body{font-size:13.5px}
+.wrap{max-width:1640px;padding:0 24px 56px}
+.num,.stat .v,.panel-head .meta,.class-bar .ci,.cat-bhead .mo,.cat-bhead .chk,.cat-phead .ptot,.cat-prow .psub,.tab .n,.derived .kv,.sidi-cell .v,.sidi-riep .rp b,.org tfoot td,.sidi-tab tfoot td,.lab-col-head .hh{font-family:var(--sans);font-variant-numeric:tabular-nums}
+.ic{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block}
+kbd{font:600 10.5px var(--sans);color:var(--ink-soft);border:1px solid var(--line-strong);border-radius:5px;padding:1px 5px;background:var(--surface)}
+a{color:var(--accent)}
+button{padding:7px 12px}
+button:focus-visible,a:focus-visible,summary:focus-visible,.tab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:disabled{opacity:.38;cursor:default}
+select.mini,#movFiltro,#consFiltro,#selSortRoster{font:inherit;font-size:12px;padding:5px 8px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--ink)}
+
+/* testata */
+header.top{display:grid;grid-template-columns:auto minmax(180px,1fr) auto;align-items:center;gap:20px;padding:14px 0 10px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{width:42px;height:42px;flex:0 0 auto}
+.logo rect{fill:var(--accent)}
+.logo path{stroke:var(--k27);stroke-width:.9;fill:none;opacity:.45}
+.logo ellipse{fill:var(--k27)}
+.logo path.g{stroke-width:2.2;opacity:1;stroke-linejoin:round}
+.brand h1{font-size:21px;line-height:1.15;letter-spacing:-.005em}
+.stato-riga{font-size:11.5px;color:var(--ink-soft);margin-top:3px;line-height:1.35;max-width:430px}
+.sv-ok::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-right:6px;vertical-align:1px}
+.sv-ko{color:var(--err)}
+.cerca{display:flex;align-items:center;gap:9px;width:100%;max-width:440px;justify-self:center;color:var(--ink-soft);background:var(--surface);padding:8px 10px 8px 12px;text-align:left}
+.cerca span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cerca:hover{border-color:var(--accent)}
+.toolbar{margin:0;gap:6px;flex-wrap:nowrap}
+.toolbar .solo-ic{width:34px;height:34px;padding:0;display:grid;place-items:center;flex:0 0 auto}
+.toolbar>button,.toolbar .menu>button{white-space:nowrap}
+.menu-list{left:auto;right:0;max-height:calc(100vh - 90px);overflow:auto;box-shadow:0 12px 34px rgba(12,18,34,.18)}
+
+/* schede: restano sempre in vista */
+.navbar{position:sticky;top:0;z-index:25;display:flex;align-items:center;gap:14px;background:var(--paper);border-bottom:1px solid var(--line-strong);margin:0 -24px 14px;padding:0 24px}
+.tabs{flex:1;min-width:0;border:none;margin:0;gap:0;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:12px 13px 11px;font-size:13.5px;gap:7px;border-bottom:2.5px solid transparent}
+.tab:active{transform:none}
+.tab .n{font-size:11px;font-weight:600;padding:0 7px;line-height:17px;background:var(--surface)}
+.tab .n:empty{display:none}
+.as-field{flex:0 0 auto;font-size:12.5px;gap:7px}
+.as-field input{width:92px;font-family:var(--sans);font-weight:600;padding:5px 8px;text-align:center}
+
+/* i cinque conti in una riga sola */
+.summary{gap:0;margin-bottom:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.summary .card.stat{border:none;border-radius:0;box-shadow:none;border-left:1px solid var(--line);padding:9px 16px;display:grid;grid-template-columns:auto 1fr;column-gap:11px;align-items:center}
+.summary .card.stat:first-child{border-left:none}
+.stat .v{grid-row:1/3;font-size:25px;font-weight:650;margin:0;letter-spacing:-.02em}
+.stat .k{grid-column:2;grid-row:1;font-size:12px;text-transform:none;letter-spacing:0;color:var(--ink);line-height:1.2;align-self:end}
+.stat .u{grid-column:2;grid-row:2;margin:0;font-size:11.5px;line-height:1.25;align-self:start}
+
+/* filtro */
+.riga-comandi{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.riga-comandi .seg,.riga-comandi .fbar{margin:0}
+.seg{margin-bottom:12px}.seg-btn{padding:5px 13px}
+.fbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.fchs,.fin-chips{display:flex;gap:5px;flex-wrap:wrap}
+.fch{border-radius:20px;padding:5px 12px;font-size:12.5px;font-weight:550}
+.fch i{font-style:normal;font-weight:400;color:var(--ink-soft);margin-left:3px}
+.fch.on{background:var(--accent);border-color:var(--accent);color:var(--k27)}.fch.on i{color:inherit;opacity:.8}
+.fq input{font:inherit;font-size:12.5px;width:200px;padding:6px 11px;border:1px solid var(--line-strong);border-radius:20px;background:var(--surface);color:var(--ink)}
+.fq input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.fn{font-size:12px;color:var(--ink-soft)}
+
+/* riquadri */
+section.panel{overflow:clip}
+.panel-head{background:none;padding:11px 16px;gap:8px 12px}
+.panel-head h2{font-family:var(--sans);font-size:15px;font-weight:650;letter-spacing:-.005em}
+.panel-head .acts{justify-content:flex-end;flex-wrap:wrap}
+thead th,.ctab thead th,.mv-tab th,.cs-tab thead th{text-transform:none;letter-spacing:0;font-size:11.5px;font-weight:600}
+.hint{max-width:900px}
+.aiuto{margin:0 0 12px;font-size:12.5px;color:var(--ink-soft)}
+.aiuto summary{cursor:pointer;display:inline-flex;align-items:center;gap:6px;list-style:none;color:var(--accent);font-weight:550;border-radius:6px}
+.aiuto summary::-webkit-details-marker{display:none}
+.aiuto summary::before{content:"?";display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);font-size:11px;font-weight:700}
+.aiuto p{margin:7px 0 0;max-width:880px;line-height:1.55}
+
+/* allievi */
+.grid{grid-template-columns:minmax(0,1.42fr) minmax(430px,1fr);gap:16px}
+#allElenco .rtab{table-layout:fixed}
+#allElenco .panel:first-child>.panel-body>.scroll{max-height:max(440px,calc(100vh - 262px))}
+#allElenco .grid>div .scroll{max-height:none}
+.c-n{width:38px}.c-cl{width:62px}.c-f{width:92px}.c-s{width:140px}.c-nt{width:14%}.c-x{width:34px}
+.rtab td{padding:2px 5px}.rtab input,.rtab select{padding:5px 6px}
+.rtab .cls{width:100%;font-family:inherit}
+.rtab input.nm{font-weight:550;text-overflow:ellipsis}
+.rtab tbody tr:hover,.org tbody tr:hover{background:var(--k25)}
+.rtab td .badge{padding:1px 7px}
+.rn{border:none;background:none;color:var(--ink-soft);font-size:11.5px;padding:3px 5px;min-width:26px;text-align:right;opacity:.75}
+.rn:hover{background:var(--accent-soft);color:var(--accent-ink);opacity:1}
+.org th,.org td{padding:5px 8px}
+.org .cod{white-space:nowrap;font-family:var(--sans)}
+.org tbody tr td:nth-child(5){font-weight:650}
+.org th{line-height:1.2}
+details.params{margin-top:14px}
+details.params>summary{font-family:var(--sans);font-size:13.5px;padding:10px 16px}
+
+/* laboratori */
+.lab-cols{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ghead .r1,.ghead .r2{min-width:0}.ghead .gnm{min-width:0}.ghead .r2 select{flex:1 1 0;min-width:0}.ghead .r2 select.tch{flex:1.4 1 0}
+.chip .cn{min-width:0}
+.class-block{margin:0 0 16px}.class-bar{padding:7px 14px}
+.class-bar .cn,.qclass-t,.cat-bhead .bn{font-family:var(--sans);font-size:14.5px;font-weight:700}
+.qclass{margin:0 0 14px}
+.derived{margin:0 0 10px;padding:7px 14px}
+#labAudit .aud-group{columns:2;column-gap:8px;margin-top:0}
+#labAudit .aud-group h3{column-span:all}
+#labAudit .aud-item{break-inside:avoid;padding:4px 10px}
+.lab-col-head{text-transform:none;letter-spacing:0;font-size:12px}
+.chip .cx{padding:2px 4px}
+
+/* cattedre */
+.avvisi{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.avvisi>*{margin:0!important;flex:1 1 380px}
+.ctabs{flex-wrap:wrap;gap:5px;border:none;margin:0 0 10px;overflow:visible}
+.ctab-b,.ctab-b.active{border:1px solid var(--line-strong);border-radius:8px;margin:0;padding:5px 10px;background:var(--surface);box-shadow:none}
+.ctab-b i{font-style:normal;font-size:11px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.ctab-b i.ko{color:var(--err);font-weight:700}
+.ctab-b.active{color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--accent);border-color:var(--accent)}
+.cat-sheet{border-radius:12px;box-shadow:none}
+.cat-row{flex-wrap:wrap;overflow:visible}
+.cat-post{box-shadow:var(--shadow)}
+.cat-prow .psub{text-transform:none;letter-spacing:0;margin:0;font-weight:500}
+
+/* movimenti e consenso: l'intestazione della classe resta in vista */
+.mv-cls,.cs-cls{overflow:clip}
+#movBox .mv-clshead,#consBox .cs-clshead{position:sticky;top:43px;z-index:4}
+.mv-elenco tbody tr:hover{background:var(--k25)}
+.mv-data:not(:focus):not([value]),.mv-data[value=""]:not(:focus){color:var(--k87)}
+#movBox{padding:8px}.panel-body>#fabBox{padding:8px 10px}
+
+/* finestre */
+.modal-bg{background:rgba(12,18,34,.46);backdrop-filter:blur(2px)}
+.fin-t{margin:0 0 4px;font-size:17px;font-weight:650}
+.fin-p{margin:0 0 14px;color:var(--ink-soft);line-height:1.5}
+.fin-scelte{display:grid;gap:8px}
+.fin-s{text-align:left;padding:11px 14px;border-radius:10px;display:grid;gap:2px}
+.fin-s b{font-size:14px}.fin-s span{font-size:12.5px;color:var(--ink-soft)}
+.fin-s.prima{border-color:var(--accent);background:var(--accent-soft)}
+.fin-s.pericolo b{color:var(--err)}
+.fin-riga{display:flex;gap:12px;margin:14px 0}
+.fin-riga label{display:grid;gap:4px;font-size:12px;color:var(--ink-soft);flex:1}.fin-riga label:last-child{flex:0 0 80px}
+.fin-riga input{font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);color:var(--ink);width:100%}
+.sa{margin:6px 0 4px}
+.sa-r{display:grid;grid-template-columns:96px 1fr auto;gap:14px;padding:9px 0;border-top:1px solid var(--line);align-items:baseline;line-height:1.5}
+.sa-r>span{color:var(--ink-soft);font-size:12.5px}
+.sa-r em{font-style:normal;color:var(--ink-soft);font-size:12.5px}
+.sa-r i{font-style:normal;font-size:12.5px;font-variant-numeric:tabular-nums;color:var(--ink-soft)}
+.sa-r .ok{color:var(--ok)}.sa-r .ko{color:var(--err)}.sa-r .man,.sa-r em.man{color:var(--warn);font-weight:600}
+.ck-bg .modal{padding:0!important;max-width:640px!important;overflow:hidden}
+.ck input{width:100%;border:none;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:17px;padding:16px 18px;outline:none}
+.ck-l{max-height:min(460px,56vh);overflow:auto;padding:6px}
+.ck-g{font-size:11.5px;font-weight:600;color:var(--ink-soft);padding:9px 12px 3px}
+.ck-v{display:flex;align-items:baseline;gap:12px;justify-content:space-between;padding:7px 12px;border-radius:8px;cursor:pointer}
+.ck-v b{font-weight:550}.ck-v span{font-size:12px;color:var(--ink-soft);text-align:right}
+.ck-v:hover{background:var(--k25)}.ck-v.on{background:var(--accent-soft);color:var(--accent-ink)}
+.ck-0{padding:26px;text-align:center;color:var(--ink-soft)}
+.ck-p{display:flex;gap:16px;padding:9px 16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--ink-soft)}
+.toast{z-index:230;max-width:min(640px,92vw)}
+}
+@media screen and (max-width:1320px){
+  header.top{grid-template-columns:auto 1fr;row-gap:10px}
+  .cerca{justify-self:end}
+  .toolbar{grid-column:1/-1;flex-wrap:wrap}
+  .menu-list{right:auto;left:0}
+}
+@media screen and (max-width:1120px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .tab{padding:12px 8px 11px;font-size:13px;gap:5px}.tab .n{padding:0 5px}
+  .navbar{gap:8px}.as-field input{width:84px}
+  #labAudit .aud-group{columns:1}
+}
+@media screen and (max-width:980px){
+  .navbar .as-field{font-size:0;gap:0}
+  .lab-cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .summary{grid-template-columns:repeat(5,minmax(142px,1fr));overflow-x:auto}
+  .cs-scroll{overflow-x:auto}
+}
+@media screen and (max-width:760px){
+  .wrap{padding:0 12px 48px}.navbar{margin:0 -12px 12px;padding:0 12px}
+  header.top{grid-template-columns:1fr}
+  .cerca{justify-self:stretch;max-width:none}.cerca kbd{display:none}
+  .as-field{display:none}
+  .lab-cols{grid-template-columns:minmax(0,1fr)}
+  #allElenco .rtab{min-width:700px}
+  .fq,.fq input{width:100%}
+  .org{min-width:430px}
+  .sa-r{grid-template-columns:1fr auto;gap:2px 10px}.sa-r>span{grid-column:1/-1}
+}
 </style>
 <style id="printDyn"></style>
 </head>
@@ -1241,17 +1429,18 @@ button.fixabbr:hover{border-color:var(--accent);color:var(--accent)}
 <div class="wrap">
   <header class="top">
     <div class="brand">
-      <h1>Organico Liceo Musicale</h1>
-      <div class="sub">Dal quadro allievi ai laboratori alle cattedre · pronto per il SIDI</div>
+      <svg class="logo" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="11"/><path d="M7 12h30M7 17h30M7 22h30M7 27h30M7 32h30"/><ellipse cx="16" cy="30" rx="4.6" ry="3.5" transform="rotate(-18 16 30)"/><ellipse cx="29" cy="26" rx="4.6" ry="3.5" transform="rotate(-18 29 26)"/><path class="g" d="M20.2 29V14l13-4v15"/></svg>
+      <div class="brand-t">
+        <h1>Organico Liceo Musicale</h1>
+        <div class="sub solo-stampa">Dal quadro allievi ai laboratori alle cattedre</div>
+        <div class="stato-riga" id="saveState"></div>
+      </div>
     </div>
-    <label class="as-field" data-tip="L'anno compare nei nomi dei file esportati e nei prospetti. Si cambia anche da Impostazioni o col passaggio di anno.">Anno scolastico <input id="asInput" value="2026/2027"></label>
-  </header>
-  <div class="staff"></div>
-
-  <div class="toolbar">
+    <button class="cerca" id="btnCerca" data-tip="Trova subito un allievo, un docente, una classe di concorso o un comando, da qualunque scheda."><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 4 4"/></svg><span>Cerca allievo, docente, comando…</span><kbd id="cercaTasto">⌘K</kbd></button>
+    <div class="toolbar">
+    <button id="btnUndo" class="solo-ic" aria-label="Annulla" data-tip="<b>Annulla</b> l'ultima operazione (Ctrl/Cmd+Z)." disabled><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4 3.5 8l4 4M4 8h8a4.5 4.5 0 0 1 0 9H8"/></svg></button>
+    <button id="btnRedo" class="solo-ic" aria-label="Ripristina" data-tip="<b>Ripristina</b> l'operazione annullata (Ctrl/Cmd+Y)." disabled><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="m12.5 4 4 4-4 4M16 8H8a4.5 4.5 0 0 0 0 9h4"/></svg></button>
     <button class="primary" id="btnImport" data-tip="Carica gli allievi da un file Excel: puoi <b>aggiungerli</b> (es. la nuova prima) o <b>sostituire</b> tutto l'elenco. Riconosce Cognome/Nome separati e chiede la classe se manca.">Importa allievi</button>
-    <button id="btnUndo" data-tip="Annulla l'ultima operazione (Ctrl/Cmd+Z): elenco, gruppi, cattedre, prospetti SIDI." disabled>&larr; Annulla</button>
-    <button id="btnRedo" data-tip="Ripristina l'operazione annullata (Ctrl/Cmd+Y)." disabled>Ripristina &rarr;</button>
     <div class="menu" id="menuExport"><button data-tip="Scarica i prospetti Excel: allievi, organico, cattedre, laboratori, prospetti SIDI, oppure il file per il Costruttore Orario.">Esporta</button>
       <div class="menu-list">
         <div class="lbl">Prospetti singoli</div>
@@ -1294,35 +1483,37 @@ button.fixabbr:hover{border-color:var(--accent);color:var(--accent)}
       </div>
     </div>
     <button id="btnPrint" data-tip="Stampa o salva in PDF la scheda attiva, con opzioni di scala e orientamento per farla stare in poche pagine senza righe isolate.">Stampa</button>
-    <button id="btnTips" data-tip="Mostra o nascondi i suggerimenti al passaggio del mouse. La scelta viene ricordata.">💡 Suggerimenti</button>
+    <button id="btnTips" class="solo-ic" aria-label="Suggerimenti" data-tip="<b>Suggerimenti</b>: mostra o nascondi questi messaggi al passaggio del mouse. La scelta viene ricordata.">💡</button>
     <button id="btnSettings" data-tip="Anno di riferimento, strumenti (aggiungi/rimuovi classi di concorso) e anagrafica docenti.">Impostazioni</button>
-    <span style="flex:1"></span>
-    <span class="meta" id="saveState" style="font-size:12px;color:var(--ink-soft)"></span>
     <input type="file" id="fileInput" accept=".xlsx" class="hidden">
     <input type="file" id="projInput" accept=".json,application/json" class="hidden">
-  </div>
+    </div>
+  </header>
 
   <datalist id="docentiList"></datalist>
   <datalist id="allieviList"></datalist>
 
-  <div class="summary" id="summary"></div>
-
+  <div class="navbar">
   <div class="tabs">
     <button class="tab active" data-tab="allievi" data-tip="Elenco e quadro generale degli allievi: da qui si calcola tutto l'organico.">1 · Allievi <span class="n" id="tabnAll"></span></button>
     <button class="tab" data-tab="movimenti" data-tip="Chi si è ritirato, chi si è trasferito, chi non è stato ammesso: lo stato di ogni allievo durante l'anno, e che fine fanno le sue ore.">Movimenti <span class="n" id="tabnMov"></span></button>
     <button class="tab" data-tab="consenso" data-tip="Consenso e liberatorie di tutte e cinque le classi: due caselle per il consenso, due per la liberatoria, più una nota per ciascun allievo.">Consenso <span class="n" id="tabnCons"></span></button>
     <button class="tab" data-tab="laboratori" data-tip="Coro e musica d'insieme per classe: trascina gli allievi tra i gruppi; con «Applica» le ore entrano nell'organico.">2 · Laboratori <span class="n" id="tabnLab"></span></button>
-    <button class="tab" data-tab="cattedre" data-tip="Attribuzione completa per classe di concorso: allievi e laboratori assegnati a ciascun docente, fino a 18 ore.">3 · Cattedre <span class="n" id="tabnCat"></span></button>
+    <button class="tab" data-tab="cattedre" data-tip="Attribuzione completa per classe di concorso: allievi e laboratori assegnati a ciascun docente, fino a 18 ore.">3 · Cattedre <span class="n" id="tabnCat" data-tip="Cattedre intere da 18 ore"></span></button>
     <button class="tab" data-tab="fabbisogno" data-tip="Quante ore servono e quante ne mancano per completare le cattedre di ruolo, classe di concorso per classe di concorso, con i diagrammi.">Fabbisogno <span class="n" id="tabnFab"></span></button>
     <button class="tab" data-tab="sidi" data-tip="I due prospetti pronti da ricopiare sulla piattaforma ministeriale: distribuzione alunni e associazione laboratori.">4 · SIDI <span class="n" id="tabnSidi"></span></button>
     <button class="tab" data-tab="guida" data-tip="Guida completa del programma: indice, ricerca e collegamenti che portano direttamente alla funzione descritta.">Guida</button>
   </div>
+    <label class="as-field" data-tip="L'anno compare nei nomi dei file esportati e nei prospetti. Si cambia anche da Impostazioni o col passaggio di anno.">a.s. <input id="asInput" value="2026/2027" aria-label="Anno scolastico"></label>
+  </div>
+
+  <div class="summary" id="summary"></div>
 
   <div class="tabview active" id="view-allievi">
-    <div class="seg" id="allSeg">
+    <div class="riga-comandi"><div class="seg" id="allSeg">
       <button class="seg-btn active" data-view="elenco">Elenco</button>
       <button class="seg-btn" data-view="quadro">Quadro generale</button>
-    </div>
+    </div><div class="fbar" data-fbar="allievi"></div></div>
     <div id="allElenco">
     <div class="grid">
       <section class="panel">
@@ -1330,8 +1521,8 @@ button.fixabbr:hover{border-color:var(--accent);color:var(--accent)}
         <div class="panel-body">
           <div class="scroll">
             <table class="rtab"><thead><tr>
-              <th style="width:26px"></th><th>Nominativo</th><th style="width:74px">Classe</th>
-              <th style="width:78px">Fascia</th><th>1º strumento</th><th>2º strumento</th><th>Note</th><th style="width:30px"></th>
+              <th class="c-n"></th><th class="c-nome">Nominativo</th><th class="c-cl">Classe</th>
+              <th class="c-f">Fascia</th><th class="c-s">1º strumento</th><th class="c-s">2º strumento</th><th class="c-nt">Note</th><th class="c-x"></th>
             </tr></thead><tbody id="rosterBody"></tbody></table>
           </div>
           <button class="ghost addrow" id="btnAddRow" data-tip="Aggiunge una riga vuota all'elenco; l'organico si aggiorna appena scegli classe e strumenti.">+ Aggiungi allievo</button>
@@ -1355,9 +1546,20 @@ button.fixabbr:hover{border-color:var(--accent);color:var(--accent)}
     </div>
     </div>
     <div id="allQuadro" class="hidden"></div>
+  <details class="params">
+    <summary><span class="chev">▸</span> Parametri: attribuzione laboratori e materie teoriche</summary>
+    <div class="params-body">
+      <p class="hint">Le ore di laboratorio derivano dai gruppi della scheda Laboratori (premi «Applica» per aggiornarle). Le materie teoriche non dipendono dagli allievi.</p>
+      <div class="psub">Ore di laboratorio per colonna (formato SIDI)</div>
+      <div class="pgrid" id="labParams"></div>
+      <div class="psub">Materie teoriche</div>
+      <div class="pgrid" id="theoryParams"></div>
+    </div>
+  </details>
   </div>
 
   <div class="tabview" id="view-movimenti">
+    <div class="fbar" data-fbar="movimenti"></div>
     <section class="panel">
       <div class="panel-head"><h2>Movimenti allievi</h2><span class="meta" id="movMeta"></span>
         <div class="acts">
@@ -1372,6 +1574,7 @@ button.fixabbr:hover{border-color:var(--accent);color:var(--accent)}
   </div>
 
   <div class="tabview" id="view-consenso">
+    <div class="fbar" data-fbar="consenso"></div>
     <section class="panel">
       <div class="panel-head"><h2>Consenso e liberatorie</h2><span class="meta" id="consMeta"></span>
         <div class="acts">
@@ -1383,11 +1586,12 @@ button.fixabbr:hover{border-color:var(--accent);color:var(--accent)}
           <button class="mini" id="btnConsExp" data-tip="Scarica l'elenco in Excel, nella stessa disposizione: una riga per allievo, le quattro caselle e la nota.">Esporta (.xlsx)</button>
         </div>
       </div>
-      <div class="panel-body" style="padding:14px"><div id="consBox"></div></div>
+      <div class="panel-body" style="padding:14px"><details class="aiuto"><summary>Come funziona</summary><p>Una riga per allievo, tutte e cinque le classi. Le caselle <b>sì</b> e <b>no</b> sono alternative: spuntando una si libera l'altra, e ricliccando quella già spuntata la riga torna in bianco, cioè fra quelle <b>da raccogliere</b>. I nomi delle due colonne si possono cambiare scrivendoci sopra. Chi non frequenta più resta in elenco barrato e fuori dai conteggi.</p></details><div id="consBox"></div></div>
     </section>
   </div>
 
   <div class="tabview" id="view-laboratori">
+    <div class="fbar" data-fbar="laboratori"></div>
     <section class="panel">
       <div class="panel-head">
         <h2>Laboratori per classi</h2>
@@ -1397,7 +1601,7 @@ button.fixabbr:hover{border-color:var(--accent);color:var(--accent)}
         </div>
       </div>
       <div class="panel-body" style="padding:14px">
-        <p class="lab-note">Avanzi come nel prospetto: una riga per classe, quattro colonne (Coro · Archi · Fiati · Musica d'insieme). Trascina i nomi tra i gruppi, rinomina i gruppi, cambia strumento-guida e docente. Le ore derivate compaiono qui sotto; con «Applica» confluiscono nell'organico e nell'export SIDI.</p>
+        <details class="aiuto"><summary>Come funziona</summary><p>Avanzi come nel prospetto: una riga per classe, quattro colonne (Coro · Archi · Fiati · Musica d'insieme). Trascina i nomi tra i gruppi, rinomina i gruppi, cambia strumento-guida e docente. Le ore derivate compaiono qui sotto; con «Applica» confluiscono nell'organico e nell'export SIDI.</p></details>
         <div class="derived" id="derivedBar"></div>
         <div id="labAudit"></div>
         <div id="labClasses"></div>
@@ -1418,7 +1622,7 @@ button.fixabbr:hover{border-color:var(--accent);color:var(--accent)}
         </div>
       </div>
       <div class="panel-body" style="padding:14px">
-        <p class="hint">Per ogni classe di concorso il monte ore va suddiviso in cattedre da 18 ore ed eventuali spezzoni. Indica per ciascuno il docente e se è di ruolo, supplente o ancora scoperto. Il totale per posto deve coincidere con il monte ore.</p>
+        <details class="aiuto"><summary>Come funziona</summary><p>Per ogni classe di concorso il monte ore va suddiviso in cattedre da 18 ore ed eventuali spezzoni. Indica per ciascuno il docente e se è di ruolo, supplente o ancora scoperto. Il totale per posto deve coincidere con il monte ore.</p></details>
         <div id="cattedreBox"></div>
       </div>
     </section>
@@ -1447,7 +1651,7 @@ button.fixabbr:hover{border-color:var(--accent);color:var(--accent)}
         </div>
       </div>
       <div class="panel-body" style="padding:14px">
-        <p class="hint">I numeri qui sotto sono calcolati in automatico dall'elenco allievi e sono pronti da ricopiare nella piattaforma SIDI (Organico Licei Musicali → Distribuzione alunni su discipline musicali). Per ogni classe di concorso trovi il modulo come appare sul SIDI: PRIMO STRUMENTO per gli anni I–V e SECONDO STRUMENTO per gli anni I–IV (la quinta non ha il 2º strumento). Le cinque classi ci sono sempre: una classe ancora senza iscritti compare con zero.</p>
+        <details class="aiuto"><summary>Come funziona</summary><p>I numeri qui sotto sono calcolati in automatico dall'elenco allievi e sono pronti da ricopiare nella piattaforma SIDI (Organico Licei Musicali → Distribuzione alunni su discipline musicali). Per ogni classe di concorso trovi il modulo come appare sul SIDI: PRIMO STRUMENTO per gli anni I–V e SECONDO STRUMENTO per gli anni I–IV (la quinta non ha il 2º strumento). Le cinque classi ci sono sempre: una classe ancora senza iscritti compare con zero.</p></details>
         <div id="sidiRiepilogo"></div>
         <div class="psub" style="margin-top:14px">Moduli per classe di concorso (come la maschera SIDI)</div>
         <div id="sidiCards" class="sidi-cards"></div>
@@ -1465,7 +1669,7 @@ button.fixabbr:hover{border-color:var(--accent);color:var(--accent)}
         </div>
       </div>
       <div class="panel-body" style="padding:14px">
-        <p class="hint">Ore di laboratorio per anno di corso, per classe di concorso. I valori sono <b>proposti dai gruppi della scheda Laboratori</b> ma restano modificabili cella per cella: un valore modificato resta evidenziato in ocra. Puoi <b>aggiungere una classe di concorso</b> a ciascun laboratorio con il menù «+ c.d.c.…» e <b>togliere una riga</b> con la ×, perché la scelta può variare di anno in anno. «Ricalcola dai gruppi» riporta tutto alla proposta automatica. La colonna «necessità cattedre di ruolo» è calcolata dalle ore di laboratorio presenti nelle cattedre di ruolo.</p>
+        <details class="aiuto"><summary>Come funziona</summary><p>Ore di laboratorio per anno di corso, per classe di concorso. I valori sono <b>proposti dai gruppi della scheda Laboratori</b> ma restano modificabili cella per cella: un valore modificato resta evidenziato in ocra. Puoi <b>aggiungere una classe di concorso</b> a ciascun laboratorio con il menù «+ c.d.c.…» e <b>togliere una riga</b> con la ×, perché la scelta può variare di anno in anno. «Ricalcola dai gruppi» riporta tutto alla proposta automatica. La colonna «necessità cattedre di ruolo» è calcolata dalle ore di laboratorio presenti nelle cattedre di ruolo.</p></details>
         <div class="scroll" style="max-height:620px"><table class="sidi-tab" id="sidiLabTable"></table></div>
       </div>
     </section>
@@ -1489,20 +1693,9 @@ button.fixabbr:hover{border-color:var(--accent);color:var(--accent)}
     </section>
   </div>
 
-  <details class="params">
-    <summary><span class="chev">▸</span> Parametri: attribuzione laboratori e materie teoriche</summary>
-    <div class="params-body">
-      <p class="hint">Le ore di laboratorio derivano dai gruppi della scheda Laboratori (premi «Applica» per aggiornarle). Le materie teoriche non dipendono dagli allievi.</p>
-      <div class="psub">Ore di laboratorio per colonna (formato SIDI)</div>
-      <div class="pgrid" id="labParams"></div>
-      <div class="psub">Materie teoriche</div>
-      <div class="pgrid" id="theoryParams"></div>
-    </div>
-  </details>
 
-  <div class="foot">
-    <strong>Il flusso.</strong> Scheda 1: importi o modifichi gli allievi e l'organico si calcola da sé. Scheda 2: i laboratori reali per classe; ricomponi i gruppi e con «Applica» le ore confluiscono nell'organico. Scheda 3: assegni le cattedre ai docenti. Dal menu <em>Esporta</em> ottieni i singoli prospetti (allievi, organico, cattedre, laboratori) o l'organico SIDI completo; dal menu <em>Progetto</em> salvi e riapri tutto il lavoro. Il lavoro viene anche salvato automaticamente nel browser. Tutto in locale: nessun dato lascia il tuo computer.
-  </div>
+
+
 </div>
 <div class="toast" id="toast"></div>
 <div class="modal-bg" id="printModal">
@@ -1984,7 +2177,17 @@ const yearOf=c=>{const m=String(c).match(/\d/);return m?parseInt(m[0]):0;};
 function fascia(c){const y=yearOf(c);if(y===1||y===2)return{k:'bi',lbl:'1\u00ba biennio',cls:'b-bi',mi:1};if(y===3||y===4)return{k:'sb',lbl:'2\u00ba biennio',cls:'b-sb',mi:2};if(y===5)return{k:'q',lbl:'Quinta',cls:'b-q',mi:2};return{k:'?',lbl:'\u2014',cls:'',mi:0};}
 const oreI1=c=>{const y=yearOf(c);return (y===1||y===2||y===5)?2:1;};
 const hasI2=c=>yearOf(c)!==5;
-function normKey(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z]/g,'');}
+const NK_MEMO=new Map();
+function normKey(s){
+  s=String(s||'');
+  let v=NK_MEMO.get(s);
+  if(v===undefined){
+    v=s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z]/g,'');
+    if(NK_MEMO.size>8000) NK_MEMO.clear();
+    NK_MEMO.set(s,v);
+  }
+  return v;
+}
 function toInstrKey(txt){if(!txt)return '';const n=normKey(txt);if(IKEY[n])return n;const a={sax:'sassofono',saxofono:'sassofono',flautotraverso:'flauto',cantocoro:'canto',coro:'canto',azzurra:'pianoforte',piano:'pianoforte',cb:'contrabbasso',vc:'violoncello',vl:'violino',vla:'viola',chit:'chitarra',cl:'clarinetto',perc:'percussioni'};if(a[n])return a[n];const h=INSTRUMENTS.find(i=>normKey(i.nome)===n);return h?h.key:('?'+txt);}
 const fmt=n=>n===0?'0':String(n);
 /* ====================== STATI DELL'ALLIEVO ==========================
@@ -2014,9 +2217,9 @@ function inMovimento(s){ return ((s&&s.stato)||'freq')!=='freq'; }
    restringe quando due allievi si chiamano uguale.                     */
 function allievoDiRiga(x){
   if(!x || x.serv) return null;
-  const n = normKey(x.nome||''); if(!n) return null;
+  const n = nnStu(x.nome); if(!n) return null;   /* l'annotazione fra parentesi non fa parte del nome */
   const c = String(x.classe||'').trim().toUpperCase();
-  const cand = state.roster.filter(s=>normKey(s.nome)===n);
+  const cand = state.roster.filter(s=>nnStu(s.nome)===n);
   if(!cand.length) return null;
   if(cand.length===1) return cand[0];
   return cand.find(s=>String(s.classe||'').trim().toUpperCase()===c) || null;
@@ -2059,10 +2262,10 @@ function numeroDispRiga(p, ix){
 function oreDispPerTipo(t){ return oreADisposizione().filter(x=>x.tipo===t); }
 /* I gruppi di musica d'insieme dove il nome e' ancora dentro. */
 function gruppiDi(nome){
-  const n = normKey(nome||''); if(!n) return [];
+  const n = nnStu(nome); if(!n) return [];
   const out=[];
   (state.groups||[]).forEach(g=>(g.members||[]).forEach((m,ix)=>{
-    if(normKey(m.nome)===n) out.push({g, ix, m});
+    if(nnStu(m.nome)===n) out.push({g, ix, m});
   }));
   return out;
 }
@@ -2171,8 +2374,10 @@ function fabbisogno(){
        fuoriRuolo:tot.fuoriRuolo, nRuolo:tot.nRuolo, nScoperte:tot.nScoperte});
   gen.teoria=teoriche.reduce((a,r)=>a+r.monte,0);
   gen.strum=tot.monte;
-  gen.catTot=Math.floor(gen.monte/ORE_CATTEDRA);
-  gen.res=gen.monte%ORE_CATTEDRA;
+  /* si sommano le cattedre intere di OGNI classe di concorso: dividere il
+     totale per 18 metterebbe insieme ore di arpa e di tromba */
+  gen.catTot=tot.intere+teoriche.reduce((a,r)=>a+r.intere,0);
+  gen.res=rows.concat(teoriche).reduce((a,r)=>a+r.res,0);
   return {rows, teoriche, tot, gen};
 }
 /* Che cosa dire in parole per una classe di concorso: la diagnosi e' la
@@ -2268,7 +2473,7 @@ const INSTR_ALIAS = {
   mandolino:'mand',
   pe:'perc', percussione:'perc', percussioni:'perc',
   piano:'pf', pianoforte:'pf',
-  sassofono:'sax', sassofono:'sax', sx:'sax', sassof:'sax',
+  sassofono:'sax', sx:'sax', sassof:'sax',
   tp:'tr', trp:'tr', tromba:'tr',
   tb:'trb', tbn:'trb', trombone:'trb',
   vln:'vl', violino:'vl',
@@ -2290,13 +2495,14 @@ function abbrIsCanon(s){ return normPair(s)===String(s||'').trim().toLowerCase()
 
 /* riscrive in forma corretta tutte le sigle memorizzate nei laboratori */
 function fixAbbrevs(){
-  let n=0;
+  const n=abbrToFix();
+  if(!n){ toast('Le sigle sono gi\u00e0 tutte corrette'); return; }
+  pushUndo();
   state.groups.forEach(g=>(g.members||[]).forEach(m=>{
     const v=normPair(m.pair);
-    if(v!==String(m.pair||'').trim().toLowerCase()){ m.pair=v; n++; }
+    if(v!==String(m.pair||'').trim().toLowerCase()) m.pair=v;
   }));
-  if(!n){ toast('Le sigle sono gi\u00e0 tutte corrette'); return; }
-  pushUndo(); renderLab(); persist();
+  renderLab(); persist();
   toast('Corrette '+n+' sigle di strumento');
 }
 window.fixAbbrevs=fixAbbrevs;
@@ -2407,7 +2613,7 @@ function seedGroupsHeuristic(){
 function postTot(p){const s=(p.students||[]).reduce((a,x)=>a+Number(x.ore||0),0);const l=(p.labs||[]).reduce((a,x)=>a+Number(x.ore||0),0);return {str:s,lab:l,tot:s+l};}
 function cattedreByKey(){const m={};state.cattedre.forEach(p=>{(m[p.key]=m[p.key]||[]).push(p);});return m;}
 function postById(id){return state.cattedre.find(p=>p.id===id);}
-function monteFor(key){const c=compute();const cod=IKEY[key]?IKEY[key].cod:key;const r=c.rows.find(x=>x.id===key||x.cod===cod||x.cod===key);return r?r.monte:0;}
+function monteFor(key,c){c=c||compute();const cod=IKEY[key]?IKEY[key].cod:key;const r=c.rows.find(x=>x.id===key||x.cod===cod||x.cod===key);return r?r.monte:0;}
 function generateCattedre(){
   CID=0;const out=[];const byInstr={},labsBy={};INSTRUMENTS.forEach(i=>{byInstr[i.key]=[];labsBy[i.key]=[];});
   state.roster.forEach(s=>{if(!s.nome.trim())return;
@@ -2449,10 +2655,12 @@ function oreDaCompletare(){
 }
 function promoteYear(){
   const vivi=state.roster.filter(s=>s.nome.trim());
-  const g5=vivi.filter(s=>yearOf(s.classe)===5&&statoDi(s).resta).length;
+  /* chi non e' ammesso in quinta non si diploma: resta in quinta */
+  const esce5=s=>yearOf(s.classe)===5&&statoDi(s).k!=='nonammesso';
+  const g5=vivi.filter(s=>esce5(s)&&statoDi(s).resta).length;
   /* chi se n'e' andato in corso d'anno non sale: esce con i diplomati */
   const usciti=vivi.filter(s=>!statoDi(s).resta&&yearOf(s.classe)!==5).length;
-  const ripete=vivi.filter(s=>statoDi(s).resta&&!statoDi(s).sale&&yearOf(s.classe)>=1&&yearOf(s.classe)<=4).length;
+  const ripete=vivi.filter(s=>statoDi(s).resta&&!statoDi(s).sale&&yearOf(s.classe)>=1&&yearOf(s.classe)<=5).length;
   const rientra=vivi.filter(s=>statoDi(s).k==='estero').length;
   const sospesi=vivi.filter(s=>statoDi(s).k==='sospeso').length;
   const promo=vivi.filter(s=>{const y=yearOf(s.classe);return y>=1&&y<=4&&statoDi(s).resta&&statoDi(s).sale;}).length;
@@ -2469,18 +2677,22 @@ function promoteYear(){
   pushUndo();
 
   /* 0 - chi esce adesso: serve dopo, per ripulire gruppi e cattedre */
-  const viaNomi=new Set(state.roster.filter(s=>s.nome.trim()&&!statoDi(s).resta).map(s=>normKey(s.nome)));
+  const viaNomi=new Set(state.roster.filter(s=>s.nome.trim()&&!statoDi(s).resta).map(s=>nnStu(s.nome)));
+  /* chi ripete si legge dallo STATO di quest'anno, non dalla nota: la nota
+     «ripetente» resta scritta e l'anno dopo lo bloccherebbe di nuovo */
+  const ripeteNomi=new Map(state.roster.filter(s=>s.nome.trim()&&statoDi(s).k==='nonammesso')
+    .map(s=>[nnStu(s.nome), String(s.classe||'').trim().toUpperCase()]));
 
   /* 1 - gli allievi. Chi non resta esce; chi resta ma non sale (non
          ammesso) rimane nella sua classe; gli altri salgono. Lo stato
          si azzera: l'anno nuovo comincia da frequentante.           */
-  state.roster=state.roster.filter(s=>yearOf(s.classe)!==5&&statoDi(s).resta).map(s=>{
+  state.roster=state.roster.filter(s=>!esce5(s)&&statoDi(s).resta).map(s=>{
     const st=statoDi(s), y=yearOf(s.classe);
     const ns={...s, stato:'freq', statoData:'', statoNota:''};
     if(st.k==='nonammesso'){
       /* resta dov'e', e la nota se lo ricorda */
       const n=(ns.note||'').trim();
-      ns.note = n ? (n+' · ripetente') : 'ripetente';
+      ns.note = /(^|·\s)ripetente$/.test(n) ? n : (n ? n+' · ripetente' : 'ripetente');
       return ns;
     }
     if(st.sale && y>=1 && y<=4){
@@ -2497,7 +2709,9 @@ function promoteYear(){
     if(!nc) return null;
     const membri=(g.members||[]).map(m=>{
       if(!m) return null;
-      if(viaNomi.has(normKey(m.nome))) return null;   /* ritirato o trasferito */
+      if(viaNomi.has(nnStu(m.nome))) return null;   /* ritirato o trasferito */
+      const rip=ripeteNomi.get(nnStu(m.nome));
+      if(rip) return {...m, from: rip!==nc.trim().toUpperCase() ? rip : null}; /* ripete: la sua classe non cambia */
       if(!m.from) return m;                       /* della classe stessa */
       const nf=classeSu(m.from);
       return nf ? {...m, from:nf} : null;         /* ospite diplomato */
@@ -2509,14 +2723,12 @@ function promoteYear(){
          classe nuova: in terza e quarta il primo strumento vale un'ora, in
          quinta torna a due, e il secondo strumento in quinta non c'e'.  */
   /* chi ripete resta nella sua classe anche nella cattedra del docente */
-  const ripeteNomi=new Set();
-  state.roster.forEach(s=>{ if(/(^|·\s)ripetente$/.test((s.note||'').trim())) ripeteNomi.add(normKey(s.nome)); });
   state.cattedre=(state.cattedre||[]).map(p=>{
     const st=(p.students||[]).map(x=>{
       if(!x) return null;
       if(String(x.classe)==='tutte') return x;    /* le materie teoriche */
-      if(!x.serv && ripeteNomi.has(normKey(x.nome))) return x;  /* ripetente: classe e ore invariate */
-      if(!x.serv && viaNomi.has(normKey(x.nome))) return null;  /* allievo uscito: l'ora torna libera */
+      if(!x.serv && ripeteNomi.has(nnStu(x.nome))) return x;  /* ripetente: classe e ore invariate */
+      if(!x.serv && viaNomi.has(nnStu(x.nome))) return null;  /* allievo uscito: l'ora torna libera */
       const nc=classeSu(x.classe);
       if(!nc) return null;                        /* era in quinta: esce */
       if(x.role==='2°' && !hasI2(nc)) return null;
@@ -2547,7 +2759,7 @@ function allDocenti(){const set=new Set();
   (state.groups||[]).forEach(g=>{const t=(g.teacher||'').trim();if(t&&t!=='?')set.add(t);});
   (state.cattedre||[]).forEach(p=>{const t=(p.teacher||'').trim();if(t)set.add(t);});
   return [...set].sort((a,b)=>a.localeCompare(b));}
-function snapshot(){return {as:state.as,roster:state.roster,papabili:state.papabili||[],labCols:state.labCols,theory:state.theory,groups:state.groups,cattedre:state.cattedre,extraInstruments:state.extraInstruments,removedInstruments:state.removedInstruments,docenti:state.docenti,sidiLab:state.sidiLab,sidiLabAdd:state.sidiLabAdd,sidiLabDel:state.sidiLabDel};}
+function snapshot(){return {as:state.as,roster:state.roster,papabili:state.papabili||[],labCols:state.labCols,theory:state.theory,groups:state.groups,cattedre:state.cattedre,extraInstruments:state.extraInstruments,removedInstruments:state.removedInstruments,docenti:state.docenti,consL1:state.consL1||'',consL2:state.consL2||'',sidiLab:state.sidiLab,sidiLabAdd:state.sidiLabAdd,sidiLabDel:state.sidiLabDel};}
 function serialize(){return JSON.stringify(snapshot());}
 function serializeFull(){
   const o=snapshot();
@@ -2561,11 +2773,33 @@ function serializeFull(){
   return JSON.stringify(o,null,1);}
 let undoStack=[],redoStack=[];
 function pushUndo(){try{undoStack.push(serialize());if(undoStack.length>100)undoStack.shift();redoStack=[];updateUndoBtns();}catch(e){}}
-function applyState(str){loadState(JSON.parse(str));renderParams();rebuild(true);if(state.tab==='movimenti')renderMovimenti();if(state.tab==='consenso')renderConsenso();if(state.tab==='laboratori')renderLab();if(state.tab==='cattedre')renderCattedre();}
-function undo(){if(!undoStack.length)return;redoStack.push(serialize());applyState(undoStack.pop());updateUndoBtns();toast('Operazione annullata');}
-function redo(){if(!redoStack.length)return;undoStack.push(serialize());applyState(redoStack.pop());updateUndoBtns();toast('Operazione ripristinata');}
+function applyState(str){loadState(JSON.parse(str));renderParams();rebuild(true);}
+function undo(){if(!undoStack.length)return;undoCampo=null;redoStack.push(serialize());applyState(undoStack.pop());updateUndoBtns();toast('Operazione annullata');}
+function redo(){if(!redoStack.length)return;undoCampo=null;undoStack.push(serialize());applyState(redoStack.pop());updateUndoBtns();toast('Operazione ripristinata');}
 function updateUndoBtns(){const u=document.getElementById('btnUndo'),r=document.getElementById('btnRedo');if(u)u.disabled=!undoStack.length;if(r)r.disabled=!redoStack.length;}
 window.pushUndo=pushUndo;
+function registraUndo(foto){undoStack.push(foto);if(undoStack.length>100)undoStack.shift();redoStack=[];updateUndoBtns();}
+/* Le correzioni scritte a mano nei campi (nomi, note, date, docenti) non
+   passavano da Annulla. Si fotografa quando si entra nel campo e si
+   registra quando se ne esce, solo se qualcosa e' cambiato davvero e se
+   chi ha gestito la modifica non l'aveva gia' registrata per conto suo. */
+let undoCampo=null, inRidisegno=false;
+document.addEventListener('focusin',e=>{
+  const el=e.target;
+  if(!el.matches||!el.matches('input,select,textarea')||!el.closest('.tabview,#orgModal'))return;
+  if(inRidisegno&&undoCampo){undoCampo.el=el;return;}   /* stesso campo ridisegnato mentre si scrive */
+  fissaCampo();   /* passando da un campo all'altro, prima si chiude il precedente */
+  undoCampo={el,foto:serialize(),n:undoStack.length,cima:undoStack[undoStack.length-1],toccato:false,nome:el.dataset.f==='nome'?el.value:null};
+});
+function fissaCampo(){
+  if(!undoCampo)return;
+  const ora=serialize(), gia=undoStack.length!==undoCampo.n||undoStack[undoStack.length-1]!==undoCampo.cima;
+  if(!gia&&ora!==undoCampo.foto)registraUndo(undoCampo.foto);
+  undoCampo.foto=ora;undoCampo.n=undoStack.length;undoCampo.cima=undoStack[undoStack.length-1];undoCampo.toccato=false;
+}
+document.addEventListener('input',e=>{if(undoCampo&&undoCampo.el===e.target)undoCampo.toccato=true;},true);
+document.addEventListener('change',()=>{if(!inRidisegno)setTimeout(fissaCampo,0);});
+document.addEventListener('focusout',()=>setTimeout(()=>{ if(undoCampo&&!undoCampo.el.isConnected&&document.activeElement===document.body){fissaCampo();undoCampo=null;} },0));
 /* anche il «da quanto non salvi su file» e' di questa copia soltanto:
    condiviso, diceva «salvato oggi» in un file dove non si era salvato */
 let lastFileSave=0;try{lastFileSave=+(localStorage.getItem(LS_FILEKEY)||0);}catch(e){}
@@ -2578,9 +2812,12 @@ function updateSaveState(){const el=document.getElementById('saveState');if(!el)
   else if(giorni===1)bk='<b style="color:var(--warn)">backup su file: ieri</b>';
   else bk=`<b style="color:var(--err)">backup su file: ${giorni} giorni fa</b>`;
   let ab=''; try{ if(typeof AUTOBK!=='undefined'){ const x=AUTOBK.testo(); if(x) ab=' &nbsp;|&nbsp; '+x; } }catch(e){}
-  el.innerHTML=`salvato nel browser \u00b7 ${t} &nbsp;|&nbsp; ${bk}${ab}`;
+  el.innerHTML=(salvaKo?'<b class="sv-ko">\u26a0 NON salvato nel browser</b>':`<span class="sv-ok">salvato nel browser \u00b7 ${t}</span>`)+` &nbsp;|&nbsp; ${bk}${ab}`;
   el.dataset.tip='Il salvataggio automatico vive <b>in questo browser, su questo computer</b>. Per non perdere nulla salva ogni tanto un backup con <b>Progetto \u2192 Salva progetto</b>.';}
-function persist(){try{localStorage.setItem(LS_KEY,serialize());}catch(e){}
+let salvaKo=false;
+function persist(){
+  try{localStorage.setItem(LS_KEY,serialize());salvaKo=false;}
+  catch(e){ if(!salvaKo){salvaKo=true;setTimeout(()=>toast('\u26a0 Il browser non riesce a salvare: usa Progetto \u2192 Salva progetto'),50);} }
   try{ if(typeof AUTOBK!=='undefined') AUTOBK.segna(); }catch(e){}
   updateSaveState();}
 function loadState(obj){
@@ -2588,8 +2825,10 @@ function loadState(obj){
   state.labCols={...LABCOLS_DEFAULT,...(obj.labCols||{})};state.theory=obj.theory&&obj.theory.length?obj.theory:structuredClone(THEORY_DEFAULT);
   state.groups=(obj.groups||[]).map(g=>({...g,id:g.id||'L'+(++GID)}));
   state.cattedre=(obj.cattedre||[]).map(p=>({...p,id:p.id||'C'+(++CID),students:p.students||[],labs:p.labs||[]}));
-  if(!state.cattedre.length)state.cattedre=freshCattedre();
-  state.papabili=obj.papabili||[];
+  /* solo i progetti vecchi, che le cattedre non le avevano proprio: un elenco
+     vuoto e' una scelta (Azzera tutto) e resta vuoto */
+  if(!Array.isArray(obj.cattedre))state.cattedre=freshCattedre();
+  state.papabili=obj.papabili||[];state.consL1=obj.consL1||'';state.consL2=obj.consL2||'';
   state.extraInstruments=obj.extraInstruments||[];state.removedInstruments=obj.removedInstruments||[];state.docenti=obj.docenti||[];state.sidiLab=obj.sidiLab||{};state.sidiLabAdd=obj.sidiLabAdd||[];state.sidiLabDel=obj.sidiLabDel||[];applyExtraInstruments();
   UID=state.roster.reduce((a,r)=>Math.max(a,parseInt((r.uid||'u0').slice(1))||0),0);
   GID=state.groups.reduce((a,g)=>Math.max(a,parseInt((g.id||'L0').slice(1))||0),0);
@@ -2606,6 +2845,7 @@ function rebuild(structural){
   $('#tabnAll').textContent=state.roster.length;
   $('#tabnLab').textContent=state.groups.filter(g=>g.fam!=='coro').length;
   $('#tabnCat').textContent=c.tot.cat;
+  aggiornaNumeretti();
   if(structural)renderRoster(a);else updateFlags(a);
   if(state.allView==='quadro')renderQuadro();
   if(state.tab==='movimenti')renderMovimenti();if(state.tab==='consenso')renderConsenso();
@@ -2616,10 +2856,20 @@ function rebuild(structural){
   renderDocenti();
   persist();
 }
+function aggiornaNumeretti(){
+  const vivi=state.roster.filter(s=>s.nome.trim());
+  const metti=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v||'';};
+  metti('tabnMov',vivi.filter(inMovimento).length);
+  metti('tabnCons',vivi.filter(consManca).length);
+  metti('tabnFab',fabbisogno().gen.mancaRuolo);
+  metti('tabnSidi',sidiData().rows.length);
+}
 function renderSummary(c){
   const cards=[{k:'Monte ore totale',v:c.tot.monte,u:'ore complessive',cls:'hero',tip:'Ore di strumento + laboratori + materie teoriche. \u00c8 il numero che determina le cattedre.'},{k:'Cattedre intere',v:c.tot.cat,u:'posti da 18 ore',cls:'accent',tip:'Monte ore diviso 18, per ogni classe di concorso.'},{k:'Ore residue',v:c.tot.res,u:'spezzoni da comporre',cls:'',tip:'Ore che avanzano oltre le cattedre intere: spezzoni da assegnare o completare.'},{k:'Allievi',v:state.roster.length,u:`${c.nClasses} classi`,cls:'',tip:'Allievi presenti in elenco, con il numero di classi attive.'},{k:'Ore solo strumento',v:c.oreStrum,u:'senza laboratori',cls:'',tip:'Solo lezioni individuali: 2h al 1\u00ba biennio e in quinta, 1h+1h al 2\u00ba biennio, pi\u00f9 il 2\u00ba strumento.'}];
   $('#summary').innerHTML=cards.map(x=>`<div class="card stat ${x.cls}" data-tip="${x.tip}"><div class="k">${x.k}</div><div class="v">${x.v}</div><div class="u">${x.u}</div></div>`).join('');
-  document.querySelectorAll('.stat .v').forEach(el=>{el.parentElement.classList.remove('pulse');void el.offsetWidth;el.parentElement.classList.add('pulse');});
+  const nuovi=cards.map(x=>String(x.v));
+  if(renderSummary.prima) document.querySelectorAll('#summary .stat').forEach((el,i)=>{if(nuovi[i]!==renderSummary.prima[i])el.classList.add('pulse');});
+  renderSummary.prima=nuovi;
 }
 function renderOrganico(c){
   $('#orgBody').innerHTML=c.rows.map(r=>{const zero=r.monte===0?'zero':'';const fam=r.theory?'theory':instrFam(r.id);
@@ -2665,8 +2915,10 @@ function renderRoster(a){
        piu', ma chi non frequenta si vede anche da qui */
     const st=statoDi(s), mov=inMovimento(s);
     const stBadge=mov?` <span class="stbadge ${st.cls}" title="${escapeHtml(st.lbl)}${s.statoData?' dal '+escapeHtml(s.statoData):''}${s.statoNota?' — '+escapeHtml(s.statoNota):''}">${escapeHtml(st.breve)}</span>`:'';
-    return `<tr data-i="${i}" class="${a.flagged.has(i)?'flagged':''}${mov?' rmov '+st.cls:''}"><td class="num" style="color:#aeb6c6">${i+1}</td><td><input class="nm" data-f="nome" value="${escapeHtml(s.nome)}"></td><td><input class="cls" data-f="classe" value="${escapeHtml(s.classe)}"></td><td class="center"><span class="badge ${f.cls}">${f.lbl}</span>${stBadge}</td><td>${instrSelect(s.i1,'i1')}</td><td>${hasI2(s.classe)?instrSelect(s.i2,'i2'):'<span style="color:#aeb6c6;font-size:12px;padding-left:8px">non prevista</span>'}</td><td><input data-f="note" value="${escapeHtml(s.note)}"></td><td class="center"><button class="rowdel" title="Rimuovi">\u00d7</button></td></tr>`;}).join('');
+    return `<tr data-i="${i}" class="${a.flagged.has(i)?'flagged':''}${mov?' rmov '+st.cls:''}"><td class="num"><button class="rn" onclick="schedaAllievo('${s.uid}')" title="Apri la scheda riassuntiva di questo allievo">${i+1}</button></td><td><input class="nm" data-f="nome" value="${escapeHtml(s.nome)}"></td><td><input class="cls" data-f="classe" value="${escapeHtml(s.classe)}"></td><td class="center"><span class="badge ${f.cls}">${f.lbl}</span>${stBadge}</td><td>${instrSelect(s.i1,'i1')}</td><td>${hasI2(s.classe)?instrSelect(s.i2,'i2'):'<span style="color:#aeb6c6;font-size:12px;padding-left:8px">non prevista</span>'}</td><td><input data-f="note" value="${escapeHtml(s.note)}"></td><td class="center"><button class="rowdel" title="Rimuovi">\u00d7</button></td></tr>`;}).join('');
+  applicaFiltro();
 }
+/* ogni ridisegno riapplica il filtro scelto */
 function updateFlags(a){document.querySelectorAll('#rosterBody tr').forEach(tr=>{tr.classList.toggle('flagged',a.flagged.has(+tr.dataset.i));});}
 function renderAudit(a){
   $('#audMeta').textContent=`${a.err.length} errori \u00b7 ${a.warn.length} avvisi`;
@@ -2694,7 +2946,7 @@ function renderQuadro(){
   box.innerHTML=classes().map(C=>{const n=classCount(C);const isQ=yearOf(C)===5;
     return `<div class="qclass"><div class="qclass-t">${C} <span>\u00b7 ${n} allievi</span></div>${section(C,'i1','1\u00ba strumento')}${isQ?'':section(C,'i2','2\u00ba strumento')}</div>`;
   }).join('')||'<p class="hint" style="padding:12px">Nessun allievo.</p>';
-  bindQuadroDnD();
+  bindQuadroDnD(); applicaFiltro();
 }
 function bindQuadroDnD(){
   document.querySelectorAll('.qchip').forEach(ch=>ch.addEventListener('dragstart',e=>{qDrag={uid:ch.dataset.uid,slot:ch.dataset.slot};e.dataTransfer.effectAllowed='move';}));
@@ -2738,8 +2990,11 @@ function setCons(uid,campo,val){
   /* ricliccare la casella gia' spuntata la svuota: si torna a
      "non ancora consegnato", che e' uno stato vero e non un errore */
   const nuovo = (consVal(s,campo)===val) ? '' : val;
+  pushUndo();
   if(campo==='cons') s.cons=nuovo; else s.lib=nuovo;
   persist(); renderConsenso();
+  const el=document.querySelector(`#consBox input[data-k="${uid}|${campo}|${val}"]`);
+  if(el) el.focus({preventScroll:true});
 }
 function setConsNota(uid,v){
   const s=state.roster.find(x=>x.uid===uid); if(!s) return;
@@ -2776,7 +3031,7 @@ function consCasella(s,campo,val){
   const on = consVal(s,campo)===val;
   const quale = consLab(campo==='cons'?1:2);
   return `<label class="cs-box ${val}" title="${escapeHtml(quale)}: ${val.toUpperCase()}">
-    <input type="checkbox" ${on?'checked':''} onchange="setCons('${s.uid}','${campo}','${val}')"
+    <input type="checkbox" data-k="${s.uid}|${campo}|${val}" ${on?'checked':''} onchange="setCons('${s.uid}','${campo}','${val}')"
       aria-label="${escapeHtml(s.nome)} \u2014 ${escapeHtml(quale)} ${val}"><span class="cs-sq"></span></label>`;
 }
 function renderConsenso(){
@@ -2837,15 +3092,13 @@ function renderConsenso(){
   }).join('');
 
   box.innerHTML = `<div class="cs-bar">${chips('cons',tot)}${chips('lib',tot)}</div>
-    <p class="cs-intro">Una riga per allievo, tutte e cinque le classi. Le caselle <b>s\u00ec</b> e <b>no</b> sono
-      alternative: spuntando una si libera l'altra, e ricliccando quella gi\u00e0 spuntata la riga torna in bianco,
-      cio\u00e8 fra quelle <b>da raccogliere</b>. I nomi delle due colonne si possono cambiare scrivendoci sopra.
-      Chi non frequenta pi\u00f9 resta in elenco barrato e fuori dai conteggi.</p>${blocchi}`;
+    ${blocchi}`;
 
   const m=$('#consMeta');
   if(m) m.textContent = tot.manca ? tot.manca+' da completare su '+tot.attivi : tot.attivi+' allievi, tutto raccolto';
   const n=$('#tabnCons'); if(n) n.textContent = tot.manca || '';
   const f=$('#consFiltro'); if(f){ f.value=filtro; f.onchange=()=>{state.consFiltro=f.value;renderConsenso();}; }
+  applicaFiltro();
   const e=$('#btnConsExp'); if(e) e.onclick=()=>doExport('consenso');
 }
 window.setCons=setCons;window.setConsNota=setConsNota;
@@ -2953,6 +3206,8 @@ function renderMovimenti(){
     ? `${mossi.length} movimenti · ${oreTot}h a disposizione`
     : 'nessun movimento: tutti frequentanti';
   const f=$('#movFiltro'); if(f){ f.value=state.movFiltro||'tutti'; f.onchange=()=>{state.movFiltro=f.value;renderMovimenti();}; }
+  const nm=$('#tabnMov'); if(nm) nm.textContent=mossi.length||'';
+  applicaFiltro();
 }
 /* La casellina di una riga non bastava: qui c'e' l'anteprima, e il foglio
    per scrivere per esteso si apre con un clic.                        */
@@ -3006,7 +3261,7 @@ function apriNota(uid){
   /* Invio a capo, Ctrl/Cmd+Invio salva: si scrive, non si compila un campo */
   box.addEventListener('keydown', e=>{
     if(e.key==='Enter' && (e.metaKey||e.ctrlKey)){ e.preventDefault(); bg.querySelector('#ntSalva').click(); }
-    if(e.key==='Escape'){ e.preventDefault(); chiudi(); }
+    if(e.key==='Escape'){ e.preventDefault(); orgModalEsci(); }
   });
 }
 window.apriNota=apriNota;
@@ -3105,7 +3360,7 @@ function apriNotaPap(uid){
   };
   box.addEventListener('keydown',e=>{
     if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){ e.preventDefault(); bg.querySelector('#ntSalva').click(); }
-    if(e.key==='Escape'){ e.preventDefault(); orgModalClose(); }
+    if(e.key==='Escape'){ e.preventDefault(); orgModalEsci(); }
   });
 }
 window.addPapabile=addPapabile;window.setPapabile=setPapabile;window.delPapabile=delPapabile;
@@ -3179,7 +3434,7 @@ function renderLab(){
     return `<div class="class-block"><div class="class-bar"><span class="cn">${C}</span><span class="ci">${classCount(C)} allievi</span></div><div class="lab-cols">${cols}</div></div>`;
   }).join('');
   renderDocenti();
-  bindDnD();
+  bindDnD(); applicaFiltro();
   $('#tabnLab').textContent=state.groups.filter(g=>g.fam!=='coro').length;
 }
 function groupCard(g){
@@ -3206,10 +3461,19 @@ function groupCard(g){
     const orph=(m.nome&&m.nome.trim()&&!isKnownMember(m.nome));
     const sg=orph?closestStudent(m.nome):null;
     const otit=orph?(' title="Non risulta nell\u2019elenco allievi'+(sg?' \u2014 forse \u00e8 \u00ab'+escapeHtml(sg.stu.nome)+'\u00bb':'')+'"'):'';
-    return `<div class="chip ${dup}${orph?' orph':''}" draggable="true" data-gid="${g.id}" data-ix="${ix}"${otit}><span class="cn">${escapeHtml(m.nome)}</span>${orph?`<span class="cwarn">\u26a0</span>${sg?`<button class="cfix" onclick="fixOrphan('${g.id}',${ix},'${escapeHtml(sg.stu.nome).replace(/'/g,"&#39;")}')" title="Usa &laquo;${escapeHtml(sg.stu.nome)}&raquo;">\u21b3</button>`:''}`:''}<input class="cp" value="${escapeHtml(normPair(m.pair)||'')}" placeholder="1\u00ba/2\u00ba" title="abbreviazioni strumenti (es. vc/arpa)" oninput="setMemberPair('${g.id}',${ix},this.value)">${m.from?`<span class="cfrom">da ${escapeHtml(m.from)}</span>`:''}<span class="cx" onclick="removeMember('${g.id}',${ix})">\u00d7</span></div>`;}).join('');
-  const opts=state.roster.filter(s=>s.nome.trim()).sort((a,b)=>a.classe.localeCompare(b.classe)||a.nome.localeCompare(b.nome)).map(s=>`<option value="${s.uid}">${escapeHtml(s.nome)} (${s.classe})</option>`).join('');
-  return `<div class="gcard f-${bcls}" data-gid="${g.id}"><div class="ghead"><div class="r1"><input class="gnm" value="${escapeHtml(g.name)}" oninput="setGName('${g.id}',this.value)"><input class="oreinp" type="number" min="0" value="${g.ore}" onchange="setG('${g.id}','ore',this.value)"><button class="gdel" onclick="delGroup('${g.id}')">\u2715</button></div><div class="r2">${leadSel}${tField}</div></div><div class="gbody" data-drop="${g.id}">${chips||'<span style="color:#aeb6c6;font-size:11px;padding:2px">trascina qui</span>'}</div><div class="gadd"><select onchange="if(this.value){addMember('${g.id}',this.value);this.value='';}"><option value="">+ aggiungi allievo\u2026</option>${opts}</select></div></div>`;
+    return `<div class="chip ${dup}${orph?' orph':''}" draggable="true" data-gid="${g.id}" data-ix="${ix}"${otit}><span class="cn">${escapeHtml(m.nome)}</span>${orph?`<span class="cwarn">\u26a0</span>${sg?`<button class="cfix" onclick="fixOrphan('${g.id}',${ix},this.dataset.nome)" data-nome="${escapeHtml(sg.stu.nome)}" title="Usa &laquo;${escapeHtml(sg.stu.nome)}&raquo;">\u21b3</button>`:''}`:''}<input class="cp" value="${escapeHtml(normPair(m.pair)||'')}" placeholder="1\u00ba/2\u00ba" title="abbreviazioni strumenti (es. vc/arpa)" oninput="setMemberPair('${g.id}',${ix},this.value)">${m.from?`<span class="cfrom">da ${escapeHtml(m.from)}</span>`:''}<span class="cx" onclick="removeMember('${g.id}',${ix})">\u00d7</span></div>`;}).join('');
+  return `<div class="gcard f-${bcls}" data-gid="${g.id}"><div class="ghead"><div class="r1"><input class="gnm" value="${escapeHtml(g.name)}" oninput="setGName('${g.id}',this.value)"><input class="oreinp" type="number" min="0" value="${g.ore}" onchange="setG('${g.id}','ore',this.value)"><button class="gdel" onclick="delGroup('${g.id}')">\u2715</button></div><div class="r2">${leadSel}${tField}</div></div><div class="gbody" data-drop="${g.id}">${chips||'<span style="color:#aeb6c6;font-size:11px;padding:2px">trascina qui</span>'}</div><div class="gadd"><select data-pigro="allievi" onchange="if(this.value){addMember('${g.id}',this.value);this.value='';}"><option value="">+ aggiungi allievo\u2026</option></select></div></div>`;
 }
+function riempiPigro(e){
+  const el=e.target.closest&&e.target.closest('select[data-pigro]'); if(!el||el.options.length>1) return;
+  const g=gById(el.closest('.gcard').dataset.gid), C=g?String(g.classe).trim().toUpperCase():'';
+  const l=state.roster.filter(s=>s.nome.trim()&&!fuoriCorso(s)).sort((a,b)=>a.nome.localeCompare(b.nome,'it'));
+  const voce=s=>`<option value="${s.uid}">${escapeHtml(s.nome)} (${escapeHtml(s.classe)})</option>`;
+  const mia=l.filter(s=>s.classe.trim().toUpperCase()===C), altri=l.filter(s=>s.classe.trim().toUpperCase()!==C)
+    .sort((a,b)=>a.classe.localeCompare(b.classe)||a.nome.localeCompare(b.nome,'it'));
+  el.insertAdjacentHTML('beforeend',`<optgroup label="${escapeHtml(C)}">${mia.map(voce).join('')}</optgroup><optgroup label="Altre classi">${altri.map(voce).join('')}</optgroup>`);
+}
+['pointerdown','mousedown','focusin'].forEach(t=>document.addEventListener(t,riempiPigro,true));
 let drag=null;
 function bindDnD(){
   document.querySelectorAll('.chip[draggable]').forEach(ch=>{ch.addEventListener('dragstart',e=>{drag={gid:ch.dataset.gid,ix:+ch.dataset.ix};e.dataTransfer.effectAllowed='move';});});
@@ -3341,15 +3605,15 @@ function wireTabStrip(box){
 }
 
 function renderCattedre(){
-  const byKey=cattedreByKey();
+  const byKey=cattedreByKey(), conti=compute();
   const extraKeys=(state.extraInstruments||[]).map(i=>i.key);
-  const keys=cdcOrder().filter(k=>(byKey[k]&&byKey[k].length)||monteFor(k)>0||extraKeys.includes(k));
+  const keys=cdcOrder().filter(k=>(byKey[k]&&byKey[k].length)||monteFor(k,conti)>0||extraKeys.includes(k));
   if(!keys.length){$('#cattedreBox').innerHTML='<p class="hint" style="padding:12px">Nessuna classe di concorso.</p>';$('#catMeta').textContent='';return;}
   if(!keys.includes(state.catKey))state.catKey=keys[0];
   let nR=0,nS=0,nV=0,nPost=0;state.cattedre.forEach(p=>{nPost++;if(p.tipo==='ruolo')nR++;else if(p.tipo==='supplente')nS++;else nV++;});
-  let nn=0;const tabs=keys.map(k=>{nn++;const posts=byKey[k]||[];const monte=monteFor(k);const sm=posts.reduce((a,p)=>a+postTot(p).tot,0);const ok=sm===monte;const name=IKEY[k]?IKEY[k].nome:(THEORY_LABEL[k]||k);const fam=IKEY[k]?instrFam(k):'theory';
-    return `<button class="ctab-b cbt-${fam} ${k===state.catKey?'active':''}" onclick="selCat('${k}')"><span class="ct-dot ${ok?'ok':'bad'}"></span>${String(nn).padStart(2,'0')}. ${escapeHtml(name)}</button>`;}).join('');
-  const key=state.catKey;const posts=byKey[key]||[];const monte=monteFor(key);const cod=IKEY[key]?IKEY[key].cod:key;const name=IKEY[key]?IKEY[key].nome:(THEORY_LABEL[key]||key);const fam=IKEY[key]?instrFam(key):'theory';
+  let nn=0;const tabs=keys.map(k=>{nn++;const posts=byKey[k]||[];const monte=monteFor(k,conti);const sm=posts.reduce((a,p)=>a+postTot(p).tot,0);const ok=sm===monte;const name=IKEY[k]?IKEY[k].nome:(THEORY_LABEL[k]||k);const fam=IKEY[k]?instrFam(k):'theory';
+    return `<button class="ctab-b cbt-${fam} ${k===state.catKey?'active':''}" onclick="selCat('${k}')"><span class="ct-dot ${ok?'ok':'bad'}"></span>${String(nn).padStart(2,'0')}. ${escapeHtml(name)} <i class="${ok?'':'ko'}">${ok?monte:sm+'/'+monte}</i></button>`;}).join('');
+  const key=state.catKey;const posts=byKey[key]||[];const monte=monteFor(key,conti);const cod=IKEY[key]?IKEY[key].cod:key;const name=IKEY[key]?IKEY[key].nome:(THEORY_LABEL[key]||key);const fam=IKEY[key]?instrFam(key):'theory';
   const sum=posts.reduce((a,p)=>a+postTot(p).tot,0);const recOk=sum===monte;
   const tipoLbl={ruolo:'Ruolo',supplente:'Supplente',vacante:'Da assegnare'};
   const roleSel=(v,onch)=>`<select class="srole" onchange="${onch}">${['1\u00b0','2\u00b0','/'].map(o=>`<option value="${o}" ${v===o?'selected':''}>${o}</option>`).join('')}</select>`;
@@ -3380,7 +3644,7 @@ function renderCattedre(){
       `<div class="cat-add"><button class="ghost mini" onclick="addStu('${p.id}')">+ allievo</button><button class="ghost mini" onclick="addLab('${p.id}')">+ lab.</button><button class="ghost mini" onclick="addServ('${p.id}')" data-tip="Un'ora del docente senza allievi: disposizione, sorveglianza, potenziamento">+ disposizione</button><button class="ghost mini catsort" onclick="sortPostRows('${p.id}')" title="Ordina le righe per classe">\u21c5 classe</button></div></div>`;
   }).join('');
   const panel=`<div class="cat-sheet cb-${fam}"><div class="cat-bhead"><span class="cod">${cod}</span><span class="bn">${name}</span><span class="mo">monte ore ${monte}</span><span class="chk ${recOk?'ok':'bad'}">${recOk?'\u2713 '+sum+'/'+monte:sum+'/'+monte+' \u26a0'}</span><button class="ghost mini" onclick="addPost('${key}')">+ cattedra</button></div><div class="cat-row">${cardsHtml||'<div class="hint" style="padding:12px">Nessuna cattedra: premi «+ cattedra».</div>'}</div></div>`;
-  $('#cattedreBox').innerHTML=pannelloMovimenti()+pannelloNonUsati()+pannelloUnificazione()+pannelloDisallineamenti()+`<div class="ctabs">${tabs}</div>${panel}`;
+  $('#cattedreBox').innerHTML='<div class="avvisi">'+pannelloMovimenti()+pannelloNonUsati()+pannelloUnificazione()+pannelloDisallineamenti()+'</div>'+`<div class="ctabs">${tabs}</div>${panel}`;
   const ub=document.getElementById('uniShow'); if(ub) ub.onclick=elencoUnificazione;
   const sb=document.getElementById('syncShow'); if(sb) sb.onclick=elencoDisallineamenti;
   wireTabStrip($('#cattedreBox').querySelector('.ctabs'));
@@ -3431,7 +3695,7 @@ function bindCatDnD(){
         reorderRow(catDrag.post,catDrag.kind,catDrag.ix,null); catDrag=null; return;
       }
       if(catDrag.kind==='Stu')moveStu(catDrag.post,catDrag.ix,to);else moveLab(catDrag.post,catDrag.ix,to);
-      if(catAutoSort){ sortPostRows(to,true); sortPostRows(catDrag.post,true); }
+      if(catAutoSort){ if(sortPostRows(to,true,true)+sortPostRows(catDrag.post,true,true)){ renderCattedre(); persist(); } }
       catDrag=null;
     });
   });
@@ -3474,21 +3738,26 @@ function delStu(id,ix){pushUndo();postById(id).students.splice(ix,1);renderCatte
 const ORE_SERVIZIO = ['Disposizione 1','Disposizione 2','Disposizione 3',
   'Sorveglianza','Potenziamento e recupero','Accomp. al pianoforte','Pranzo','Altro'];
 function addServ(id){
-  const p = postById(id); if(!p) return;
-  const scelta = prompt('Tipo di ora a disposizione:\n'
-    + ORE_SERVIZIO.map((x,i)=>(i+1)+') '+x).join('\n')
-    + '\n\nScrivi il numero, oppure il nome per esteso.', '1');
-  if(scelta===null) return;
-  let nome = String(scelta).trim();
-  const n = parseInt(nome,10);
-  if(n>=1 && n<=ORE_SERVIZIO.length) nome = ORE_SERVIZIO[n-1];
-  if(!nome) return;
-  const ore = parseInt(prompt('Quante ore?', '1'),10) || 1;
-  pushUndo();
-  p.students = p.students || [];
-  p.students.push({nome, classe:'', role:'\u2014', ore:Math.max(1,Math.min(18,ore)), serv:true});
-  renderCattedre(); persist();
-  toast('Aggiunte '+ore+' ore di '+nome);
+  const p=postById(id); if(!p) return;
+  const bg=orgModal(`<h3 class="fin-t">Ora a disposizione</h3>
+    <p class="fin-p">Occupa ore del docente ma non riguarda nessun allievo${p.teacher?': \u00ab'+escapeHtml(p.teacher)+'\u00bb':''}.</p>
+    <div class="fin-chips">${ORE_SERVIZIO.filter(x=>x!=='Altro').map((x,i)=>`<button class="fch${i?'':' on'}" data-serv="${escapeHtml(x)}">${escapeHtml(x)}</button>`).join('')}</div>
+    <div class="fin-riga"><label>Descrizione <input id="servNome" value="${ORE_SERVIZIO[0]}"></label><label>Ore <input id="servOre" type="number" min="1" max="18" value="1"></label></div>
+    <div class="nt-foot"><span class="nt-conta"></span><button class="ghost" id="servNo">Annulla</button><button class="primary" id="servSi">Aggiungi</button></div>`);
+  const nome=bg.querySelector('#servNome'), oreEl=bg.querySelector('#servOre');
+  bg.querySelectorAll('[data-serv]').forEach(b=>b.onclick=()=>{nome.value=b.dataset.serv;bg.querySelectorAll('[data-serv]').forEach(x=>x.classList.toggle('on',x===b));});
+  bg.querySelector('#servNo').onclick=orgModalClose;
+  const vai=()=>{
+    const n=nome.value.trim(); if(!n){nome.focus();return;}
+    const ore=Math.max(1,Math.min(18,parseInt(oreEl.value,10)||1));
+    pushUndo(); p.students=p.students||[];
+    p.students.push({nome:n, classe:'', role:'\u2014', ore, serv:true});
+    orgModalClose(); renderCattedre(); persist();
+    toast((ore===1?'Aggiunta 1 ora':'Aggiunte '+ore+' ore')+' di '+n);
+  };
+  bg.querySelector('#servSi').onclick=vai;
+  bg.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();vai();}});
+  nome.focus(); nome.select();
 }
 window.addServ=addServ;
 function addStu(id){pushUndo();postById(id).students.push({nome:'',classe:'',role:'1\u00b0',ore:1});renderCattedre();persist();}
@@ -3507,7 +3776,7 @@ function reorderRow(id,kind,ix,before){
   renderCattedre(); persist();
 }
 /* --- ordina per classe, poi per nome --- */
-function sortPostRows(id,silent){
+function sortPostRows(id,silent,muto){
   const p=postById(id); if(!p) return 0;
   const yr = c => { const m=String(c||'').match(/(\d)/); return m?+m[1]:9; };
   const key = r => [yr(r.classe), String(r.classe||'').toUpperCase(), String(r.nome||'').toLowerCase()];
@@ -3517,12 +3786,17 @@ function sortPostRows(id,silent){
   const ps=(p.students||[]).slice().sort(cmp), pl=(p.labs||[]).slice().sort(cmp);
   const after = JSON.stringify([ps.map(s=>s.nome), pl.map(l=>l.nome)]);
   if(before===after){ if(!silent) toast('Gia\u0300 in ordine di classe'); return 0; }
-  pushUndo(); p.students=ps; p.labs=pl; renderCattedre(); persist();
+  if(!muto) pushUndo();
+  p.students=ps; p.labs=pl;
+  if(!muto){ renderCattedre(); persist(); }
   if(!silent) toast('Ordinato per classe');
   return 1;
 }
 function sortAllPosts(){
-  let n=0; state.cattedre.forEach(p=>{ n+=sortPostRows(p.id,true); });
+  let n=0; const prima=serialize();
+  state.cattedre.forEach(p=>{ n+=sortPostRows(p.id,true,true); });
+  if(n){ registraUndo(prima); persist(); }
+  renderCattedre();
   toast(n? ('Ordinate '+n+' cattedre per classe') : 'Erano gia\u0300 tutte in ordine');
 }
 window.sortPostRows=sortPostRows; window.sortAllPosts=sortAllPosts;
@@ -3566,10 +3840,15 @@ function orgModal(html){
   orgModalClose();
   const bg=document.createElement('div');
   bg.className='modal-bg open'; bg.id='orgModal';
-  bg.innerHTML=`<div class="modal" style="max-width:760px;background:#fff;border-radius:12px;padding:16px 18px;margin-top:6vh;box-shadow:var(--shadow)">${html}</div>`;
-  bg.addEventListener('click',e=>{ if(e.target===bg) orgModalClose(); });
+  bg.innerHTML=`<div class="modal" style="max-width:760px;background:var(--surface);border-radius:12px;padding:16px 18px;margin-top:6vh;box-shadow:var(--shadow)">${html}</div>`;
+  bg.addEventListener('click',e=>{ if(e.target===bg) orgModalEsci(); });
   document.body.appendChild(bg);
   return bg;
+}
+function orgModalEsci(){
+  const t=document.querySelector('#orgModal textarea');
+  if(t&&t.value!==t.defaultValue&&!confirm('Chiudere senza salvare quello che hai scritto?')) return;
+  orgModalClose();
 }
 function orgModalClose(){ const x=document.getElementById('orgModal'); if(x) x.remove(); }
 /* ============ UN SOLO MODO DI SCRIVERE OGNI DOCENTE ============
@@ -3837,9 +4116,27 @@ $('#rosterBody').addEventListener('input',e=>{const tr=e.target.closest('tr');if
       const r=classeOvunque(state.roster[i].nome, nuova);
       if(r.cattedre||r.laboratori||r.omonimi) avvisaCambioClasse(state.roster[i].nome, r, nuova);
     }
-    rebuild(true);const el=document.querySelector(`#rosterBody tr[data-i="${i}"] input.cls`);if(el){el.focus();el.setSelectionRange(el.value.length,el.value.length);}}
+    if(/^[1-5][A-Z]M$/.test(nuova))fissaCampo();
+    inRidisegno=true;rebuild(true);const el=document.querySelector(`#rosterBody tr[data-i="${i}"] input.cls`);if(el){el.focus();el.setSelectionRange(el.value.length,el.value.length);}inRidisegno=false;}
   else{state.roster[i][f]=e.target.value;persist();const a=audit();updateFlags(a);}});
-$('#rosterBody').addEventListener('change',e=>{const tr=e.target.closest('tr');if(!tr)return;const i=+tr.dataset.i,f=e.target.dataset.f;if(f==='i1'||f==='i2'){pushUndo();state.roster[i][f]=e.target.value;rebuild(false);}});
+$('#rosterBody').addEventListener('change',e=>{const tr=e.target.closest('tr');if(!tr)return;const i=+tr.dataset.i,f=e.target.dataset.f;if(f==='i1'||f==='i2'){pushUndo();state.roster[i][f]=e.target.value;rebuild(false);}
+  if(f==='nome'&&undoCampo&&undoCampo.nome!=null){const v=undoCampo.nome;undoCampo.nome=e.target.value;nomeOvunque(v,e.target.value);}});
+/* Il nome si propaga come la classe, ma solo se e' una CORREZIONE dello
+   stesso nome: riscrivere la riga con un'altra persona non deve
+   consegnarle le ore di chi c'era prima.                             */
+function nomeOvunque(prima,dopo){
+  prima=String(prima||'').trim(); dopo=String(dopo||'').trim();
+  const a=nnStu(prima), b=nnStu(dopo);
+  if(!a||!b||prima===dopo) return;
+  if(state.roster.some(s=>nnStu(s.nome)===a&&a!==b)) return;          /* c'e' un omonimo: non si puo' decidere */
+  if(a!==b&&state.roster.filter(s=>nnStu(s.nome)===b).length>1) return;
+  if(!(a.startsWith(b)||b.startsWith(a)||editDist(a,b)<=Math.max(2,Math.round(a.length*0.25)))) return;
+  const conCoda=v=>{const m=/\s*\([^)]*\)\s*$/.exec(v);return dopo+(m&&!dopo.includes('(')?m[0]:'');};  /* l'annotazione resta */
+  let c=0,l=0;
+  state.cattedre.forEach(p=>(p.students||[]).forEach(x=>{if(!x.serv&&nnStu(x.nome)===a){const n=conCoda(x.nome);if(n!==x.nome){x.nome=n;c++;}}}));
+  state.groups.forEach(g=>(g.members||[]).forEach(m=>{if(nnStu(m.nome)===a){const n=conCoda(m.nome);if(n!==m.nome){m.nome=n;l++;}}}));
+  if(c||l){persist();toast(`Nome corretto anche in ${c} righe di cattedra e ${l} posti nei laboratori`);}
+}
 /* ============ CAMBIO DI CLASSE PROPAGATO OVUNQUE ============
    La classe di un allievo e' scritta in tre posti: l'elenco allievi, la riga
    nelle cattedre e (in forma di «da CLASSE») la sua targhetta nei laboratori.
@@ -3912,7 +4209,7 @@ $('#rosterBody').addEventListener('click',e=>{if(e.target.classList.contains('ro
   const r=s?removeStudentEverywhere(s.nome,s.classe):{labs:0,posts:0};
   rebuild(true);
   if(r.labs||r.posts)toast(`\u00ab${s.nome}\u00bb rimosso anche da ${r.labs} laboratori e ${r.posts} cattedre`);}});
-$('#btnAddRow').addEventListener('click',()=>{pushUndo();state.roster.push({uid:'u'+(++UID),nome:'',classe:'1AM',i1:'',i2:'',note:''});rebuild(true);const inp=document.querySelectorAll('#rosterBody tr:last-child input.nm');if(inp.length)inp[0].focus();});
+$('#btnAddRow').addEventListener('click',()=>{pushUndo();FILTRO.q='';state.roster.push({uid:'u'+(++UID),nome:'',classe:FILTRO.cls||'1AM',i1:'',i2:'',note:''});rebuild(true);const inp=document.querySelectorAll('#rosterBody tr:last-child input.nm');if(inp.length)inp[0].focus();});
 document.querySelector('.params').addEventListener('input',e=>{
   if(e.target.dataset.lab!==undefined){state.labCols[e.target.dataset.lab]=Number(e.target.value)||0;rebuild(false);}
   if(e.target.dataset.th!==undefined){state.theory[+e.target.dataset.th].ore=Number(e.target.value)||0;rebuild(false);}});
@@ -3933,7 +4230,11 @@ $('#btnReseedCat').addEventListener('click',()=>{if(!confirm('Ricaricare le catt
 $('#btnGenCat').addEventListener('click',()=>{if(!confirm('Generare le cattedre dagli allievi e dai laboratori attuali? Sostituisce le cattedre esistenti con una proposta automatica (18h + spezzoni, docenti da assegnare).'))return;pushUndo();generateCattedre();renderCattedre();persist();toast('Cattedre generate dagli allievi');});
 $('#btnUndo').addEventListener('click',undo);
 $('#btnRedo').addEventListener('click',redo);
-document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key==='z'){e.preventDefault();undo();}else if((e.ctrlKey||e.metaKey)&&(e.key==='y'||(e.shiftKey&&e.key==='z'))){e.preventDefault();redo();}});
+document.addEventListener('keydown',e=>{
+  /* mentre si scrive in un campo, Ctrl/Cmd+Z corregge il testo di quel campo */
+  if((e.ctrlKey||e.metaKey)&&/^[zy]$/i.test(e.key)&&/^(INPUT|TEXTAREA)$/.test(e.target.tagName)
+     &&(!undoCampo||undoCampo.el!==e.target||undoCampo.toccato))return;
+  if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key==='z'){e.preventDefault();undo();}else if((e.ctrlKey||e.metaKey)&&(e.key==='y'||(e.shiftKey&&e.key==='z'))){e.preventDefault();redo();}});
 
 /* menus */
 function closeMenus(){document.querySelectorAll('.menu.open').forEach(m=>m.classList.remove('open'));}
@@ -4056,16 +4357,11 @@ function stampNow(){
    selettore del sistema. Quello che il programma conserva non e' il
    percorso scritto come testo (un browser non puo' farlo) ma un
    "handle", un riferimento che il browser sa riaprire. Sta in
-   IndexedDB, in un archivio che i tre programmi del liceo
-   condividono: se scegli la cartella del 2026/27 qui, Orario e Aule
-   Docenti la trovano gia' pronta.
+   IndexedDB, sotto una chiave che porta il nome del programma e
+   l'anno: ogni programma ha la sua cartella.
 
-   Dentro la cartella dell'anno il programma usa
-       Backup automatico/<programma>/
-   e vi tiene due file:
-       <programma> <anno> - ultimo.json      riscritto ogni volta
-       <programma> <anno> - <data>.json      uno per giornata
-   Nessun file viene mai cancellato: la cronologia resta per giorni.
+   Nella cartella scelta il programma tiene UN SOLO file .json,
+   riscritto ogni volta: nessuna sottocartella.
 
    Se la cartella sta dentro Google Drive, ci pensa Drive a portarla
    in rete: il programma scrive su disco e basta.
@@ -4526,7 +4822,10 @@ async function saveBlob(blob,name,desc,accept){
 async function saveProject(){const blob=new Blob([serializeFull()],{type:'application/json'});
   const ok=await saveBlob(blob,`organico_progetto_${state.as.replace(/\W+/g,'-')}_${stampNow()}.json`,'Progetto Organico (JSON)',{'application/json':['.json']});
   if(ok){lastFileSave=Date.now();try{localStorage.setItem(LS_FILEKEY,String(lastFileSave));}catch(e){}updateSaveState();toast(`Backup salvato: ${state.roster.length} allievi, ${state.groups.length} laboratori, ${state.cattedre.length} cattedre, ${allDocenti().length} docenti`);}}
-$('#projInput').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text());loadState(obj);renderParams();rebuild(true);toast('Progetto caricato');}catch(err){toast('File progetto non valido');}finally{e.target.value='';}});
+$('#projInput').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text());
+  if(!obj||!Array.isArray(obj.roster)||!Array.isArray(obj.groups)){
+    alert('Questo file non \u00e8 un progetto di Organico.'+(obj&&obj.activities?'\n\nSembra un file dell\u2019Orario.':'')+'\n\nNon ho cambiato nulla.');return;}
+  pushUndo();loadState(obj);renderParams();rebuild(true);toast(`Progetto caricato: ${state.roster.length} allievi, a.s. ${state.as}`);}catch(err){toast('File progetto non valido');}finally{e.target.value='';}});
 
 /* Excel import */
 $('#btnImport').addEventListener('click',()=>$('#fileInput').click());
@@ -4534,9 +4833,17 @@ $('#fileInput').addEventListener('change',async e=>{const file=e.target.files[0]
   try{const buf=await file.arrayBuffer();const sheets=await XLSXLite.read(buf);let roster=parseRoster(sheets);
     if(!roster.length){toast('Nessun allievo riconosciuto');return;}
     if(roster.every(r=>!r.classe)){const cls=(prompt('Il file non indica la classe. Assegno tutti gli allievi importati alla classe:','1AM')||'').trim();if(!cls){toast('Import annullato');return;}roster=roster.map(r=>({...r,classe:cls}));}
-    const add=confirm(`Trovati ${roster.length} allievi.\n\nOK = AGGIUNGI all'elenco attuale (es. la nuova prima dopo il passaggio di anno).\nAnnulla = SOSTITUISCI l'intero elenco.`);
+    const gia=new Set(state.roster.filter(x=>x.nome.trim()).map(x=>normKey(x.nome)));
+    const nuovi=roster.filter(r=>!gia.has(normKey(r.nome))), doppi=roster.length-nuovi.length;
+    const v=await chiedi({titolo:`Trovati ${roster.length} allievi nel file`,
+      testo: doppi?`<b>${doppi}</b> ${doppi===1?'\u00e8':'sono'} gi\u00e0 nel tuo elenco, <b>${nuovi.length}</b> ${nuovi.length===1?'\u00e8 nuovo':'sono nuovi'}.`:'Nessuno di loro \u00e8 gi\u00e0 nel tuo elenco.',
+      scelte:[
+        ...(doppi&&nuovi.length?[{v:'nuovi',t:`Aggiungi solo i ${nuovi.length} nuovi`,d:'Chi c\u2019\u00e8 gi\u00e0 resta com\u2019\u00e8, senza doppioni.',p:1}]:[]),
+        {v:'tutti',t:`Aggiungi tutti e ${roster.length}`,d:doppi?'I nomi ripetuti compariranno due volte.':'Per esempio la nuova prima, dopo il passaggio di anno.',p:!doppi},
+        {v:'sostituisci',t:'Sostituisci tutto l\u2019elenco',d:'Cancella gli allievi attuali con stati, note e consensi, e rigenera laboratori e cattedre. Si pu\u00f2 annullare.',k:'pericolo'}]});
+    if(!v){toast('Importazione annullata: non \u00e8 cambiato nulla');return;}
     pushUndo();
-    if(add){roster.forEach(r=>state.roster.push({uid:'u'+(++UID),...r}));renderParams();rebuild(true);toast(`Aggiunti ${roster.length} allievi`);}
+    if(v!=='sostituisci'){const l=v==='nuovi'?nuovi:roster;l.forEach(r=>state.roster.push({uid:'u'+(++UID),...r}));renderParams();rebuild(true);toast(`Aggiunti ${l.length} allievi`);}
     else {state.roster=roster.map(r=>({uid:'u'+(++UID),...r}));seedGroupsHeuristic();state.labCols=deriveLabCols();generateCattedre();renderParams();rebuild(true);toast(`Importati ${roster.length} allievi (elenco sostituito)`);}
   }catch(err){console.error(err);toast('Errore lettura file: '+err.message);}finally{e.target.value='';}});
 function parseRoster(sheets){const hn=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -4610,7 +4917,7 @@ function renderFabbisogno(){
   /* ---- i numeri che contano, in cima ---- */
   const cifre=[
     ['monte', g.monte, 'ore complessive', `${g.strum} di strumento${g.teoria?' + '+g.teoria+' di materie teoriche':''}`],
-    ['intere', g.catTot, g.catTot===1?'cattedra intera':'cattedre intere', `da ${ORE_CATTEDRA} ore${g.res?' · avanzano '+g.res+' ore':''}`],
+    ['intere', g.catTot, g.catTot===1?'cattedra intera':'cattedre intere', `da ${ORE_CATTEDRA} ore${g.res?' · '+g.res+' ore residue':''}`],
     ['ruolo', g.nRuolo, g.nRuolo===1?'cattedra di ruolo':'cattedre di ruolo', g.nScoperte? g.nScoperte+(g.nScoperte===1?' incompleta':' incomplete') : 'tutte complete'],
     ['manca', g.mancaRuolo, g.mancaRuolo===1?'ora da trovare':'ore da trovare', g.mancaRuolo? 'per portare i ruoli a '+ORE_CATTEDRA+' ore' : 'i ruoli sono a posto'],
     ['libere', g.libere+g.fuoriRuolo, (g.libere+g.fuoriRuolo)===1?'ora fuori dai ruoli':'ore fuori dai ruoli',
@@ -4880,11 +5187,11 @@ function subjAbbr(k){return ORARIO_SUBJ[k]||String(k||'').slice(0,4);}
 function teachAbbr(k){return ORARIO_TABBR[k]||String(k||'').slice(0,4);}
 function teacherOrarioLabel(raw,instrKey){let t=String(raw||'').trim();const ab=teachAbbr(instrKey);
   if(!t||t==='?')return `? (${ab})`;if(t===t.toUpperCase())t=titleCase(t);return `${surnameOf(t)} (${ab})`;}
-function teacherForStudent(nome,role,instrKey){const n=normKey(nome);
+function teacherForStudent(nome,role,instrKey){const n=nnStu(nome);
   for(const p of state.cattedre){if(p.key!==instrKey)continue;
-    if((p.students||[]).some(s=>normKey(s.nome)===n&&s.role===role))return p.teacher;}
+    if((p.students||[]).some(s=>nnStu(s.nome)===n&&s.role===role))return p.teacher;}
   for(const p of state.cattedre){if(p.key!==instrKey)continue;
-    if((p.students||[]).some(s=>normKey(s.nome)===n))return p.teacher;}
+    if((p.students||[]).some(s=>nnStu(s.nome)===n))return p.teacher;}
   return '';}
 function buildOrarioExport(){
   const studs=state.roster.filter(s=>s.nome.trim()&&s.classe.trim());
@@ -5142,7 +5449,7 @@ const GUIDA=[
  {id:'g-intro',t:'Che cosa fa questo programma',k:'introduzione panoramica offline privacy salvataggio automatico',h:`
   <p>Il programma accompagna tutto il lavoro annuale dell'organico del liceo musicale: dall'elenco degli allievi al calcolo delle ore, dalla composizione dei laboratori all'assegnazione delle cattedre, fino ai prospetti pronti per il <b>SIDI</b> e al file per il <b>Costruttore Orario</b>.</p>
   <p>È un unico file che funziona <b>nel browser, senza internet</b>: nessun dato lascia il tuo computer. Il lavoro viene salvato in automatico nel browser mentre procedi; per conservarlo o spostarlo su un altro computer usa <i>Progetto → Salva progetto</i>.</p>
-  <div class="g-note">Le cinque schede in alto seguono l'ordine naturale del lavoro: <b>1 Allievi → 2 Laboratori → 3 Cattedre → 4 SIDI</b>. Ogni scheda usa i dati della precedente.</div>
+  <div class="g-note">Le schede numerate seguono l'ordine naturale del lavoro: <b>1 Allievi → 2 Laboratori → 3 Cattedre → 4 SIDI</b>, e ognuna usa i dati della precedente. In mezzo stanno quelle di servizio: <b>Movimenti</b>, <b>Consenso</b>, <b>Fabbisogno</b>.</div>
   <p><span class="g-go" data-go="tab:allievi">Vai alla scheda Allievi</span></p>`},
  {id:'g-flusso',t:'Il flusso di lavoro completo',k:'flusso ordine procedura come iniziare passi',h:`
   <p>Il giro tipico di un anno scolastico, dall'inizio alla consegna:</p>
@@ -5161,7 +5468,18 @@ const GUIDA=[
    <li><b>2º biennio (3ª e 4ª)</b>: 1 ora di 1º strumento + 1 ora di 2º strumento + 1 ora di coro + 2 ore distinte di musica d'insieme.</li>
    <li><b>Quinta</b>: 2 ore di 1º strumento (<b>niente 2º strumento</b>) + 1 ora di coro + 2 ore distinte di musica d'insieme.</li>
   </ul>
-  <p>Una <b>cattedra</b> vale 18 ore: il monte ore di ogni classe di concorso viene diviso per 18 e ciò che avanza diventa <b>ore residue</b> (spezzoni). Le materie teoriche sono a ore fisse: TAC (AO64) 18, Tecnologie musicali (AO63) 10, Storia della musica (AO53) 10, modificabili nei <i>Parametri</i> in fondo alla pagina.</p>`},
+  <p>Una <b>cattedra</b> vale 18 ore: il monte ore di ogni classe di concorso viene diviso per 18 e ciò che avanza diventa <b>ore residue</b> (spezzoni). Le materie teoriche sono a ore fisse: TAC (AO64) 18, Tecnologie musicali (AO63) 10, Storia della musica (AO53) 10, modificabili nei <i>Parametri</i> in fondo alla scheda Allievi.</p>`},
+]},
+{grp:'Trovare e filtrare',items:[
+ {id:'g-cerca',t:'Cercare qualunque cosa',k:'cerca trova ricerca scheda allievo riassunto docente comando tastiera scorciatoia cmd k',h:`
+  <p>Il campo <b>Cerca</b> in alto (o <span class="kbd">Ctrl/Cmd+K</span>) funziona da qualunque scheda. Bastano poche lettere: trova <b>allievi</b>, <b>docenti</b>, <b>classi di concorso</b>, esportazioni, comandi e argomenti di questa guida. Si scorre con le frecce e si apre con <span class="kbd">Invio</span>.</p>
+  <h4>La scheda riassuntiva dell'allievo</h4>
+  <p>Scegliendo un allievo si apre tutto quello che lo riguarda in un colpo d'occhio: strumenti con docente e ore, gruppi di laboratorio, documenti, note, stato. A destra di ogni riga c'è il confronto fra quanto <b>c'è</b> e quanto <b>serve</b> (per esempio 2/2 ore): in ambra quello che manca. I nomi sottolineati portano alla cattedra o al gruppo. La stessa scheda si apre cliccando il <b>numero di riga</b> nell'elenco Allievi.</p>
+  <p>Scegliendo un docente si vedono le sue cattedre con le ore su 18 e i laboratori che tiene.</p>
+  <p><span class="g-go" data-go="click:btnCerca">Apri la ricerca</span></p>`},
+ {id:'g-filtro',t:'Lavorare su una classe per volta',k:'filtro classe filtrare nome solo una classe tutte mostra tutti',h:`
+  <p>In Allievi, Movimenti, Consenso e Laboratori c'è la stessa riga di pulsanti <b>Tutte · 1AM · 2AM · 3AM · 4AM · 5AM</b>, con un campo per filtrare per nome. La scelta <b>resta passando da una scheda all'altra</b>: scegli 2AM e lavori sulla 2AM dappertutto, finché non premi <b>Tutte</b> o <i>mostra tutti</i>.</p>
+  <div class="g-note">Il filtro <b>nasconde soltanto</b>: monte ore, controlli, prospetti Excel e backup riguardano sempre tutti gli allievi. La stampa invece stampa quello che vedi: per una classe sola, filtrala prima di stampare.</div>`},
 ]},
 {grp:'1 · Allievi',items:[
  {id:'g-elenco',t:'Elenco: modificare gli allievi',k:'elenco allievi nominativo classe fascia strumento note aggiungere eliminare',h:`
@@ -5177,7 +5495,7 @@ const GUIDA=[
    <li><b>Nuovo iscritto</b> e <b>Trasferito da altra scuola</b> — contano come frequentanti; la targhetta ricorda che sono arrivati a anno iniziato.</li>
    <li><b>Iscrizione da confermare</b> — conta normalmente, ma resta segnalato finché non si decide.</li>
    <li><b>Giudizio sospeso</b> — rimandato a settembre: durante l'anno è un frequentante come gli altri. Al passaggio di anno sale, ma il programma te li conta a parte, perché sono gli unici su cui la decisione non c'è ancora.</li>
-   <li><b>Non ammesso</b> — ripete: al passaggio di anno <b>resta nella sua classe</b> mentre i compagni salgono, e la nota diventa «ripetente».</li>
+   <li><b>Non ammesso</b> — ripete: al passaggio di anno <b>resta nella sua classe</b> mentre i compagni salgono, e la nota diventa «ripetente». Vale anche in quinta: chi non è ammesso resta in quinta, non esce con i diplomati.</li>
    <li><b>Anno all'estero</b> — non frequenta, quindi le sue ore vanno a disposizione, ma <b>rientra</b>: al passaggio di anno sale di classe come gli altri.</li>
    <li><b>Ritirato</b> e <b>Trasferito ad altra scuola</b> — non frequentano più: ore a disposizione, nome fuori dai laboratori, e al passaggio di anno <b>escono dall'elenco</b> insieme ai diplomati.</li>
   </ul>
@@ -5203,7 +5521,7 @@ const GUIDA=[
   <p><b>Trascinando un nome</b> in un'altra colonna gli cambi lo strumento; in un'altra classe lo sposti di classe. Le ore si ricalcolano all'istante. Il trascinamento rispetta la sezione: un 1º strumento resta 1º.</p>
   <p><span class="g-go" data-go="quadro">Apri il Quadro generale</span></p>`},
  {id:'g-import',t:'Importare allievi da Excel',k:'importare excel xlsx file cognome nome colonne aggiungere sostituire modello',h:`
-  <p>Il pulsante <b>Importa allievi</b> legge un file Excel e ti chiede se <b>aggiungerli</b> all'elenco (tipico della nuova prima) o <b>sostituire</b> tutto.</p>
+  <p>Il pulsante <b>Importa allievi</b> legge un file Excel e dice quanti allievi ha trovato e quanti sono già in elenco. Poi scegli: <b>aggiungere solo i nuovi</b>, <b>aggiungerli tutti</b> (tipico della nuova prima) o <b>sostituire</b> l'intero elenco. Chiudendo la finestra senza scegliere non cambia nulla.</p>
   <h4>Come dev'essere il file</h4>
   <ul>
    <li>Una riga d'intestazione con i nomi delle colonne, poi una riga per allievo.</li>
@@ -5293,7 +5611,7 @@ const GUIDA=[
 ]},
 {grp:'3 · Cattedre',items:[
  {id:'g-cattedre',t:'Attribuzione per classe di concorso',k:'cattedre docenti posti 18 ore ruolo supplente vacante spezzoni schede',h:`
-  <p>In alto una fila di <b>schede-strumento</b> (01. Arpa, 02. Chitarra…), come i fogli di una cartella Excel: selezioni una classe di concorso e vedi solo le sue cattedre, <b>affiancate in orizzontale</b>. Il pallino verde o rosso su ogni scheda dice se quella classe di concorso quadra con il monte ore.</p>
+  <p>In alto una fila di <b>schede-strumento</b> (01. Arpa, 02. Chitarra…), come i fogli di una cartella Excel, tutte in vista: selezioni una classe di concorso e vedi solo le sue cattedre, <b>affiancate</b>. Accanto al nome c'è il monte ore; il pallino è verde se le ore assegnate quadrano, rosso se no, e in quel caso il numero diventa <i>assegnate/dovute</i>.</p>
   <p>Ogni cattedra elenca gli allievi (con classe, 1º/2º strumento e ore) e i <b>laboratori</b> assegnati, con i totali «strum. + lab.» e il totale complessivo, che deve arrivare a 18 per i posti interi.</p>
   <h4>Modificare</h4>
   <ul>
@@ -5315,7 +5633,7 @@ const GUIDA=[
  {id:'g-fabbisogno',t:'Fabbisogno: quante ore servono per le cattedre',k:'fabbisogno cattedre ruolo completare ore mancanti spezzone diagrammi grafici analisi primo secondo strumento laboratori 18 ore supplenza completamento',h:`
   <p>La scheda <b>Fabbisogno</b> risponde alla domanda che si fa a novembre e di nuovo a giugno: <b>quali cattedre di ruolo restano scoperte, di quante ore, e se quelle ore ci sono già in casa</b>. Non aggiunge dati: rilegge quelli delle schede 1, 2 e 3 mettendoli in fila nel modo in cui servono per decidere.</p>
   <h4>I cinque numeri in cima</h4>
-  <p>Ore complessive (strumento + materie teoriche), cattedre intere che ne escono, cattedre di ruolo segnate e quante sono incomplete, <b>ore da trovare</b> per portare i ruoli a 18, e ore che stanno fuori dai ruoli. Il primo numero è lo stesso monte ore della scheda 1: se non coincidesse, qualcosa non torna.</p>
+  <p>Ore complessive (strumento + materie teoriche), cattedre intere che ne escono (contate per ogni classe di concorso, come nella scheda Allievi), cattedre di ruolo segnate e quante sono incomplete, <b>ore da trovare</b> per portare i ruoli a 18, e ore che stanno fuori dai ruoli. Il primo numero è lo stesso monte ore della scheda 1: se non coincidesse, qualcosa non torna.</p>
   <h4>Da dove vengono le ore</h4>
   <p>Una cattedra non si fa con una cosa sola. La prima figura scompone le ore di strumento nelle tre sorgenti: <b>primo strumento</b> (2 ore in prima, seconda e quinta, 1 in terza e quarta), <b>secondo strumento</b> (1 ora, e in quinta non c'è), <b>laboratori</b> di musica d'insieme. Sono proprio le ore di laboratorio quelle che spesso chiudono una cattedra che il solo strumento lascerebbe aperta.</p>
   <h4>Le tacche ogni 18 ore</h4>
@@ -5376,7 +5694,7 @@ const GUIDA=[
 ]},
 {grp:'Gestione e strumenti',items:[
  {id:'g-progetto',t:'Salvare e riaprire il lavoro',k:'progetto salvare json aprire cartella dove salvare backup automatico browser',h:`
-  <p>Il lavoro è salvato in automatico <b>nel browser che stai usando</b> (in alto a destra vedi l'ora dell'ultimo salvataggio e da quanto non fai un backup su file). Per conservarlo come file o portarlo su un altro computer usa <i>Progetto → <b>Salva progetto (.json)</b></i>; con <b>Apri progetto</b> lo riprendi.</p>
+  <p>Il lavoro è salvato in automatico <b>nel browser che stai usando</b> (sotto il titolo, in alto, vedi l'ora dell'ultimo salvataggio e da quanto non fai un backup su file). Per conservarlo come file o portarlo su un altro computer usa <i>Progetto → <b>Salva progetto (.json)</b></i>; con <b>Apri progetto</b> lo riprendi.</p>
   <p>Su Chrome ed Edge compare la finestra «Salva con nome» e scegli tu la cartella. Su altri browser il file va nella cartella dei download: per farti chiedere ogni volta la destinazione, attiva nelle impostazioni del browser l'opzione «Chiedi dove salvare ogni file».</p>
   <div class="g-note">Prima di operazioni importanti — passaggio di anno, rigenerazioni — conviene salvare una copia del progetto.</div>
   <p><span class="g-go" data-go="proj:save">Salva il progetto ora</span></p>`},
@@ -5401,7 +5719,7 @@ const GUIDA=[
   </ul>
   <h4>La regola pratica</h4>
   <p>A fine di ogni sessione di lavoro importante: <b>Progetto \u2192 Salva progetto (.json)</b>, in una cartella tua (o su OneDrive/Drive della scuola). Quel file \u00e8 il <b>backup completo</b>: contiene allievi, laboratori con i rispettivi docenti, cattedre con tutte le attribuzioni e i nominativi dei docenti, anagrafica docenti, strumenti aggiunti o rimossi, prospetti SIDI con le tue modifiche e l\u2019anno di riferimento. Riaprendolo con <b>Apri progetto</b> ritrovi esattamente la situazione, anche su un altro computer.</p>
-  <p>Nella barra in alto a destra vedi l\u2019ora dell\u2019ultimo salvataggio nel browser e <b>da quanti giorni non fai un backup su file</b>: quando l\u2019avviso diventa arancione o rosso, salva.</p>
+  <p>Sotto il titolo, in alto, vedi l’ora dell\u2019ultimo salvataggio nel browser e <b>da quanti giorni non fai un backup su file</b>: quando l\u2019avviso diventa arancione o rosso, salva.</p>
   <div class="g-note">Consiglio: tieni un file per anno scolastico (es. <code>organico_progetto_2026-2027.json</code>) e, prima di operazioni grosse come il passaggio di anno, salvane una copia con la data nel nome.</div>
   <p><b>Due anni sullo stesso computer.</b> Il lavoro si salva in automatico nella memoria del browser, e ogni copia del programma ha <b>la sua</b>, ricavata dal nome del file: <code>…a.s.2027-2028.html</code> tiene il suo archivio, <code>…2026-2027.html</code> il suo. Puoi tenerli aperti insieme senza che si sovrascrivano. Quale memoria stai usando è scritto in <i>Impostazioni</i>, sotto l'anno di riferimento.</p>
   <div class="g-note">Se <b>rinomini</b> il file, il programma riparte dalla memoria vuota: è la stessa cosa che aprire una copia nuova. I dati non sono persi — stanno nel <b>.json</b>, che va riaperto con <i>Progetto → Apri progetto</i>. Per questo il file .json resta l'archivio vero e la memoria del browser solo un appoggio di comodo.</div>
@@ -5409,10 +5727,10 @@ const GUIDA=[
  {id:'g-rollover',t:'Passaggio di anno scolastico',k:'passaggio anno nuovo anno promozione classi quinta diplomati nuova prima rollover',h:`
   <p><i>Progetto → <b>Passaggio di anno scolastico…</b></i> prepara l'anno nuovo in un colpo solo:</p>
   <ul>
-   <li>la <b>quinta esce</b> (diplomati);</li>
+   <li>la <b>quinta esce</b> (diplomati), tranne chi è segnato <b>non ammesso</b> in Movimenti, che resta in quinta e va rimesso in un gruppo di laboratorio;</li>
    <li>tutte le altre classi <b>salgono di un anno</b> (1ª→2ª, 2ª→3ª, 3ª→4ª, 4ª→5ª), e ai nuovi quinti viene tolto il 2º strumento, che non è previsto;</li>
    <li>l'<b>anno di riferimento</b> avanza (es. 2026/2027 → 2027/2028);</li>
-   <li>laboratori e cattedre vengono rigenerati come proposta da rivedere.</li>
+   <li>laboratori e cattedre <b>salgono insieme agli allievi</b>, come spiegato qui sotto.</li>
   </ul>
   <p>Subito dopo, importa la nuova prima con <b>Importa allievi</b> scegliendo «Aggiungi».</p>
   <div class="g-warn">Salva il progetto prima di procedere: così conservi la fotografia dell'anno che si chiude. L'operazione è comunque annullabile.</div>
@@ -5428,8 +5746,10 @@ const GUIDA=[
   </ul>
   <p><span class="g-go" data-go="click:btnSettings">Apri le Impostazioni</span></p>`},
  {id:'g-annulla',t:'Annullare, ripristinare, suggerimenti',k:'annulla ripristina undo redo ctrl z suggerimenti tooltip aiuto',h:`
-  <p><b>← Annulla</b> e <b>Ripristina →</b> (o <span class="kbd">Ctrl/Cmd+Z</span> e <span class="kbd">Ctrl/Cmd+Y</span>) coprono tutte le operazioni: modifiche all'elenco, spostamenti nei laboratori e nelle cattedre, celle del SIDI, rimozioni di docenti e strumenti, passaggio di anno.</p>
-  <p>Il pulsante <b>💡 Suggerimenti</b> accende o spegne i messaggi di aiuto che compaiono fermando il mouse sugli elementi. La scelta viene ricordata.</p>`},
+  <p><b>← Annulla</b> e <b>Ripristina →</b> (o <span class="kbd">Ctrl/Cmd+Z</span> e <span class="kbd">Ctrl/Cmd+Y</span>) (le due frecce in alto) coprono tutte le operazioni: modifiche all'elenco, testi scritti nei campi, consensi, note, spostamenti nei laboratori e nelle cattedre, celle del SIDI, rimozioni di docenti e strumenti, passaggio di anno, apertura di un progetto.</p>
+  <p>Mentre stai scrivendo in un campo, <span class="kbd">Ctrl/Cmd+Z</span> corregge il testo di quel campo; appena ne esci torna ad annullare le operazioni.</p>
+  <p>Correggendo il <b>nome</b> di un allievo nell'elenco, la correzione arriva anche nelle cattedre e nei laboratori. Se invece ci scrivi un'altra persona non si propaga nulla: le ore di chi c'era prima non passano da sole al nuovo arrivato.</p>
+  <p>Il pulsante <b>💡</b> accende o spegne i messaggi di aiuto che compaiono fermando il mouse sugli elementi. La scelta viene ricordata.</p>`},
  {id:'g-problemi',t:'Domande frequenti',k:'problemi faq non funziona perché numeri non tornano quadra errore aiuto',h:`
   <h4>Il totale di una classe di concorso non quadra (pallino rosso)</h4>
   <p>Nella scheda Cattedre la somma delle ore assegnate non coincide col monte ore calcolato. Succede dopo aver modificato allievi o laboratori: sistema le righe delle cattedre, oppure usa «Genera da allievi» per ricostruire la proposta.</p>
@@ -5438,7 +5758,7 @@ const GUIDA=[
   <h4>Il file Excel importato risulta vuoto</h4>
   <p>Verifica che ci sia una riga d'intestazione riconoscibile (Nominativo o Cognome/Nome, 1º strumento…) e che i dati partano dalla riga successiva. Il modello scaricabile dal menù Esporta è sempre compatibile.</p>
   <h4>Ho perso il lavoro / voglio ricominciare</h4>
-  <p>Il lavoro resta nel browser anche chiudendo la finestra. <i>Progetto → Ripristina dati di esempio</i> riporta tutto ai dati dimostrativi: usalo solo dopo aver salvato ciò che ti serve.</p>`},
+  <p>Il lavoro resta nel browser anche chiudendo la finestra. <i>Progetto → Ricarica dati da zero</i> riporta tutto ai dati dei prospetti originali: usalo solo dopo aver salvato ciò che ti serve.</p>`},
 ]},
 ];
 let guidaCur='g-intro';
@@ -5497,7 +5817,7 @@ function setTips(on){TIPS_ON=on;try{localStorage.setItem('organicoLM_tips',on?'o
 function tipTextOf(el){
   if(el.dataset&&el.dataset.tip)return el.dataset.tip;
   const t=el.getAttribute&&el.getAttribute('title');
-  if(t){el.dataset.tip=t;el.removeAttribute('title');return t;}
+  if(t){const x=escapeHtml(t);el.dataset.tip=x;el.removeAttribute('title');return x;}
   return '';
 }
 function showTip(el){
@@ -5567,6 +5887,174 @@ $('#printOrientSeg').addEventListener('click',e=>{const b=e.target.closest('.seg
 $('#printColor').addEventListener('change',e=>{printColor=e.target.checked;applyPrint();});
 $('#btnDoPrint').addEventListener('click',()=>{$('#printModal').classList.remove('open');setTimeout(()=>window.print(),250);});
 applyPrint();
+
+
+/* ===================================================================
+   FILTRO PER CLASSE E PER NOME
+   Uno solo, valido in tutte le schede con elenchi: si sceglie 2AM e si
+   lavora sulla 2AM passando da Allievi a Movimenti a Laboratori. Nasconde
+   soltanto: conti, controlli ed esportazioni riguardano sempre tutti.
+   =================================================================== */
+const FILTRO={cls:'',q:''};
+function disegnaFiltri(){
+  const cl=classiSidi(); if(FILTRO.cls&&!cl.includes(FILTRO.cls)) FILTRO.cls='';
+  document.querySelectorAll('.fbar').forEach(f=>{
+    const inp=f.querySelector('input'), attivo=inp&&document.activeElement===inp;
+    const chips=`<button class="fch${FILTRO.cls?'':' on'}" data-fcls="">Tutte</button>`+cl.map(C=>`<button class="fch${FILTRO.cls===C?' on':''}" data-fcls="${escapeHtml(C)}">${escapeHtml(C)} <i>${classCount(C)}</i></button>`).join('');
+    if(!inp) f.innerHTML=`<div class="fchs"></div><div class="fq"><input type="search" placeholder="Filtra per nome…" aria-label="Filtra per nome"></div><span class="fn"></span>`;
+    f.querySelector('.fchs').innerHTML=chips;
+    if(!attivo) f.querySelector('input').value=FILTRO.q;
+  });
+}
+function applicaFiltro(){
+  disegnaFiltri();
+  const q=nq(FILTRO.q).split(' ').filter(Boolean), C=FILTRO.cls, ok=t=>{t=nq(t);return q.every(x=>t.includes(x));};
+  let vis=0,tot=0;
+  document.querySelectorAll('#rosterBody tr').forEach(tr=>{const s=state.roster[+tr.dataset.i];if(!s)return;tot++;
+    const v=(!C||s.classe.trim().toUpperCase()===C)&&(!q.length||!s.nome.trim()||ok(s.nome));
+    tr.classList.toggle('fuori-filtro',!v);if(v)vis++;});
+  const blocchi=(sel,cn,riga,nome)=>document.querySelectorAll(sel).forEach(b=>{
+    const c=(b.querySelector(cn)||{}).textContent||''; let v=!C||nq(c).startsWith(nq(C));
+    if(v&&q.length){let n=0;b.querySelectorAll(riga).forEach(r=>{const e=nome?r.querySelector(nome):r;const x=ok(e?e.textContent:'');r.classList.toggle('fuori-filtro',!x);if(x)n++;});v=n>0;}
+    else b.querySelectorAll(riga+'.fuori-filtro').forEach(r=>r.classList.remove('fuori-filtro'));
+    b.classList.toggle('fuori-filtro',!v);});
+  blocchi('#movBox .mv-cls','.cn','.mv-elenco tbody tr','.mv-nome');
+  blocchi('#consBox .cs-cls','.cn','.cs-row','.cs-nome');
+  blocchi('#labClasses .class-block','.class-bar .cn','.gcard','.gbody');
+  blocchi('#allQuadro .qclass','.qclass-t','.qchip','.qn');
+  const testo=(C||q.length)?`${vis} di ${tot}`:'';
+  document.querySelectorAll('.fbar .fn').forEach(e=>{e.innerHTML=testo?`${testo} <button class="ghost mini" data-fazzera>mostra tutti</button>`:'';});
+}
+function nq(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();}
+document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('[data-fcls]');
+  if(b){FILTRO.cls=b.dataset.fcls;applicaFiltro();return;}
+  if(e.target.closest&&e.target.closest('[data-fazzera]')){FILTRO.cls='';FILTRO.q='';applicaFiltro();}
+});
+document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('.fbar')){FILTRO.q=e.target.value;applicaFiltro();}});
+
+/* ---- una domanda con piu' risposte, ognuna spiegata ---- */
+function chiedi({titolo,testo,scelte}){
+  return new Promise(res=>{
+    const bg=orgModal(`<h3 class="fin-t">${titolo}</h3><p class="fin-p">${testo||''}</p>
+      <div class="fin-scelte">${scelte.map((x,i)=>`<button class="fin-s ${x.p?'prima':''} ${x.k||''}" data-s="${i}"><b>${x.t}</b><span>${x.d||''}</span></button>`).join('')}</div>
+      <div class="nt-foot"><span class="nt-conta"></span><button class="ghost" data-s="-1">Annulla, non cambiare nulla</button></div>`);
+    let fatto=false; const fine=v=>{if(fatto)return;fatto=true;oss.disconnect();orgModalClose();res(v);};
+    bg.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){const x=scelte[+b.dataset.s];fine(x?x.v:null);}});
+    /* chiusa in qualunque altro modo (Esc, clic fuori) vale «annulla» */
+    const oss=new MutationObserver(()=>{if(!bg.isConnected)fine(null);}); oss.observe(document.body,{childList:true});
+    const p=bg.querySelector('.fin-s.prima'); if(p)p.focus();
+  });
+}
+
+/* ===================================================================
+   CERCA (Ctrl/Cmd+K)
+   Allievi, docenti, classi di concorso, comandi e argomenti della guida
+   in un campo solo. Un allievo si apre nella sua scheda riassuntiva.
+   =================================================================== */
+function vociCerca(){
+  const v=[];
+  state.roster.forEach(s=>{if(s.nome.trim())v.push({g:'Allievi',t:s.nome,d:[s.classe,IKEY[s.i1]&&IKEY[s.i1].nome,hasI2(s.classe)&&IKEY[s.i2]&&IKEY[s.i2].nome].filter(Boolean).join(' · '),fai:()=>schedaAllievo(s.uid)});});
+  docentiTutti().forEach(d=>v.push({g:'Docenti',t:d.canonica,d:riassuntoDoc(d.chiave),x:d.forme.join(' '),fai:()=>schedaDocente(d.chiave)}));
+  const by=cattedreByKey(), c=compute();
+  c.rows.forEach(r=>{if(r.monte||by[r.id])v.push({g:'Classi di concorso',t:r.nome,d:`${r.cod} · ${r.monte} ore`,x:r.cod,fai:()=>{state.catKey=r.id;switchTab('cattedre');}});});
+  document.querySelectorAll('.tabs .tab').forEach(t=>v.push({g:'Schede',t:t.firstChild.textContent.replace(/^\s*\d\s*·\s*/,'').trim(),d:'apri la scheda',fai:()=>t.click()}));
+  document.querySelectorAll('#menuExport [data-exp]').forEach(b=>v.push({g:'Esporta',t:b.textContent.trim(),d:b.dataset.exp==='orario'?'file .json':'Excel',x:'esporta excel scarica',fai:()=>doExport(b.dataset.exp)}));
+  document.querySelectorAll('#menuProj [data-proj]:not(.danger)').forEach(b=>v.push({g:'Comandi',t:b.textContent.trim(),d:'Progetto',fai:()=>b.click()}));
+  [['btnImport','Importa allievi da Excel'],['btnPrint','Stampa o salva in PDF'],['btnSettings','Impostazioni']].forEach(([i,t])=>v.push({g:'Comandi',t,d:'',fai:()=>document.getElementById(i).click()}));
+  guidaFlat().forEach(i=>v.push({g:'Guida',t:i.t,d:'',x:i.k,fai:()=>{switchTab('guida');const c=$('#guidaSearch');if(c&&c.value){c.value='';renderGuida();}setTimeout(()=>guidaGoto(i.id),40);}}));
+  return v.map(x=>({...x,n:' '+nq(x.t+' '+x.d+' '+(x.x||'')),nt:nq(x.t)}));
+}
+function apriCerca(){
+  if(document.getElementById('settingsModal').classList.contains('open')) closeSettings();
+  const voci=vociCerca(); let lista=[], sel=0;
+  const bg=orgModal(`<div class="ck"><input id="ckIn" type="text" placeholder="Nome, docente, strumento, comando…" autocomplete="off" spellcheck="false" aria-label="Cerca"><div class="ck-l" id="ckL"></div><div class="ck-p"><span><kbd>↑</kbd><kbd>↓</kbd> scorri</span><span><kbd>Invio</kbd> apri</span><span><kbd>Esc</kbd> chiudi</span></div></div>`);
+  bg.classList.add('ck-bg');
+  const inp=bg.querySelector('#ckIn'), box=bg.querySelector('#ckL');
+  const cerca=()=>{
+    const q=nq(inp.value).split(' ').filter(Boolean);
+    if(!q.length) lista=voci.filter(x=>x.g==='Schede').concat(voci.filter(x=>x.g==='Comandi'));
+    else{
+      const punti=x=>q.reduce((a,p)=>a+((' '+x.nt).includes(' '+p)?3:x.n.includes(' '+p)?1:0),0);
+      const per={}; lista=voci.filter(x=>q.every(p=>x.n.includes(p))).map((x,i)=>({x,i,p:punti(x)})).sort((a,b)=>b.p-a.p||a.i-b.i).map(o=>o.x)
+        .filter(x=>(per[x.g]=(per[x.g]||0)+1)<=(x.g==='Guida'?3:x.g==='Allievi'?12:6));
+      const ord=[]; lista.forEach(x=>{if(!ord.includes(x.g))ord.push(x.g);}); lista.sort((a,b)=>ord.indexOf(a.g)-ord.indexOf(b.g));
+    }
+    sel=0; disegna();
+  };
+  const disegna=()=>{let g='';
+    box.innerHTML=lista.length?lista.map((x,i)=>{const h=x.g!==g?`<div class="ck-g">${x.g}</div>`:'';g=x.g;
+      return h+`<div class="ck-v${i===sel?' on':''}" data-ck="${i}"><b>${escapeHtml(x.t)}</b><span>${escapeHtml(x.d)}</span></div>`;}).join(''):'<div class="ck-0">Nessun risultato.</div>';
+    const o=box.querySelector('.on'); if(o)o.scrollIntoView({block:'nearest'});};
+  const apri=i=>{const x=lista[i];if(!x)return;orgModalClose();x.fai();};
+  inp.addEventListener('input',cerca);
+  inp.addEventListener('keydown',e=>{
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(lista.length){sel=(sel+(e.key==='ArrowDown'?1:-1)+lista.length)%lista.length;disegna();}}
+    else if(e.key==='Enter'){e.preventDefault();apri(sel);}
+  });
+  box.addEventListener('click',e=>{const r=e.target.closest('[data-ck]');if(r)apri(+r.dataset.ck);});
+  cerca(); inp.focus();
+}
+function postiDoc(k){return state.cattedre.filter(p=>chiaveDoc(p.teacher)===k);}
+function gruppiDoc(k){return state.groups.filter(g=>chiaveDoc(g.teacher)===k);}
+function riassuntoDoc(k){const p=postiDoc(k);const o=p.reduce((a,x)=>a+postTot(x).tot,0);
+  return [[...new Set(p.map(x=>x.instr||x.cod))].join(', '),p.length?o+' ore in cattedra':'nessuna cattedra'].filter(Boolean).join(' · ');}
+/* tutto quello che il programma sa di un allievo, senza girare le schede */
+function schedaAllievo(uid){
+  const s=state.roster.find(x=>x.uid===uid); if(!s) return;
+  const st=statoDi(s), k=nnStu(s.nome), righe=[];
+  const ore=(slot,attese)=>{const key=s[slot], role=slot==='i1'?'1\u00b0':'2\u00b0';
+    if(!key||!IKEY[key]) return `<div class="sa-r"><span>${slot==='i1'?'1º':'2º'} strumento</span><b class="man">non indicato</b></div>`;
+    const tr=state.cattedre.filter(p=>p.key===key).flatMap(p=>(p.students||[]).filter(x=>!x.serv&&nnStu(x.nome)===k&&(x.role===role||(!x.role&&slot==='i1'))).map(x=>({p,x})));
+    const o=tr.reduce((a,y)=>a+Number(y.x.ore||0),0);
+    return `<div class="sa-r"><span>${slot==='i1'?'1º':'2º'} strumento</span><div><b>${escapeHtml(IKEY[key].nome)}</b> ${tr.map(y=>`<a href="#" data-vaicat="${y.p.id}">${escapeHtml(y.p.teacher||'docente da assegnare')}</a>`).join(', ')||'<em class="man">in nessuna cattedra</em>'}</div><i class="${o===attese?'ok':'man'}">${o}/${attese} ${attese===1?'ora':'ore'}</i></div>`;};
+  righe.push(ore('i1',oreI1(s.classe))); if(hasI2(s.classe)) righe.push(ore('i2',1));
+  const gg=gruppiDi(s.nome).filter(y=>y.g.fam!=='coro'), att=fascia(s.classe).mi;
+  righe.push(`<div class="sa-r"><span>Laboratori</span><div>${gg.map(y=>`<a href="#" data-vailab="${y.g.id}">${escapeHtml(y.g.classe)} ${escapeHtml(y.g.name)}</a>${y.g.teacher&&y.g.teacher!=='?'?' <em>'+escapeHtml(y.g.teacher)+'</em>':''}`).join('<br>')||'<em class="man">in nessun gruppo</em>'}</div><i class="${gg.length===att?'ok':'man'}">${gg.length}/${att} ${att===1?'gruppo':'gruppi'}</i></div>`);
+  const sn=c=>({si:'<b class="ok">sì</b>',no:'<b class="ko">no</b>','':'<em class="man">da raccogliere</em>'})[consVal(s,c)];
+  righe.push(`<div class="sa-r"><span>Documenti</span><div>${escapeHtml(consLab(1))}: ${sn('cons')} &nbsp;·&nbsp; ${escapeHtml(consLab(2))}: ${sn('lib')}</div></div>`);
+  if(s.note) righe.push(`<div class="sa-r"><span>Note</span><div>${escapeHtml(s.note)}</div></div>`);
+  if(s.statoNota) righe.push(`<div class="sa-r"><span>Appunti</span><div style="white-space:pre-wrap">${escapeHtml(s.statoNota)}</div></div>`);
+  const bg=orgModal(`<div class="nt-head"><div><h3>${escapeHtml(s.nome)}</h3><p class="nt-sub">${escapeHtml(s.classe)} · ${fascia(s.classe).lbl} · <span class="stbadge ${st.cls}">${escapeHtml(st.k==='freq'?'frequentante':st.lbl)}</span>${s.statoData?' · dal '+escapeHtml(dataIta(s.statoData)):''}</p></div><button class="mclose" data-x>&times;</button></div>
+    <div class="sa">${righe.join('')}</div>
+    <div class="nt-foot"><span class="nt-conta">Vai a</span><button data-vai="allievi">Allievi</button><button data-vai="movimenti">Movimenti</button><button data-vai="consenso">Consenso</button></div>`);
+  bg.addEventListener('click',e=>{const t=e.target.closest('[data-x],[data-vai],[data-vaicat],[data-vailab]');if(!t)return;e.preventDefault();orgModalClose();
+    if(t.dataset.vai)vaiAllievo(s,t.dataset.vai);else if(t.dataset.vaicat)vaiCattedra(t.dataset.vaicat);else if(t.dataset.vailab)vaiGruppo(t.dataset.vailab);});
+}
+function schedaDocente(k){
+  const d=docentiTutti().find(x=>x.chiave===k); if(!d) return;
+  const pp=postiDoc(k), gg=gruppiDoc(k);
+  const bg=orgModal(`<div class="nt-head"><div><h3>${escapeHtml(d.canonica)}</h3><p class="nt-sub">${escapeHtml(riassuntoDoc(k))}</p></div><button class="mclose" data-x>&times;</button></div>
+    <div class="sa">${pp.map(p=>{const t=postTot(p);return `<div class="sa-r"><span>${escapeHtml(p.cod||'')}</span><div><a href="#" data-vaicat="${p.id}">${escapeHtml(p.instr||'')}</a> <em>${({ruolo:'ruolo',supplente:'supplente'})[p.tipo]||'da assegnare'} · ${(p.students||[]).filter(x=>!x.serv).length} righe di lezione + ${(p.labs||[]).length} laboratori</em></div><i class="${t.tot===18?'ok':'man'}">${t.tot}/18 ore</i></div>`;}).join('')||'<p class="fin-p">Nessuna cattedra intestata.</p>'}
+    ${gg.length?`<div class="sa-r"><span>Laboratori</span><div>${gg.map(g=>`<a href="#" data-vailab="${g.id}">${escapeHtml(g.classe)} ${escapeHtml(g.name)}</a>`).join(', ')}</div><i>${gg.reduce((a,g)=>a+Number(g.ore||0),0)} ore</i></div>`:''}</div>`);
+  bg.addEventListener('click',e=>{const t=e.target.closest('[data-x],[data-vaicat],[data-vailab]');if(!t)return;e.preventDefault();orgModalClose();
+    if(t.dataset.vaicat)vaiCattedra(t.dataset.vaicat);else if(t.dataset.vailab)vaiGruppo(t.dataset.vailab);});
+}
+function togliFiltro(){FILTRO.cls='';FILTRO.q='';applicaFiltro();}
+function vaiAllievo(s,tab){
+  togliFiltro(); if(tab==='movimenti')state.movFiltro='tutti'; if(tab==='consenso')state.consFiltro='tutti';
+  if(tab==='allievi'){const b=document.querySelector('#allSeg [data-view=elenco]');if(b)b.click();}
+  switchTab(tab);
+  const el=tab==='allievi'?document.querySelector(`#rosterBody tr[data-i="${state.roster.indexOf(s)}"]`)
+    :[...document.querySelectorAll(tab==='movimenti'?'.mv-elenco tbody tr':'.cs-row')].find(r=>r.innerHTML.includes(`'${s.uid}'`));
+  if(el)flashEl(el);
+}
+function vaiCattedra(id){const p=postById(id);if(!p)return;state.catKey=IKEY[p.key]||cattedreByKey()[p.key]?p.key:state.catKey;switchTab('cattedre');flashEl(`.cat-post[data-post="${id}"]`);}
+function vaiGruppo(id){togliFiltro();switchTab('laboratori');const c=document.querySelector(`.gcard[data-gid="${id}"]`);if(c)flashEl(c);}
+window.schedaAllievo=schedaAllievo;
+$('#btnCerca').addEventListener('click',apriCerca);
+if(!/Mac|iP(hone|ad|od)/.test(navigator.platform||'')) $('#cercaTasto').textContent='Ctrl K';
+document.addEventListener('keydown',e=>{
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(document.querySelector('.ck-bg'))orgModalClose();else if(!document.querySelector('#orgModal textarea'))apriCerca();return;}
+  if(e.key==='Escape'&&!e.defaultPrevented){
+    if(document.getElementById('orgModal')) orgModalEsci();
+    else if($('#settingsModal').classList.contains('open')) closeSettings();
+    else if($('#printModal').classList.contains('open')) $('#printModal').classList.remove('open');
+    else closeMenus();
+  }
+});
+/* passare a un'altra scheda riporta in cima, tenendo la testata in vista */
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{const n=document.querySelector('.navbar');const y=n.offsetTop;if(window.scrollY>y)window.scrollTo(0,y);}));
 
 /* ===== init ===== */
 (function mostraArchivio(){
