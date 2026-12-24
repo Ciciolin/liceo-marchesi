@@ -17,6 +17,47 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Orario Liceo Musicale</title>
 <style>
+/* ============ finestra dei prospetti in foglio elettronico ============ */
+.modal:has(.xsd){width:min(760px,94vw)}
+.xsd{margin:-4px 0 0}
+.xsd h3{margin:0 0 3px;font-size:19px;letter-spacing:-.01em}
+.xsd .xsd-occhiello{margin:0 0 14px;font-size:12.5px;line-height:1.5;opacity:.75}
+.xsd-tutti{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 18px;
+  position:sticky;top:-20px;z-index:3;background:var(--surface);
+  padding:20px 0 12px;border-bottom:1px solid var(--xsd-bordo)}
+@media(max-width:620px){.xsd-tutti{grid-template-columns:1fr}}
+.xsd-big{display:flex;flex-direction:column;align-items:flex-start;gap:3px;
+  text-align:left;padding:11px 13px;border-radius:10px;cursor:pointer;
+  border:1px solid var(--xsd-bordo);background:var(--xsd-riga);
+  box-shadow:0 1px 2px var(--xsd-ombra);transition:border-color .12s,transform .08s}
+.xsd-big:hover{border-color:var(--xsd-a1);transform:translateY(-1px)}
+.xsd-big .t{font-weight:700;font-size:13.5px}
+.xsd-big .s{font-size:11.5px;line-height:1.45;opacity:.7;font-weight:400}
+
+.xsd-sez{margin:0 0 18px}
+.xsd-sez > h4{display:flex;align-items:center;gap:8px;margin:0 0 3px;
+  font-size:11px;text-transform:uppercase;letter-spacing:.09em;font-weight:800;opacity:.85}
+.xsd-sez > h4::before{content:'';width:9px;height:9px;border-radius:3px;background:var(--acc)}
+.xsd-sez > p{margin:0 0 9px;font-size:12px;line-height:1.5;opacity:.68}
+
+.xsd-riga{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:12px;
+  padding:9px 12px;border:1px solid var(--xsd-bordo);border-left:3px solid var(--acc);
+  border-radius:9px;background:var(--xsd-riga);margin:0 0 6px;transition:background .12s}
+.xsd-riga:hover{background:var(--xsd-riga-su)}
+.xsd-riga .nome{font-weight:650;font-size:13.5px;display:block;margin:0 0 1px}
+.xsd-riga .che{font-size:11.5px;line-height:1.45;opacity:.72;display:block}
+.xsd-n{font-size:11px;opacity:.6;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.xsd-n b{display:block;font-size:14px;font-weight:700;opacity:.95}
+.xsd-riga button{white-space:nowrap}
+
+.xsd-pick{display:flex;gap:8px;flex-wrap:wrap;align-items:center;
+  padding:10px 12px;border:1px solid var(--xsd-bordo);border-left:3px solid var(--acc);
+  border-radius:9px;background:var(--xsd-riga)}
+.xsd-pick select{flex:1;min-width:230px}
+.xsd-chiudi{display:flex;justify-content:flex-end;gap:8px;margin:18px 0 0;
+  padding:12px 0 20px;border-top:1px solid var(--xsd-bordo);
+  position:sticky;bottom:-20px;z-index:3;background:var(--surface)}
+
 /* ===================================================================
    MODALITÀ CHIARA, SCURA, AUTOMATICA
    Ogni colore del programma è una variabile con due valori. Quelli
@@ -28,6 +69,9 @@
    =================================================================== */
 :root{
   color-scheme: light;
+  --xsd-riga:#ffffff; --xsd-riga-su:#f4f7fb; --xsd-bordo:#e3e8f0;
+  --xsd-ombra:rgba(22,32,58,.07);
+  --xsd-a1:#2a78d6; --xsd-a2:#1baf7a; --xsd-a3:#eb6834; --xsd-a4:#7b5cd6; --xsd-a5:#7a8396;
   --j01:rgba(255,255,255,.22);
   --k01:#ece9e1;
   --k02:#ffffff;
@@ -119,6 +163,9 @@
 }
 html[data-tema="scura"]{
   color-scheme: dark;
+  --xsd-riga:#1e2127; --xsd-riga-su:#262a32; --xsd-bordo:#343943;
+  --xsd-ombra:rgba(0,0,0,.35);
+  --xsd-a1:#6fa8ee; --xsd-a2:#4ecfa0; --xsd-a3:#f59368; --xsd-a4:#a894ec; --xsd-a5:#94a0b4;
   --j01:rgba(23,23,23,.22);
   --k01:#211f19;
   --k02:#171717;
@@ -211,6 +258,9 @@ html[data-tema="scura"]{
 @media (prefers-color-scheme: dark){
   html[data-tema="auto"]{
     color-scheme: dark;
+    --xsd-riga:#1e2127; --xsd-riga-su:#262a32; --xsd-bordo:#343943;
+    --xsd-ombra:rgba(0,0,0,.35);
+    --xsd-a1:#6fa8ee; --xsd-a2:#4ecfa0; --xsd-a3:#f59368; --xsd-a4:#a894ec; --xsd-a5:#94a0b4;
     --j01:rgba(23,23,23,.22);
   --k01:#211f19;
     --k02:#171717;
@@ -304,6 +354,9 @@ html[data-tema="scura"]{
 @media print{
   html, html[data-tema="scura"], html[data-tema="auto"]{
     color-scheme: light;
+    --xsd-riga:#ffffff; --xsd-riga-su:#f4f7fb; --xsd-bordo:#e3e8f0;
+    --xsd-ombra:rgba(22,32,58,.07);
+    --xsd-a1:#2a78d6; --xsd-a2:#1baf7a; --xsd-a3:#eb6834; --xsd-a4:#7b5cd6; --xsd-a5:#7a8396;
     --j01:rgba(255,255,255,.22);
   --k01:#ece9e1;
   --k02:#ffffff;
@@ -6998,6 +7051,94 @@ async function exportSheet(key){
     if(ok) toast('Esportato: '+spec.label);
   }catch(e){ alert('Non sono riuscito a creare il foglio: '+e.message); }
 }
+
+/* ---------------------------------------------------------------------
+   TUTTI I PROSPETTI, CIASCUNO NEL SUO FILE
+   Un browser non puo' scaricare venti file di fila senza che l'utente
+   confermi venti volte. Qui si chiede una cartella una volta sola e ci
+   si scrive dentro: e' la stessa strada del backup automatico. Dove la
+   scelta della cartella non e' possibile (Safari) si ripiega su un
+   archivio .zip, che resta un file per prospetto, solo impacchettati.
+   --------------------------------------------------------------------- */
+function xsNomeFile(spec){
+  return spec.nomeFisso ? spec.nomeFisso() + '.xlsx'
+       : `${spec.file}_${schoolYear.replace('/','-')}_${xsStamp()}.xlsx`;
+}
+function xsFogliDi(key, spec){
+  /* il registro esce con il suo foglio di dettaglio accanto, come
+     quando lo si esporta da solo */
+  return (key === 'registro')       ? [xsRegistro(), xsRegistroDettaglio()]
+       : (key === 'registroclasse') ? [xsRegistroPerClasse(), xsRegistroClasseDettaglio()]
+       : [spec.fn()];
+}
+function xsTuttiIPezzi(conStrumenti){
+  const out = [];
+  Object.keys(XS_SHEETS).forEach(k => {
+    const spec = XS_SHEETS[k];
+    try{
+      out.push({nome: xsNomeFile(spec),
+                byte: XLSXPro.write(xsFogliDi(k, spec)),
+                etichetta: spec.label});
+    }catch(e){ out.push({nome: xsNomeFile(spec), errore: e.message, etichetta: spec.label}); }
+  });
+  if(conStrumenti){
+    xsCdcList().forEach(c => {
+      try{
+        out.push({cartella: 'Cattedre per strumento',
+                  nome: `cattedre_${String(c.cod).toLowerCase()}_${schoolYear.replace('/','-')}_${xsStamp()}.xlsx`,
+                  byte: XLSXPro.write([xsCdcRows(c.cod)]),
+                  etichetta: 'Cattedre ' + c.cod});
+      }catch(e){ /* una classe di concorso vuota non e' un errore */ }
+    });
+  }
+  return out;
+}
+async function exportAllSheetsSeparati(conStrumenti){
+  let pezzi;
+  try{ pezzi = xsTuttiIPezzi(conStrumenti); }
+  catch(e){ alert('Non sono riuscito a preparare i prospetti: ' + e.message); return; }
+  const buoni = pezzi.filter(x => x.byte);
+  const rotti = pezzi.filter(x => x.errore);
+  if(!buoni.length){ alert('Nessun prospetto da esportare.'); return; }
+
+  const cartellaNome = 'Prospetti orario ' + schoolYear.replace('/','-') + ' ' + xsStamp();
+
+  if(typeof window.showDirectoryPicker === 'function'){
+    let dir;
+    try{
+      dir = await window.showDirectoryPicker(
+        {id:'orario-prospetti', mode:'readwrite', startIn:'documents'});
+    }catch(e){ if(e && e.name === 'AbortError') return;
+               alert('Non sono riuscito ad aprire la cartella: ' + e.message); return; }
+    try{
+      const base = await dir.getDirectoryHandle(cartellaNome, {create:true});
+      const sotto = {};
+      for(const x of buoni){
+        let d = base;
+        if(x.cartella){
+          if(!sotto[x.cartella]) sotto[x.cartella] = await base.getDirectoryHandle(x.cartella, {create:true});
+          d = sotto[x.cartella];
+        }
+        const f = await d.getFileHandle(x.nome, {create:true});
+        const w = await f.createWritable();
+        await w.write(x.byte); await w.close();
+      }
+      toast('\u2713 ' + buoni.length + ' file scritti in \u00ab' + cartellaNome + '\u00bb'
+            + (rotti.length ? ' \u00b7 ' + rotti.length + ' non riusciti' : ''));
+    }catch(e){ alert('Non sono riuscito a scrivere nella cartella: ' + e.message); }
+    return;
+  }
+
+  /* niente scelta di cartella: un archivio, un file per prospetto */
+  try{
+    const zip = await buildZip(buoni.map(x => ({
+      name: (x.cartella ? x.cartella + '/' : '') + x.nome, content: x.byte})));
+    const ok = await saveBlob(cartellaNome + '.zip',
+      new Blob([zip], {type:'application/zip'}));
+    if(ok) toast('\u2713 ' + buoni.length + ' prospetti nell\u2019archivio, uno per file');
+  }catch(e){ alert('Non sono riuscito a creare l\u2019archivio: ' + e.message); }
+}
+
 async function exportAllSheets(){
   try{
     const sheets = Object.keys(XS_SHEETS).map(k=>XS_SHEETS[k].fn());
@@ -10766,7 +10907,14 @@ const GUIDE=[
   <p class="gnote">Se non si apre nulla, il browser sta bloccando le finestre pop-up per questo file: autorizzale e riprova. Per una copia <b>stampabile o da spedire</b>, resta più adatto <b>🖨️ Stampa / PDF</b> oppure <b>📦 Esporta tutto</b>.</p>`},
 
  {id:'prospetti', t:'Prospetti in foglio elettronico', icon:'📗', body:`
-  <p><b>File → Prospetti in Excel…</b> apre l'elenco dei quadri esportabili in <b>.xlsx</b>. Accanto a ciascuno è indicato quante righe produrrà, così sai già cosa stai per ottenere. Ogni prospetto si esporta da solo, oppure si prendono tutti in un unico file, un foglio per quadro.</p>
+  <p><b>File → Prospetti in Excel…</b> apre l'elenco dei quadri esportabili in <b>.xlsx</b>. I prospetti sono raggruppati per quello a cui servono — <b>Orari</b>, <b>Laboratori</b>, <b>Cattedre</b>, <b>Registro elettronico</b>, <b>Verifiche e segreteria</b> — e ogni riga dice che cosa c'è dentro quel file e quante righe produrrà, così si sceglie senza doverli provare tutti. In cima è scritto su quante attività sta lavorando e quante sono ancora da collocare.</p>
+  <h4>Prenderli tutti insieme, in due modi</h4>
+  <p>In alto, sempre visibili mentre si scorre, ci sono i due pulsanti che li esportano in blocco:</p>
+  <ul>
+   <li><b>Tutti in un unico file</b>: una sola cartella di lavoro con un foglio per prospetto. Comoda da archiviare o da mandare in allegato.</li>
+   <li><b>Tutti, ciascuno nel suo file</b>: il programma chiede <b>una cartella</b> e ci scrive dentro i file separati, uno per prospetto, comprese le cattedre di ogni singolo strumento in una sottocartella. Serve quando i prospetti vanno consegnati uno per volta a persone diverse. I file finiscono in una cartella nuova intitolata con l'anno e la data, così due esportazioni non si sovrascrivono mai.</li>
+  </ul>
+  <p class="gnote">Il secondo pulsante chiede la cartella perché nessun browser può scaricare trenta file di fila senza chiedere conferma trenta volte. Funziona con Chrome o Edge da computer; con Safari, dove la scelta della cartella non è possibile, ripiega su un archivio <b>.zip</b> che contiene gli stessi file separati, solo impacchettati.</p>
   <ul>
    <li><b>Laboratori (composizione)</b> — un gruppo per riga con docente, giorno, ora e l'elenco degli allievi.</li>
    <li><b>Laboratori · piano orario</b> — la griglia giorni × ore, come il prospetto cartaceo, con il totale degli allievi impegnati ogni giorno.</li>
@@ -12207,44 +12355,130 @@ function askImport(d){
 }
 
 
-/* finestra di scelta dei prospetti */
+/* ------------------------------------------------------------------
+   FINESTRA DI SCELTA DEI PROSPETTI
+   I quadri sono raggruppati per quello a cui servono, e ogni riga
+   dice che cosa c'e' dentro il file: chi la legge deve capire quale
+   scegliere senza doverli provare tutti.
+   ------------------------------------------------------------------ */
+const XSD_SEZIONI = [
+  {t:'Orari', acc:'var(--xsd-a1)',
+   d:'Le lezioni gia\u0300 collocate, viste dal lato di chi le fa.',
+   righe:[
+    ['perdocente',     'Una riga per lezione, raggruppate per docente: giorno, ora, attivit\u00e0, classe e aula.'],
+    ['docentigriglia', 'Un foglio per ogni docente con la griglia della settimana, impaginata come la stampa: quello da consegnare in copia a ciascuno.'],
+    ['perallievo',     'Una riga per lezione, raggruppate per allievo: giorno, ora, attivit\u00e0, docente e aula.']]},
+
+  {t:'Laboratori', acc:'var(--xsd-a2)',
+   d:'La composizione dei gruppi di musica d\u2019insieme e quando si riuniscono.',
+   righe:[
+    ['laboratori', 'Una riga per gruppo: classe, docente, giorno, ora, numero di allievi e l\u2019elenco dei nomi.'],
+    ['labgriglia', 'La settimana a griglia, ora per ora: che cosa si riunisce in ciascuna casella.'],
+    ['labcomp',    'Le quattro famiglie affiancate, due colonne ciascuna, nome e dettaglio. Gia\u0300 impostato in orizzontale per la stampa.']]},
+
+  {t:'Cattedre', acc:'var(--xsd-a3)',
+   d:'Il monte ore dei docenti, per il collegio e per la segreteria.',
+   righe:[
+    ['cattedre',     'Una riga per cattedra: codice, classe di concorso, docente, ore di strumento, ore di laboratorio e totale.'],
+    ['cattedredett', 'Come sopra, ma con sotto ogni cattedra l\u2019elenco di allievi e laboratori che la compongono, con classe, strumento e ore.']]},
+
+  {t:'Registro elettronico', acc:'var(--xsd-a4)',
+   d:'Gli schemi da consegnare a chi configura il registro a inizio anno.',
+   righe:[
+    ['registroclasse', 'Docenti e materie classe per classe, nella forma che chiede Spaggiari. Esce con il foglio di dettaglio accanto.'],
+    ['registro',       'Lo stesso incrocio letto al contrario: per ogni docente le classi e le materie. Esce con il foglio di dettaglio accanto.']]},
+
+  {t:'Verifiche e segreteria', acc:'var(--xsd-a5)',
+   d:'Il contenuto grezzo dell\u2019orario e i controlli di fine lavoro.',
+   righe:[
+    ['attivita',    'Tutto l\u2019orario, una riga per attivit\u00e0, con tipo, materia, docente, giorno, ora, aula e nota. \u00c8 il foglio da cui si ricontrolla ogni cosa.'],
+    ['dacollocare', 'Solo le lezioni rimaste fuori dalla griglia: quelle ancora da piazzare.'],
+    ['pausapranzo', 'Il prospetto per la segreteria di chi si ferma a scuola nella pausa, con le conferme delle famiglie.']]}
+];
+
+function xsdRighe(n){
+  try{ return Math.max(0, n.rows.length - 1); }catch(e){ return 0; }
+}
+function xsdConta(k){
+  const sp = XS_SHEETS[k]; if(!sp) return 0;
+  try{ return xsdRighe(sp.fn()); }catch(e){ return 0; }
+}
+function xsdRiga(k, che, acc){
+  const sp = XS_SHEETS[k]; if(!sp) return '';
+  const n = xsdConta(k);
+  return `<div class="xsd-riga" style="--acc:${acc}">
+    <span><span class="nome">${esc(sp.label)}</span><span class="che">${che}</span></span>
+    <span class="xsd-n"><b>${n}</b>righe</span>
+    <button class="xsOne" data-k="${k}">Esporta</button></div>`;
+}
+
 function openSheetsDialog(){
-  const famKeys = XS_FAM.map(f=>'fam_'+f.key);
-  const mk = k=>{
-    const sp=XS_SHEETS[k];
-    let n=0;
-    try{ n=Math.max(0, sp.fn().rows.length-1); }catch(e){}
-    return `<tr><td><b>${esc(sp.label)}</b></td><td class="lgo-n">${n} righe</td>
-      <td><button class="xsOne" data-k="${k}">Esporta</button></td></tr>`;
-  };
-  const items = Object.keys(XS_SHEETS).filter(k=>famKeys.indexOf(k)<0).map(mk).join('');
-  const famItems = famKeys.map(mk).join('');
-  openModal(`<h3 style="margin:0 0 4px">Prospetti in foglio elettronico</h3>
-    <p class="mv-sub" style="margin:0 0 12px">Gli stessi quadri che vedi a schermo, in <b>.xlsx</b>. I dati sono presi dall'orario in questo momento.</p>
-    <table class="lgfx-tab">${items}</table>
-    <h4 class="xs-h">Laboratori per famiglia</h4>
-    <p class="mv-sub" style="margin:0 0 6px">Impaginati come il prospetto cartaceo: un'intestazione colorata per ogni gruppo, con docente, giorno e ora, e sotto l'elenco degli allievi con provenienza e strumenti.</p>
-    <table class="lgfx-tab">${famItems}</table>
-    <h4 class="xs-h">Cattedre di un singolo strumento</h4>
-    <p class="mv-sub" style="margin:0 0 6px">Come la scheda a schermo: un riquadro per docente con il suo monte ore, e sotto l'elenco degli allievi con classe, primo/secondo strumento e ore.</p>
-    <div class="xs-pick">
-      <select id="xsCdc">${xsCdcList().map(c=>`<option value="${esc(c.cod)}">${esc(c.cod)} \u00b7 ${esc(c.nome)} \u2014 ${c.posts} docent${c.posts===1?'e':'i'}, ${c.ore} ore</option>`).join('')}</select>
-      <button id="xsCdcGo">Esporta</button>
-      <button id="xsCdcAll">Tutti gli strumenti</button>
+  const sezioni = XSD_SEZIONI.map(sz => `
+    <section class="xsd-sez" style="--acc:${sz.acc}">
+      <h4>${esc(sz.t)}</h4><p>${sz.d}</p>
+      ${sz.righe.map(([k, che]) => xsdRiga(k, che, sz.acc)).join('')}
+    </section>`).join('');
+
+  /* i quattro prospetti per famiglia stanno insieme: sono la stessa
+     cosa, divisa per famiglia strumentale */
+  const fam = XS_FAM.map(f => xsdRiga('fam_' + f.key,
+      'Impaginato come il prospetto cartaceo: un\u2019intestazione colorata per ogni gruppo, con docente, giorno e ora, e sotto gli allievi con provenienza e strumenti.',
+      'var(--xsd-a2)')).join('');
+
+  const nSep = Object.keys(XS_SHEETS).length + xsCdcList().length;
+  const nUno = Object.keys(XS_SHEETS).length;
+  const quante = state.activities.length;
+  const fuori = state.activities.filter(a => !a.day).length;
+
+  openModal(`<div class="xsd">
+    <h3>Prospetti in foglio elettronico</h3>
+    <p class="xsd-occhiello">Gli stessi quadri che vedi a schermo, in <b>.xlsx</b>, con i dati dell\u2019orario
+      in questo momento: <b>${quante} attivit\u00e0</b>${fuori ? ', di cui <b>' + fuori + '</b> ancora da collocare' : ', tutte collocate'}.
+      Accanto a ogni prospetto trovi quante righe produrr\u00e0.</p>
+
+    <div class="xsd-tutti">
+      <button class="xsd-big" id="xsAll">
+        <span class="t">\u{1F4D7} Tutti in un unico file</span>
+        <span class="s">Una sola cartella di lavoro con ${nUno} fogli, uno per prospetto. Comoda da archiviare.</span>
+      </button>
+      <button class="xsd-big" id="xsAllSep">
+        <span class="t">\u{1F4C1} Tutti, ciascuno nel suo file</span>
+        <span class="s">Scegli una cartella: ci finiscono ${nSep} file separati, cattedre di ogni strumento comprese. Da consegnare uno per volta.</span>
+      </button>
     </div>
-    <div class="lgfx-btns">
-      <button id="xsFam" class="primary">I 4 prospetti per famiglia</button>
-      <button id="xsAll">Tutti i prospetti in un file</button>
-      <button id="xsNo">Chiudi</button>
-    </div>`);
-  document.getElementById('xsNo').onclick=()=>closeModal();
-  document.getElementById('xsAll').onclick=()=>{ closeModal(); exportAllSheets(); };
-  document.getElementById('xsFam').onclick=()=>{ closeModal(); exportAllFamilies(); };
-  const cg=document.getElementById('xsCdcGo');
-  if(cg) cg.onclick=()=>{ const v=document.getElementById('xsCdc').value; closeModal(); exportCdc(v); };
-  const ca=document.getElementById('xsCdcAll');
-  if(ca) ca.onclick=()=>{ closeModal(); exportAllCdc(); };
-  document.querySelectorAll('.xsOne').forEach(b=>b.onclick=()=>{ closeModal(); exportSheet(b.dataset.k); });
+
+    ${sezioni}
+
+    <section class="xsd-sez" style="--acc:var(--xsd-a2)">
+      <h4>Laboratori, una famiglia per volta</h4>
+      <p>Gli stessi gruppi divisi per famiglia strumentale, pronti da consegnare al docente di quella famiglia.</p>
+      ${fam}
+      <div style="margin-top:8px"><button id="xsFam" class="primary">Tutte e quattro in un file solo</button></div>
+    </section>
+
+    <section class="xsd-sez" style="--acc:var(--xsd-a3)">
+      <h4>Cattedre di un singolo strumento</h4>
+      <p>Come la scheda a schermo: un riquadro per docente con il suo monte ore, e sotto gli allievi
+         con classe, primo o secondo strumento e ore. Serve quando devi parlare con un dipartimento.</p>
+      <div class="xsd-pick" style="--acc:var(--xsd-a3)">
+        <select id="xsCdc">${xsCdcList().map(c => `<option value="${esc(c.cod)}">${esc(c.cod)} \u00b7 ${esc(c.nome)} \u2014 ${c.posts} docent${c.posts === 1 ? 'e' : 'i'}, ${c.ore} ore</option>`).join('')}</select>
+        <button id="xsCdcGo">Esporta</button>
+        <button id="xsCdcAll">Tutti gli strumenti in un file</button>
+      </div>
+    </section>
+
+    <div class="xsd-chiudi"><button id="xsNo">Chiudi</button></div>
+  </div>`);
+
+  document.getElementById('xsNo').onclick = () => closeModal();
+  document.getElementById('xsAll').onclick = () => { closeModal(); exportAllSheets(); };
+  document.getElementById('xsAllSep').onclick = () => { closeModal(); exportAllSheetsSeparati(true); };
+  document.getElementById('xsFam').onclick = () => { closeModal(); exportAllFamilies(); };
+  const cg = document.getElementById('xsCdcGo');
+  if(cg) cg.onclick = () => { const v = document.getElementById('xsCdc').value; closeModal(); exportCdc(v); };
+  const ca = document.getElementById('xsCdcAll');
+  if(ca) ca.onclick = () => { closeModal(); exportAllCdc(); };
+  document.querySelectorAll('.xsOne').forEach(b => b.onclick = () => { closeModal(); exportSheet(b.dataset.k); });
 }
 
 function importCsv(text){ applyImportedMatrix(parseCsv(text), 'CSV'); }
